@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Druckvorlagen: Silben-Rutsche & Zwei-Buchstaben-Kärtchen (1. Klasse)</title>
+  <!-- Andika ist speziell für Leseanfänger entwickelt (Grundschul-Druckschrift mit einfachem 'a') -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --consonant-color: #1d4ed8; /* Blau für Dauerlaute */
+      --vowel-color: #dc2626;     /* Rot für Vokale (Königsbuchstaben) */
+      --slide-color: #f59e0b;     /* Warmes Gelb/Orange für die Rutsche */
+      --slide-track: #fef3c7;
+      --border-cut: #94a3b8;
+      --text-dark: #1e293b;
+      --bg-screen: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* ================= SCREEN TOOLBAR (wird beim Drucken ausgeblendet) ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 14px 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-title {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toolbar-title h1 {
+      font-size: 18px;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .toolbar-title p {
+      margin: 0;
+      font-size: 13px;
+      color: #64748b;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+
+    .control-group label {
+      font-weight: 700;
+      color: #334155;
+      margin-right: 4px;
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      transition: all 0.15s;
+    }
+
+    .chip.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    select {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .btn-print {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-print:hover {
+      background: #15803d;
+    }
+
+    /* ================= A4 DRUCKSEITEN LAYOUT ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 24px auto;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      padding-bottom: 48px;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 12mm 14mm;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.1);
+      border-radius: 4px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page-header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 3mm;
+      margin-bottom: 4mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .page-header h2 {
+      margin: 0;
+      font-size: 16pt;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .page-header .subtitle {
+      font-size: 9.5pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+
+    .page-header .meta-box {
+      font-size: 9.5pt;
+      color: #64748b;
+      text-align: right;
+    }
+
+    .page-footer {
+      margin-top: 4mm;
+      padding-top: 2mm;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.5pt;
+      color: #64748b;
+    }
+
+    /* Farbcodierung für Buchstaben */
+    .c-char { color: var(--consonant-color); }
+    .v-char { color: var(--vowel-color); }
+    body.bw-mode .c-char,
+    body.bw-mode .v-char {
+      color: #0f172a !important;
+    }
+
+    /* ================= 1. GROSSE MITMACH-SILBEN-RUTSCHE ================= */
+    .big-slide-box {
+      border: 2.5px solid #94a3b8;
+      border-radius: 16px;
+      padding: 14px 18px;
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      margin-bottom: 5mm;
+    }
+
+    .big-slide-instructions {
+      font-size: 10pt;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .cutout-tiles-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .cutout-tile {
+      border: 2px dashed var(--border-cut);
+      border-radius: 10px;
+      height: 22mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      position: relative;
+    }
+
+    .cutout-tile .tile-main {
+      font-size: 24pt;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .cutout-tile .tile-hint {
+      font-size: 7.5pt;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    /* ================= 2. ARBEITSBLÄTTER SILBEN-RUTSCHE ================= */
+    .slides-worksheet-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4.5mm 6mm;
+      flex: 1;
+      align-content: start;
+    }
+
+    .mini-slide-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 2.5mm 3.5mm;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 41mm;
+      position: relative;
+    }
+
+    .mini-slide-svg-wrap {
+      width: 62%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mini-slide-result {
+      width: 36%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-left: 1.5px dashed #e2e8f0;
+      padding-left: 2mm;
+      height: 100%;
+    }
+
+    .result-syllable {
+      font-size: 28pt;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: 0.5px;
+      position: relative;
+    }
+
+    .syllable-arc {
+      width: 56px;
+      height: 14px;
+      margin-top: -2px;
+    }
+
+    .check-stars {
+      margin-top: 4px;
+      font-size: 12pt;
+      color: #cbd5e1;
+      letter-spacing: 3px;
+    }
+
+    /* ================= 3. ZWEI-BUCHSTABEN-KÄRTCHEN ZUM AUSSCHNEIDEN ================= */
+    .cards-section-label {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #334155;
+      margin: 2mm 0 2mm 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .syllable-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0;
+      border-top: 1.5px dashed var(--border-cut);
+      border-left: 1.5px dashed var(--border-cut);
+    }
+
+    .syllable-card {
+      border-right: 1.5px dashed var(--border-cut);
+      border-bottom: 1.5px dashed var(--border-cut);
+      height: 29.5mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2mm;
+      position: relative;
+      background: #fff;
+    }
+
+    .syllable-card .card-letters {
+      font-size: 30pt;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 1mm;
+    }
+
+    .syllable-card .card-sub {
+      font-size: 13pt;
+      color: #64748b;
+      font-weight: 700;
+      margin-top: 1mm;
+    }
+
+    .stretch-dots {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      margin-top: 1mm;
+    }
+
+    /* ================= 4. GUMMI-DEHN-WÖRTER (2 SILBEN) ================= */
+    .word-strips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4mm;
+      margin-top: 2mm;
+    }
+
+    .word-strip-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 3mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+    }
+
+    .word-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .word-big {
+      font-size: 26pt;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.1;
+    }
+
+    .word-emoji {
+      font-size: 24pt;
+    }
+
+    /* ================= PRINT MEDIA QUERIES ================= */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .pages-container {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+        gap: 0;
+      }
+
+      .a4-page {
+        box-shadow: none;
+        border-radius: 0;
+        width: 210mm;
+        height: 297mm;
+        padding: 10mm 13mm;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INTERAKTIVE LEISTE (Wird beim Drucken automatisch ausgeblendet) -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <h1>🖨️ Druckvorlagen-Generator: Lesenlernen (1. Klasse)</h1>
+      <p>Dauerlaute (M, L, S, N, R, F, W) &amp; Vokale (A, E, I, O, U) • Silben-Rutsche &amp; Zwei-Buchstaben-Kärtchen</p>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Dauerlaute:</label>
+        <div class="chip-group" id="consonantFilter">
+          <span class="chip active" data-c="M">M</span>
+          <span class="chip active" data-c="L">L</span>
+          <span class="chip active" data-c="S">S</span>
+          <span class="chip active" data-c="N">N</span>
+          <span class="chip active" data-c="R">R</span>
+          <span class="chip active" data-c="F">F</span>
+          <span class="chip active" data-c="W">W</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="caseSelect">Schreibweise:</label>
+        <select id="caseSelect">
+          <option value="mixed" selected>Groß &amp; Klein gemischt (Ma / ma)</option>
+          <option value="title">Anfang groß (Ma, Me, Mi)</option>
+          <option value="lower">Nur klein (ma, me, mi)</option>
+          <option value="upper">Nur GROSS (MA, ME, MI)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="colorSelect">Farben:</label>
+        <select id="colorSelect">
+          <option value="color" selected>Farbig (Blau = Dauerlaut, Rot = Vokal)</option>
+          <option value="bw">Schwarz-Weiß (Tintensparend)</option>
+        </select>
+      </div>
+
+      <button class="btn-print" onclick="window.print()">
+        🖨️ Jetzt drucken / Als PDF speichern
+      </button>
+
+      <a href="index.html" class="btn-print" style="background:#2563eb; text-decoration:none; box-shadow:0 2px 6px rgba(37,99,235,0.3);">
+        🎮 Zur interaktiven Lern-App
+      </a>
+    </div>
+  </div>
+
+  <!-- ALLE DRUCKSEITEN -->
+  <div class="pages-container" id="pagesContainer"></div>
+
+  <script>
+    const VOWELS = ['a', 'e', 'i', 'o', 'u'];
+    const ALL_CONSONANTS = ['M', 'L', 'S', 'N', 'R', 'F', 'W'];
+    let activeConsonants = [...ALL_CONSONANTS];
+    let caseMode = 'mixed'; // 'mixed' | 'title' | 'lower' | 'upper'
+
+    // Erste einfache Gummi-Dehn-Wörter (nur aus M, L, S, N, R, F, W + A, E, I, O, U)
+    const SIMPLE_WORDS = [
+      { s1: 'Ma', s2: 'ma', icon: '👩', hint: 'Mmmm-aaaa-mmmm-aaaa' },
+      { s1: 'O',  s2: 'ma', icon: '👵', hint: 'Oooo-mmmm-aaaa' },
+      { s1: 'La', s2: 'ma', icon: '🦙', hint: 'Llll-aaaa-mmmm-aaaa' },
+      { s1: 'Li', s2: 'la', icon: '🟣', hint: 'Llll-iiii-llll-aaaa' },
+      { s1: 'Na', s2: 'se', icon: '👃', hint: 'Nnnn-aaaa-ssss-eeee' },
+      { s1: 'Ro', s2: 'se', icon: '🌹', hint: 'Rrrr-oooo-ssss-eeee' },
+      { s1: 'So', s2: 'fa', icon: '🛋️', hint: 'Ssss-oooo-ffff-aaaa' },
+      { s1: 'Wa', s2: 'le', icon: '🐋', hint: 'Wwww-aaaa-llll-eeee' },
+      { s1: 'Si', s2: 'lo', icon: '🌾', hint: 'Ssss-iiii-llll-oooo' },
+      { s1: 'Mi', s2: 'mi', icon: '🐱', hint: 'Mmmm-iiii-mmmm-iiii' },
+      { s1: 'U',  s2: 'fer', icon: '🌊', hint: 'Uuuu-ffff-eeee-rrrr' },
+      { s1: 'Lu', s2: 'pe', icon: '🔍', hint: '(Bonus) Llll-uuuu-pe' }
+    ];
+
+    function formatPair(c, v, mode, rowIdx = 0) {
+      if (mode === 'upper') {
+        return { cText: c.toUpperCase(), vText: v.toUpperCase(), subText: c.toLowerCase() + v.toLowerCase() };
+      }
+      if (mode === 'lower') {
+        return { cText: c.toLowerCase(), vText: v.toLowerCase(), subText: c.toUpperCase() + v.toLowerCase() };
+      }
+      if (mode === 'title') {
+        return { cText: c.toUpperCase(), vText: v.toLowerCase(), subText: c.toLowerCase() + v.toLowerCase() };
+      }
+      // mixed: zeigt groß+klein und klein+klein zusammen bzw. abwechselnd
+      const isUpperStart = rowIdx % 2 === 0;
+      return {
+        cText: isUpperStart ? c.toUpperCase() : c.toLowerCase(),
+        vText: v.toLowerCase(),
+        subText: isUpperStart ? (c.toLowerCase() + v.toLowerCase()) : (c.toUpperCase() + v.toLowerCase())
+      };
+    }
+
+    // Erzeugt eine Mini-Rutsche als SVG für die Arbeitsblätter
+    function createMiniSlideSVG(cText, vText) {
+      return `
+        <svg viewBox="0 0 220 125" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <!-- Leiter links -->
+          <line x1="22" y1="28" x2="22" y2="112" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+          <line x1="38" y1="28" x2="38" y2="112" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+          <line x1="22" y1="45" x2="38" y2="45" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="22" y1="65" x2="38" y2="65" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="22" y1="85" x2="38" y2="85" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="22" y1="103" x2="38" y2="103" stroke="#94a3b8" stroke-width="2.5"/>
+
+          <!-- Rutschen-Bodenlinie -->
+          <line x1="12" y1="113" x2="208" y2="113" stroke="#cbd5e1" stroke-width="2"/>
+
+          <!-- Rutschenbahn (Breite Spur zum Nachfahren mit dem Finger) -->
+          <path d="M 28 28 L 54 28 C 88 28, 105 98, 156 98 L 190 98"
+                fill="none" stroke="#fef3c7" stroke-width="22" stroke-linecap="round"/>
+          <path d="M 28 28 L 54 28 C 88 28, 105 98, 156 98 L 190 98"
+                fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+          <!-- Pfeilspitze unten vor dem Vokal -->
+          <polygon points="154,92 166,98 154,104" fill="#d97706" />
+
+          <!-- Start-Punkt Oben (Dauerlaut) -->
+          <circle cx="44" cy="26" r="19" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+          <text x="44" y="34" text-anchor="middle" font-size="24" font-weight="700" fill="#1d4ed8">${cText}</text>
+
+          <!-- Kleine Klang-Wellen auf der Rutsche ("Mmmmm...") -->
+          <text x="98" y="55" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309" transform="rotate(34, 98, 55)">${cText.toLowerCase()}${cText.toLowerCase()}${cText.toLowerCase()}...</text>
+
+          <!-- Ziel-Punkt Unten (Vokal) -->
+          <circle cx="186" cy="96" r="19" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+          <text x="186" y="104" text-anchor="middle" font-size="24" font-weight="700" fill="#dc2626">${vText}</text>
+        </svg>
+      `;
+    }
+
+    // Seite 1: Große Mitmach-Silben-Rutsche + Auflege-Plättchen zum Ausschneiden
+    function renderPage1BigSlide() {
+      const consonantTiles = activeConsonants.map(c => `
+        <div class="cutout-tile">
+          <div class="tile-main c-char">${c} ${c.toLowerCase()}</div>
+          <div class="tile-hint">✂️ Start (oben)</div>
+        </div>
+      `).join('');
+
+      const vowelTiles = VOWELS.map(v => `
+        <div class="cutout-tile">
+          <div class="tile-main v-char">${v} ${v.toUpperCase()}</div>
+          <div class="tile-hint">✂️ Ziel (unten)</div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="a4-page">
+          <div>
+            <div class="page-header">
+              <div>
+                <h2>🛝 Bogen 1: Unsere große Silben-Rutsche</h2>
+                <div class="subtitle">Buchstaben-Plättchen ausschneiden, auflegen und mit dem Finger ohne Pause hinunterrutschen!</div>
+              </div>
+              <div class="meta-box">1. Klasse • Zusammenschleifen</div>
+            </div>
+
+            <div class="big-slide-box">
+              <div class="big-slide-instructions">
+                <strong>So geht's:</strong>
+                1. Schneide unten die blauen <strong>Dauerlaute</strong> und roten <strong>Vokale</strong> aus.
+                2. Lege oben auf den Turm einen Dauerlaut (z.&nbsp;B. <strong>M</strong>) und unten ans Ende der Rutsche einen Vokal (z.&nbsp;B. <strong>a</strong>).
+                3. Lege deinen Finger oben auf das <strong>M</strong>, sprich langgezogen <em>„Mmmmmmm…“</em> und rutsche mit dem Finger hinunter, bis du ohne Pause beim <em>„…aaaa“</em> ankommst!
+              </div>
+
+              <!-- Große interaktive SVG-Rutsche mit Ablagefeldern -->
+              <svg viewBox="0 0 680 310" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                <!-- Hintergrund Himmel & Wiese -->
+                <rect x="5" y="5" width="670" height="300" rx="14" fill="#f8fafc" />
+                <path d="M 5 265 Q 340 255 675 265 L 675 305 L 5 305 Z" fill="#dcfce7" />
+
+                <!-- Leiter zum Rutschenturm -->
+                <line x1="65" y1="65" x2="65" y2="275" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+                <line x1="115" y1="65" x2="115" y2="275" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+                <line x1="65" y1="105" x2="115" y2="105" stroke="#64748b" stroke-width="5"/>
+                <line x1="65" y1="145" x2="115" y2="145" stroke="#64748b" stroke-width="5"/>
+                <line x1="65" y1="185" x2="115" y2="185" stroke="#64748b" stroke-width="5"/>
+                <line x1="65" y1="225" x2="115" y2="225" stroke="#64748b" stroke-width="5"/>
+                <line x1="65" y1="260" x2="115" y2="260" stroke="#64748b" stroke-width="5"/>
+
+                <!-- Rutschen-Körper -->
+                <path d="M 90 78 L 195 78 C 310 78, 345 235, 485 235 L 605 235"
+                      fill="none" stroke="#fde68a" stroke-width="58" stroke-linecap="round"/>
+                <path d="M 90 78 L 195 78 C 310 78, 345 235, 485 235 L 605 235"
+                      fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="14 10" stroke-linecap="round"/>
+
+                <!-- Richtungspfeile auf der Rutsche -->
+                <text x="315" y="135" text-anchor="middle" font-size="16" font-weight="700" fill="#b45309" transform="rotate(33, 315, 135)">
+                  👉 Hier mit dem Finger rutschen &amp; Laut langziehen! 🎶
+                </text>
+
+                <!-- Ablagefeld 1: Dauerlaut oben -->
+                <rect x="85" y="16" width="115" height="92" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="3.5" stroke-dasharray="8 5"/>
+                <text x="142" y="42" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">1. START-LAUT</text>
+                <text x="142" y="64" text-anchor="middle" font-size="11" fill="#64748b">(Blaues Kärtchen</text>
+                <text x="142" y="80" text-anchor="middle" font-size="11" fill="#64748b">hier auflegen)</text>
+
+                <!-- Ablagefeld 2: Vokal unten -->
+                <rect x="505" y="172" width="115" height="92" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="8 5"/>
+                <text x="562" y="198" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">2. ZIEL-VOKAL</text>
+                <text x="562" y="220" text-anchor="middle" font-size="11" fill="#64748b">(Rotes Kärtchen</text>
+                <text x="562" y="236" text-anchor="middle" font-size="11" fill="#64748b">hier auflegen)</text>
+              </svg>
+            </div>
+
+            <!-- Ausschneide-Plättchen für die große Rutsche -->
+            <div class="cards-section-label">✂️ Blaue Dauerlaute zum Ausschneiden (Start oben auf der Rutsche):</div>
+            <div class="cutout-tiles-grid">
+              ${consonantTiles}
+            </div>
+
+            <div class="cards-section-label" style="margin-top: 4mm;">✂️ Rote Vokale / Königsbuchstaben zum Ausschneiden (Ziel unten an der Rutsche):</div>
+            <div class="cutout-tiles-grid" style="grid-template-columns: repeat(5, 1fr);">
+              ${vowelTiles}
+            </div>
+
+            <!-- Gummi-Dehn-Band Visualisierung unten auf Seite 1 -->
+            <div style="margin-top: 5mm; border: 2px solid #cbd5e1; border-radius: 12px; padding: 3mm 4mm; background: #fffbeb;">
+              <div style="font-weight: 700; font-size: 10.5pt; color: #92400e; margin-bottom: 1.5mm;">
+                ゴム / 🎗️ Das „Gummi-Dehn-Band“ (Tipp für Eltern &amp; Kind):
+              </div>
+              <div style="font-size: 9.5pt; color: #475569; line-height: 1.35;">
+                Haltet beim Lesen ein echtes Haushaltsgummi mit beiden Händen fest. Wenn der Finger oben startet, zieht ihr das Gummi langsam auseinander:
+                <strong>„Mmmmmmm…“</strong> – und erst wenn der Finger unten beim zweiten Buchstaben ankommt, klingt das <strong>„…aaaa“</strong>!
+                Der Atemstrom darf dazwischen nicht abbrechen.
+              </div>
+            </div>
+          </div>
+
+          <div class="page-footer">
+            <span>Silben-Rutsche • Lesetraining 1. Klasse</span>
+            <span>Bogen 1: Mitmach-Rutsche &amp; Buchstabenplättchen</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Arbeitsblätter mit Mini-Rutschen (je 10 Rutschen pro A4-Seite = 2 Konsonanten x 5 Vokale)
+    function renderSlideWorksheets() {
+      const allItems = [];
+      activeConsonants.forEach((c, cIdx) => {
+        VOWELS.forEach((v, vIdx) => {
+          const formatted = formatPair(c, v, caseMode, cIdx + vIdx);
+          allItems.push({
+            c,
+            v,
+            cText: formatted.cText,
+            vText: formatted.vText,
+            subText: formatted.subText
+          });
+        });
+      });
+
+      const itemsPerPage = 10;
+      const pagesHtml = [];
+
+      for (let i = 0; i < allItems.length; i += itemsPerPage) {
+        const chunk = allItems.slice(i, i + itemsPerPage);
+        const pageNum = Math.floor(i / itemsPerPage) + 1;
+        const totalSlidePages = Math.ceil(allItems.length / itemsPerPage);
+
+        const cardsHtml = chunk.map(item => `
+          <div class="mini-slide-card">
+            <div class="mini-slide-svg-wrap">
+              ${createMiniSlideSVG(item.cText, item.vText)}
+            </div>
+            <div class="mini-slide-result">
+              <div class="result-syllable">
+                <span class="c-char">${item.cText}</span><span class="v-char">${item.vText}</span>
+              </div>
+              <svg class="syllable-arc" viewBox="0 0 60 16">
+                <path d="M 6 3 Q 30 16 54 3" fill="none" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+              <div style="font-size: 10pt; color: #64748b; font-weight: 700;">(${item.subText})</div>
+              <div class="check-stars" title="Ausmalen, wenn flüssig gelesen!">☆☆☆</div>
+            </div>
+          </div>
+        `).join('');
+
+        pagesHtml.push(`
+          <div class="a4-page">
+            <div>
+              <div class="page-header">
+                <div>
+                  <h2>🛝 Arbeitsblatt Silben-Rutsche (${pageNum}/${totalSlidePages})</h2>
+                  <div class="subtitle">Fahre mit dem Finger (oder Buntstift) die Rutsche entlang und sprich beide Laute ohne Pause zusammen!</div>
+                </div>
+                <div class="meta-box">Name: ___________________</div>
+              </div>
+
+              <div class="slides-worksheet-grid">
+                ${cardsHtml}
+              </div>
+            </div>
+
+            <div class="page-footer">
+              <span>Tipp: Nach jedem flüssigen Rutschen darfst du rechts einen Stern ⭐ ausmalen!</span>
+              <span>Silben-Rutsche Arbeitsblatt ${pageNum}/${totalSlidePages}</span>
+            </div>
+          </div>
+        `);
+      }
+
+      return pagesHtml.join('');
+    }
+
+    // Zwei-Buchstaben-Kärtchen zum Ausschneiden (Groß+Klein & Klein+Klein)
+    function renderCutoutCardsPages() {
+      // Wir erzeugen für jeden aktiven Konsonanten:
+      // Reihe A: Groß+Klein (Ma, Me, Mi, Mo, Mu)
+      // Reihe B: Klein+Klein (ma, me, mi, mo, mu)
+      const rows = [];
+      activeConsonants.forEach(c => {
+        if (caseMode === 'upper') {
+          rows.push(VOWELS.map(v => ({ cText: c.toUpperCase(), vText: v.toUpperCase(), smallHint: c.toLowerCase() + v.toLowerCase() })));
+        } else if (caseMode === 'lower') {
+          rows.push(VOWELS.map(v => ({ cText: c.toLowerCase(), vText: v.toLowerCase(), smallHint: c.toUpperCase() + v.toLowerCase() })));
+        } else if (caseMode === 'title') {
+          rows.push(VOWELS.map(v => ({ cText: c.toUpperCase(), vText: v.toLowerCase(), smallHint: c.toLowerCase() + v.toLowerCase() })));
+        } else {
+          // mixed: Beide Reihen (Groß+Klein UND Klein+Klein) zum Ausschneiden & Zuordnen (Memory / Blitzlesen)!
+          rows.push(VOWELS.map(v => ({ cText: c.toUpperCase(), vText: v.toLowerCase(), smallHint: c.toLowerCase() + v.toLowerCase() })));
+          rows.push(VOWELS.map(v => ({ cText: c.toLowerCase(), vText: v.toLowerCase(), smallHint: c.toUpperCase() + v.toLowerCase() })));
+        }
+      });
+
+      const rowsPerPage = 7; // 7 Reihen à 5 Karten = 35 Karten pro A4-Bogen
+      const pagesHtml = [];
+
+      for (let i = 0; i < rows.length; i += rowsPerPage) {
+        const chunkRows = rows.slice(i, i + rowsPerPage);
+        const pageNum = Math.floor(i / rowsPerPage) + 1;
+        const totalCardPages = Math.ceil(rows.length / rowsPerPage);
+
+        const cardsHtml = chunkRows.flat().map(card => `
+          <div class="syllable-card">
+            <div class="card-letters">
+              <span class="c-char">${card.cText}</span><span class="v-char">${card.vText}</span>
+            </div>
+            <!-- Silbenbogen + Dehn-Pfeil -->
+            <svg width="68" height="16" viewBox="0 0 68 16">
+              <path d="M 6 3 Q 34 15 58 3" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+              <polygon points="56,1 63,3 57,8" fill="#334155"/>
+            </svg>
+            <div class="card-sub">${card.smallHint}</div>
+          </div>
+        `).join('');
+
+        pagesHtml.push(`
+          <div class="a4-page">
+            <div>
+              <div class="page-header">
+                <div>
+                  <h2>✂️ Zwei-Buchstaben-Kärtchen zum Ausschneiden (${pageNum}/${totalCardPages})</h2>
+                  <div class="subtitle">Entlang der gestrichelten Linien ausschneiden • Ideal für 10-Minuten-Training, Blitzlesen &amp; Silben-Memory!</div>
+                </div>
+                <div class="meta-box">Dauerlaut + Vokal</div>
+              </div>
+
+              <div class="big-slide-instructions" style="margin-bottom: 3mm;">
+                <strong>3 Spiel-Ideen mit den Kärtchen:</strong>
+                <strong>1. Gummi-Lesen:</strong> Mit dem Finger unter dem Silbenbogen entlangfahren (<em>„Mmmm-aaaa“</em>).
+                <strong>2. Pärchen-Suche:</strong> Finde immer die passende große und kleine Silbe (z.&nbsp;B. <strong>Ma</strong> und <strong>ma</strong>).
+                <strong>3. Wörter bauen:</strong> Lege zwei Kärtchen nebeneinander (z.&nbsp;B. <strong>Ma</strong> + <strong>ma</strong> = <strong>Mama</strong>, <strong>La</strong> + <strong>ma</strong> = <strong>Lama</strong>, <strong>Li</strong> + <strong>la</strong> = <strong>Lila</strong>).
+              </div>
+
+              <div class="syllable-cards-grid">
+                ${cardsHtml}
+              </div>
+            </div>
+
+            <div class="page-footer">
+              <span>✂️ Tipp: Auf etwas dickerem Papier (z. B. 120g–160g) ausdrucken.</span>
+              <span>Zwei-Buchstaben-Kärtchen ${pageNum}/${totalCardPages}</span>
+            </div>
+          </div>
+        `);
+      }
+
+      return pagesHtml.join('');
+    }
+
+    // Bonus-Bogen: Vom Zwei-Buchstaben-Training zu den ersten Gummi-Dehn-Wörtern
+    function renderFirstWordsPage() {
+      const wordCardsHtml = SIMPLE_WORDS.map(w => `
+        <div class="word-strip-card">
+          <div class="word-visual">
+            <div class="word-big">
+              <span class="c-char">${w.s1}</span><span class="v-char">${w.s2}</span>
+            </div>
+            <svg width="110" height="18" viewBox="0 0 110 18">
+              <path d="M 8 3 Q 30 16 52 3" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M 56 3 Q 80 16 102 3" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <div style="font-size: 8.5pt; color: #64748b; margin-top: 2px;">${w.hint}</div>
+          </div>
+          <div class="word-emoji">${w.icon}</div>
+        </div>
+      `).join('');
+
+      // Umgekehrte Silben (Vokal + Dauerlaut: am, im, om, um, an, in, al, el, es, os, ur)
+      const vcPairs = [
+        { v: 'A', c: 'm' }, { v: 'I', c: 'm' }, { v: 'O', c: 'm' }, { v: 'U', c: 'm' }, { v: 'A', c: 'n' },
+        { v: 'I', c: 'n' }, { v: 'A', c: 'l' }, { v: 'E', c: 'l' }, { v: 'E', c: 's' }, { v: 'U', c: 'r' }
+      ];
+
+      const vcHtml = vcPairs.map(p => `
+        <div class="syllable-card" style="height: 25mm;">
+          <div class="card-letters" style="font-size: 25pt;">
+            <span class="v-char">${p.v}</span><span class="c-char">${p.c}</span>
+          </div>
+          <div class="card-sub">${p.v.toLowerCase()}${p.c}</div>
+        </div>
+      `).join('');
+
+      return `
+        <div class="a4-page">
+          <div>
+            <div class="page-header">
+              <div>
+                <h2>🎗️ Bonus-Bogen: Gummi-Dehn-Wörter &amp; Vokal-Starter</h2>
+                <div class="subtitle">Wenn die Zweier-Silben klappen: Verbinde zwei Silben mit Silbenbögen zu deinem ersten Wort!</div>
+              </div>
+              <div class="meta-box">Stufe 2 • Erste Wörter</div>
+            </div>
+
+            <div class="cards-section-label">1. Vom Vokal zum Dauerlaut rutschen (Start mit Königsbuchstaben):</div>
+            <div class="syllable-cards-grid" style="margin-bottom: 4mm;">
+              ${vcHtml}
+            </div>
+
+            <div class="cards-section-label">2. Erste Gummi-Dehn-Wörter mit Silbenbögen (nur mit Dauerlauten &amp; Vokalen):</div>
+            <div class="word-strips-grid">
+              ${wordCardsHtml}
+            </div>
+          </div>
+
+          <div class="page-footer">
+            <span>Erfolgserlebnis: Alle Wörter bestehen aus bereits geübten Zweier-Silben!</span>
+            <span>Bonus-Bogen: Erste Gummi-Dehn-Wörter</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      const container = document.getElementById('pagesContainer');
+      container.innerHTML =
+        renderPage1BigSlide() +
+        renderSlideWorksheets() +
+        renderCutoutCardsPages() +
+        renderFirstWordsPage();
+    }
+
+    // Event-Listener für Filterleiste
+    document.getElementById('consonantFilter').addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      const c = chip.dataset.c;
+      if (activeConsonants.includes(c)) {
+        if (activeConsonants.length > 1) {
+          activeConsonants = activeConsonants.filter(item => item !== c);
+          chip.classList.remove('active');
+        }
+      } else {
+        activeConsonants.push(c);
+        // Reihenfolge gemäß ALL_CONSONANTS beibehalten
+        activeConsonants.sort((a, b) => ALL_CONSONANTS.indexOf(a) - ALL_CONSONANTS.indexOf(b));
+        chip.classList.add('active');
+      }
+      renderAll();
+    });
+
+    document.getElementById('caseSelect').addEventListener('change', (e) => {
+      caseMode = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('colorSelect').addEventListener('change', (e) => {
+      if (e.target.value === 'bw') {
+        document.body.classList.add('bw-mode');
+      } else {
+        document.body.classList.remove('bw-mode');
+      }
+    });
+
+    // Initiales Rendering
+    renderAll();
+  </script>
+</body>
+</html>
