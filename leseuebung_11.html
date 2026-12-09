@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leseübung 11 – Übe lesen</title>
+  <!-- Andika: Grundschul-Druckschrift mit einfachem 'a' für Leseanfänger -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #eef2f7;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
+      --syl-a: #1d4ed8;   /* Blau – 1. Silbe */
+      --syl-b: #dc2626;   /* Rot  – 2. Silbe */
+
+      /* Bereich 1: Himmelblau */
+      --s1-bg: #f0f9ff;
+      --s1-border: #7dd3fc;
+      --s1-accent: #0284c7;
+      --s1-pill: #ffffff;
+
+      /* Bereich 2: Frühlingsgrün */
+      --s2-bg: #f0fdf4;
+      --s2-border: #86efac;
+      --s2-accent: #16a34a;
+      --s2-pill: #ffffff;
+
+      /* Bereich 3: Sonnengelb / Pfirsich */
+      --s3-bg: #fffbeb;
+      --s3-border: #fcd34d;
+      --s3-accent: #d97706;
+      --s3-pill: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* ================= SCREEN TOOLBAR (beim Drucken unsichtbar) ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 12px 24px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-title h1 {
+      font-size: 17px;
+      margin: 0;
+      color: #0f172a;
+    }
+
+    .toolbar-title p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      padding: 5px 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+
+    .control-group > label {
+      font-weight: 700;
+      color: #334155;
+      margin-right: 2px;
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 4px;
+    }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+
+    .chip:hover {
+      border-color: #94a3b8;
+    }
+
+    .chip.active {
+      background: #2563eb;
+      color: #fff;
+      border-color: #1d4ed8;
+    }
+
+    .btn-print {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+      transition: background 0.15s;
+    }
+
+    .btn-print:hover {
+      background: #15803d;
+    }
+
+    /* ================= A4 SEITEN-CONTAINER ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 24px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Linker Rand 18mm für Locher / Schnellhefter */
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      padding: 9mm 12mm 9mm 18mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+    }
+
+    /* ================= KOPFZEILE ================= */
+    .sheet-header {
+      background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 52%, #dcfce7 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 2.8mm 4.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .header-badge {
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15pt;
+      width: 11mm;
+      height: 11mm;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 #0369a1;
+      flex-shrink: 0;
+    }
+
+    .header-titles h2 {
+      margin: 0;
+      font-size: 16pt;
+      line-height: 1.15;
+      color: #0f172a;
+      letter-spacing: 0.2px;
+    }
+
+    .header-titles p {
+      margin: 1px 0 0;
+      font-size: 9.8pt;
+      color: #334155;
+      font-weight: 700;
+    }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .name-line {
+      font-size: 9.5pt;
+      color: #475569;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+
+    .name-line .line {
+      display: inline-block;
+      width: 36mm;
+      border-bottom: 1.5px dashed #94a3b8;
+    }
+
+    .stars-tracker {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 8.5pt;
+      color: #475569;
+      background: rgba(255, 255, 255, 0.75);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .star-outline {
+      font-size: 12pt;
+      color: #f59e0b;
+      line-height: 1;
+    }
+
+    /* ================= KARTEN-ABSCHNITTE ================= */
+    .card {
+      border-radius: 15px;
+      padding: 3.5mm 5mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+    }
+
+    .card-1 {
+      background: var(--s1-bg);
+      border: 2px solid var(--s1-border);
+    }
+
+    .card-2 {
+      background: var(--s2-bg);
+      border: 2px solid var(--s2-border);
+    }
+
+    .card-3 {
+      background: var(--s3-bg);
+      border: 2px solid var(--s3-border);
+      flex: 1;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .num-badge {
+      width: 7.5mm;
+      height: 7.5mm;
+      border-radius: 50%;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12pt;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-1 .num-badge { background: var(--s1-accent); }
+    .card-2 .num-badge { background: var(--s2-accent); }
+    .card-3 .num-badge { background: var(--s3-accent); font-size: 13pt; }
+
+    .card-label {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
+    .card-1 .card-label { color: #0369a1; }
+    .card-2 .card-label { color: #15803d; }
+    .card-3 .card-label { color: #b45309; }
+
+    /* ================= INHALT BEREICH 1 & 2 ================= */
+    .card-body-with-art {
+      position: relative;
+    }
+
+    .reading-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+      position: relative;
+      z-index: 2;
+    }
+
+    .word-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2mm 3.5mm;
+      font-size: 13.5pt;
+      line-height: 1.3;
+    }
+
+    .pill {
+      background: #ffffff;
+      padding: 0.8mm 2.8mm;
+      border-radius: 9px;
+      border: 1.5px solid rgba(148, 163, 184, 0.35);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.12em;
+    }
+
+    .card-1 .pill {
+      border-color: #bae6fd;
+    }
+
+    .card-2 .pill {
+      border-color: #bbf7d0;
+    }
+
+    .pill-syllable {
+      gap: 0.24em;
+    }
+
+    /* Merkwörter (ie / ei) wie im Original kursiv */
+    .merk {
+      font-style: italic;
+    }
+
+    /* Silbenfarben */
+    .sa { color: var(--syl-a); }
+    .sb { color: var(--syl-b); }
+
+    body.syl-off .sa,
+    body.syl-off .sb {
+      color: var(--text-dark);
+    }
+
+    body.syl-1only .card-2 .sa,
+    body.syl-1only .card-2 .sb,
+    body.syl-1only .card-3 .sa,
+    body.syl-1only .card-3 .sb {
+      color: var(--text-dark);
+    }
+
+    /* ================= INHALT BEREICH 3 (SÄTZE) ================= */
+    .sentence-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sentence-item {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1.5px solid #fde68a;
+      border-radius: 11px;
+      padding: 1.7mm 3.4mm;
+      font-size: 12.5pt;
+      line-height: 1.38;
+      display: flex;
+      align-items: flex-start;
+      gap: 2.8mm;
+    }
+
+    .check-dot {
+      width: 5mm;
+      height: 5mm;
+      border-radius: 50%;
+      border: 2px solid #f59e0b;
+      background: #fffbeb;
+      flex-shrink: 0;
+      margin-top: 0.9mm;
+    }
+
+    .sentence-item:nth-child(2) .check-dot { border-color: #38bdf8; background: #f0f9ff; }
+    .sentence-item:nth-child(3) .check-dot { border-color: #4ade80; background: #f0fdf4; }
+    .sentence-item:nth-child(4) .check-dot { border-color: #c084fc; background: #faf5ff; }
+    .sentence-item:nth-child(5) .check-dot { border-color: #fb7185; background: #fff1f2; }
+    .sentence-item:nth-child(6) .check-dot { border-color: #2dd4bf; background: #f0fdfa; }
+
+    /* ================= ILLUSTRATIONEN ================= */
+    .art-box {
+      position: absolute;
+      z-index: 1;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .art-butterfly {
+      top: -6mm;
+      right: 2mm;
+      width: 24mm;
+      height: 24mm;
+    }
+
+    .art-dinos {
+      top: -9mm;
+      right: 1mm;
+      width: 30mm;
+      height: 24mm;
+    }
+
+    .card-3-footer-art {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: auto;
+      padding-top: 1mm;
+    }
+
+    .encouragement {
+      font-size: 10pt;
+      color: #b45309;
+      font-weight: 700;
+      background: #fef3c7;
+      padding: 1.5mm 4mm;
+      border-radius: 999px;
+      border: 1.5px dashed #f59e0b;
+    }
+
+    /* ================= EXTRA-LUFTIG-MODUS (2 SEITEN) ================= */
+    body.layout-2pages .page-break-slot {
+      display: block;
+    }
+
+    .page-2-only {
+      display: none;
+    }
+
+    body.layout-2pages .a4-page {
+      gap: 9mm;
+      padding: 14mm 15mm 13mm 20mm;
+    }
+
+    body.layout-2pages .page-2-only {
+      display: flex;
+    }
+
+    body.layout-2pages .page-1-card-3 {
+      display: none;
+    }
+
+    body.layout-2pages .card {
+      padding: 7mm 7.5mm;
+      gap: 6mm;
+    }
+
+    body.layout-2pages .reading-rows {
+      gap: 6mm;
+    }
+
+    body.layout-2pages .word-row {
+      font-size: 18pt;
+      gap: 3.5mm 5.5mm;
+    }
+
+    body.layout-2pages .pill {
+      padding: 1.8mm 4.2mm;
+    }
+
+    body.layout-2pages .sentence-list {
+      gap: 5.5mm;
+    }
+
+    body.layout-2pages .sentence-item {
+      font-size: 16.5pt;
+      line-height: 1.55;
+      padding: 3.5mm 5mm;
+    }
+
+    body.layout-2pages .art-butterfly {
+      width: 30mm;
+      height: 30mm;
+    }
+
+    body.layout-2pages .art-dinos {
+      width: 42mm;
+      height: 34mm;
+    }
+
+    .draw-box {
+      margin-top: 2mm;
+      border: 2px dashed #fcd34d;
+      border-radius: 14px;
+      background: #ffffff;
+      padding: 3mm 4.5mm;
+      min-height: 34mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .draw-box-title {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #b45309;
+    }
+
+    /* ================= DRUCK-STILE ================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .pages-container {
+        margin: 0;
+        padding: 0;
+        gap: 0;
+        max-width: none;
+      }
+
+      .a4-page {
+        box-shadow: none;
+        border-radius: 0;
+        width: 210mm;
+        height: 297mm;
+        min-height: 297mm;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+
+      .a4-page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      body:not(.layout-2pages) .page-2-only {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="syl-1only">
+
+  <!-- Bildschirm-Werkzeugleiste (wird beim Drucken ausgeblendet) -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <a href="index.html" style="display:inline-flex; align-items:center; gap:5px; padding:5px 11px; border-radius:999px; background:#0f172a; color:#ffffff; text-decoration:none; font-size:13px; font-weight:700;">🏠 Startseite</a>
+        <h1>Leseübung 11 – Bunte &amp; luftige Druckvorlage</h1>
+      </div>
+      <p>Optimiert für A4 (inkl. 18 mm Heftrand links für den Schnellhefter)</p>
+    </div>
+    <div class="controls">
+      <div class="control-group">
+        <label>Layout:</label>
+        <div class="chip-group" id="layout-chips">
+          <button class="chip active" data-layout="1page">1 Seite (luftig)</button>
+          <button class="chip" data-layout="2pages">2 Seiten (extra luftig)</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Silbenfarben:</label>
+        <div class="chip-group" id="syl-chips">
+          <button class="chip active" data-syl="syl-1only">Übung 1</button>
+          <button class="chip" data-syl="syl-all">Übung 1 &amp; 2</button>
+          <button class="chip" data-syl="syl-off">Aus</button>
+        </div>
+      </div>
+
+      <button class="btn-print" onclick="window.print()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"></polyline>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Drucken / PDF
+      </button>
+    </div>
+  </div>
+
+  <div class="pages-container">
+    <!-- ==================== SEITE 1 ==================== -->
+    <section class="a4-page">
+      <!-- Kopfzeile -->
+      <header class="sheet-header">
+        <div class="header-left">
+          <div class="header-badge">11</div>
+          <div class="header-titles">
+            <h2>Leseübung 11</h2>
+            <p>Übe lesen – Schritt für Schritt!</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="name-line">
+            <span>Name:</span>
+            <span class="line"></span>
+          </div>
+          <div class="stars-tracker" title="Male für jedes Üben einen Stern aus!">
+            <span>Geübt:</span>
+            <span class="star-outline">☆</span>
+            <span class="star-outline">☆</span>
+            <span class="star-outline">☆</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Abschnitt 1: Silben & Silbenwörter -->
+      <section class="card card-1">
+        <div class="card-head">
+          <div class="num-badge">1</div>
+          <div class="card-label">Silben &amp; erste Wörter</div>
+        </div>
+
+        <div class="card-body-with-art">
+          <div class="reading-rows">
+            <div class="word-row">
+              <span class="pill">do</span>
+              <span class="pill">da</span>
+              <span class="pill">di</span>
+              <span class="pill">de</span>
+              <span class="pill">du</span>
+            </div>
+
+            <div class="word-row">
+              <span class="pill">der</span>
+              <span class="pill">das</span>
+              <span class="pill merk">die</span>
+            </div>
+
+            <div class="word-row">
+              <span class="pill">Dan</span>
+              <span class="pill">Dur</span>
+              <span class="pill">Dos</span>
+              <span class="pill">Dil</span>
+            </div>
+
+            <div class="word-row">
+              <span class="pill pill-syllable"><span class="sa">Do</span><span class="sb">sen</span></span>
+              <span class="pill pill-syllable"><span class="sa">Di</span><span class="sb">no</span></span>
+              <span class="pill pill-syllable"><span class="sa">Nu</span><span class="sb">del</span></span>
+              <span class="pill pill-syllable"><span class="sa">Li</span><span class="sb">mo</span><span class="sa">na</span><span class="sb">de</span></span>
+            </div>
+
+            <div class="word-row">
+              <span class="pill pill-syllable"><span class="sa">Na</span><span class="sb">del</span></span>
+              <span class="pill pill-syllable"><span class="sa">Dro</span><span class="sb">me</span><span class="sa">dar</span></span>
+              <span class="pill pill-syllable"><span class="sa">Do</span><span class="sb">mi</span><span class="sa">no</span></span>
+            </div>
+          </div>
+
+          <!-- Bunter Schmetterling (SVG) -->
+          <div class="art-box art-butterfly" aria-hidden="true">
+            <svg viewBox="0 0 120 110" width="100%" height="100%">
+              <!-- Obere Flügel -->
+              <path d="M58 52 C34 14, 6 20, 12 46 C16 62, 40 62, 56 56 Z" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/>
+              <path d="M62 52 C86 14, 114 20, 108 46 C104 62, 80 62, 64 56 Z" fill="#f472b6" stroke="#be185d" stroke-width="2.5"/>
+              <!-- Untere Flügel -->
+              <path d="M56 58 C34 62, 16 78, 28 92 C38 102, 54 88, 58 66 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+              <path d="M64 58 C86 62, 104 78, 92 92 C82 102, 66 88, 62 66 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+              <!-- Punkte auf Flügeln -->
+              <circle cx="31" cy="41" r="7.5" fill="#fde047"/>
+              <circle cx="89" cy="41" r="7.5" fill="#fde047"/>
+              <circle cx="39" cy="79" r="5" fill="#fef08a"/>
+              <circle cx="81" cy="79" r="5" fill="#fef08a"/>
+              <!-- Körper -->
+              <ellipse cx="60" cy="60" rx="5.5" ry="22" fill="#334155"/>
+              <circle cx="60" cy="36" r="6.5" fill="#334155"/>
+              <!-- Fühler -->
+              <path d="M57 30 C52 18, 44 16, 42 20" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M63 30 C68 18, 76 16, 78 20" fill="none" stroke="#334155" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="42" cy="20" r="2.5" fill="#f59e0b"/>
+              <circle cx="78" cy="20" r="2.5" fill="#f59e0b"/>
+              <!-- Freundliches Gesicht -->
+              <circle cx="58" cy="35" r="1.2" fill="#fff"/>
+              <circle cx="62" cy="35" r="1.2" fill="#fff"/>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Abschnitt 2: Wörter lesen -->
+      <section class="card card-2">
+        <div class="card-head">
+          <div class="num-badge">2</div>
+          <div class="card-label">Wörter lesen</div>
+        </div>
+
+        <div class="card-body-with-art">
+          <div class="reading-rows">
+            <div class="word-row">
+              <span class="pill">dem,</span>
+              <span class="pill">den,</span>
+              <span class="pill">denn,</span>
+              <span class="pill">dann,</span>
+              <span class="pill">und,</span>
+              <span class="pill merk">drei</span>
+            </div>
+
+            <div class="word-row">
+              <span class="pill"><span class="sa">Do</span><span class="sb">se</span>,</span>
+              <span class="pill"><span class="sa">Do</span><span class="sb">sen</span>,</span>
+              <span class="pill"><span class="sa">Di</span><span class="sb">no</span>,</span>
+              <span class="pill"><span class="sa">Di</span><span class="sb">nos</span>,</span>
+            </div>
+
+            <div class="word-row">
+              <span class="pill"><span class="sa">Na</span><span class="sb">del</span>,</span>
+              <span class="pill"><span class="sa">Nu</span><span class="sb">del</span>,</span>
+              <span class="pill"><span class="sa">Nu</span><span class="sb">deln</span>,</span>
+              <span class="pill"><span class="sa">Ra</span><span class="sb">di</span><span class="sa">o</span>,</span>
+              <span class="pill">Mann</span>
+            </div>
+
+            <div class="word-row">
+              <span class="pill"><span class="sa">Do</span><span class="sb">mi</span><span class="sa">no</span>,</span>
+              <span class="pill">rund,</span>
+              <span class="pill"><span class="sa">run</span><span class="sb">de</span>,</span>
+              <span class="pill"><span class="sa">Li</span><span class="sb">mo</span><span class="sa">na</span><span class="sb">de</span>,</span>
+              <span class="pill">dort</span>
+            </div>
+          </div>
+
+          <!-- Zwei bunte freundliche Dinos (SVG) -->
+          <div class="art-box art-dinos" aria-hidden="true">
+            <svg viewBox="0 0 150 120" width="100%" height="100%">
+              <!-- Grüner Dino (links oben) -->
+              <g transform="translate(4, 4)">
+                <!-- Rückenzacken -->
+                <polygon points="34,26 40,18 44,28" fill="#f59e0b"/>
+                <polygon points="44,30 51,23 54,34" fill="#f59e0b"/>
+                <polygon points="54,37 62,32 63,43" fill="#f59e0b"/>
+                <!-- Körper & Schwanz -->
+                <path d="M22,26 C26,18 36,18 39,26 C42,32 52,38 66,44 C76,48 86,47 92,43 C86,54 74,58 58,56 C46,54 38,50 32,46 C26,42 20,34 22,26 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Bauch -->
+                <path d="M35,44 C44,49 54,51 64,51" fill="none" stroke="#bbf7d0" stroke-width="4" stroke-linecap="round"/>
+                <!-- Kopf -->
+                <ellipse cx="22" cy="24" rx="13" ry="9" fill="#22c55e" stroke="#15803d" stroke-width="2.2"/>
+                <circle cx="18" cy="22" r="2.2" fill="#0f172a"/>
+                <circle cx="17.3" cy="21.3" r="0.8" fill="#ffffff"/>
+                <path d="M12,27 Q17,30 22,27" fill="none" stroke="#15803d" stroke-width="1.8" stroke-linecap="round"/>
+                <!-- Beine -->
+                <path d="M40,50 L36,68 L42,68" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M52,53 L50,68 L56,68" fill="none" stroke="#15803d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+
+              <!-- Türkiser Dino (rechts unten) -->
+              <g transform="translate(52, 46)">
+                <polygon points="34,26 40,19 44,28" fill="#fb7185"/>
+                <polygon points="44,31 51,25 54,35" fill="#fb7185"/>
+                <path d="M22,26 C26,19 36,19 39,26 C42,32 52,38 66,44 C76,48 86,47 92,43 C86,54 74,58 58,56 C46,54 38,50 32,46 C26,42 20,34 22,26 Z" fill="#14b8a6" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round"/>
+                <ellipse cx="22" cy="24" rx="12" ry="8.5" fill="#14b8a6" stroke="#0f766e" stroke-width="2.2"/>
+                <circle cx="18" cy="22" r="2.1" fill="#0f172a"/>
+                <circle cx="17.3" cy="21.3" r="0.8" fill="#ffffff"/>
+                <path d="M13,27 Q17,29.5 21,27" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M40,50 L36,66 L42,66" fill="none" stroke="#0f766e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M52,53 L50,66 L56,66" fill="none" stroke="#0f766e" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- Abschnitt 3 (auf Seite 1 sichtbar im 1-Seiten-Modus) -->
+      <section class="card card-3 page-1-card-3">
+        <div class="card-head">
+          <div class="num-badge">★</div>
+          <div class="card-label">Sternchen-Sätze – Hake jeden gelesenen Satz ab!</div>
+        </div>
+
+        <ul class="sentence-list">
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Der Dino ist am Meer und turnt mit <span class="merk">einer</span> Dose Limonade.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span><span class="merk">Die</span> Dinos sind im Radio. Dort reden <span class="merk">sie</span> mit dem Mann.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Oma muss im Sand Salat mit Tomaten essen.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Das Dromedar malt lila Sandalen und isst dann <span class="merk">eine</span> Erdnuss.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Malt Tante Doris Rosen mit Dornen? Tante Doris malt <span class="merk">drei</span> runde Murmeln.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Du lernst Mandarine und Nadel lesen.</span>
+          </li>
+        </ul>
+
+        <div class="card-3-footer-art">
+          <!-- Bunte Blume (SVG) -->
+          <svg viewBox="0 0 80 80" width="44" height="44" aria-hidden="true">
+            <circle cx="40" cy="18" r="12" fill="#f472b6"/>
+            <circle cx="59" cy="29" r="12" fill="#fb923c"/>
+            <circle cx="59" cy="51" r="12" fill="#facc15"/>
+            <circle cx="40" cy="62" r="12" fill="#4ade80"/>
+            <circle cx="21" cy="51" r="12" fill="#38bdf8"/>
+            <circle cx="21" cy="29" r="12" fill="#a78bfa"/>
+            <circle cx="40" cy="40" r="14" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+            <circle cx="35" cy="38" r="2" fill="#713f12"/>
+            <circle cx="45" cy="38" r="2" fill="#713f12"/>
+            <path d="M35 44 Q40 49 45 44" fill="none" stroke="#713f12" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+
+          <div class="encouragement">Super gemacht! Weiter so! ★</div>
+
+          <!-- Gepunkteter freundlicher Dino (SVG) -->
+          <svg viewBox="0 0 110 75" width="66" height="45" aria-hidden="true">
+            <path d="M26,48 C14,48 10,34 18,26 C26,18 42,20 50,28 C58,36 66,34 74,26 C80,20 92,16 98,22 C104,28 96,38 86,38 C80,38 76,46 72,54 C64,62 38,62 26,48 Z" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5"/>
+            <!-- Punkte -->
+            <circle cx="32" cy="38" r="5" fill="#fde047"/>
+            <circle cx="48" cy="44" r="6" fill="#38bdf8"/>
+            <circle cx="62" cy="42" r="4.5" fill="#fb7185"/>
+            <!-- Gesicht -->
+            <circle cx="91" cy="25" r="2.2" fill="#0f172a"/>
+            <circle cx="90.3" cy="24.3" r="0.8" fill="#ffffff"/>
+            <path d="M88,31 Q93,34 97,30" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/>
+            <!-- Beinchen -->
+            <rect x="34" y="54" width="8" height="14" rx="4" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.2"/>
+            <rect x="58" y="54" width="8" height="14" rx="4" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.2"/>
+          </svg>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== SEITE 2 (nur im 2-Seiten-Modus) ==================== -->
+    <section class="a4-page page-2-only">
+      <header class="sheet-header">
+        <div class="header-left">
+          <div class="header-badge" style="background:#d97706; box-shadow: 0 2px 0 #b45309;">★</div>
+          <div class="header-titles">
+            <h2>Leseübung 11 – Sätze</h2>
+            <p>Lies die Sätze laut vor und hake sie ab!</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="stars-tracker">
+            <span>Seite 2 von 2</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="card card-3">
+        <div class="card-head">
+          <div class="num-badge">★</div>
+          <div class="card-label">Sternchen-Sätze</div>
+        </div>
+
+        <ul class="sentence-list">
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Der Dino ist am Meer und turnt mit <span class="merk">einer</span> Dose Limonade.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span><span class="merk">Die</span> Dinos sind im Radio. Dort reden <span class="merk">sie</span> mit dem Mann.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Oma muss im Sand Salat mit Tomaten essen.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Das Dromedar malt lila Sandalen und isst dann <span class="merk">eine</span> Erdnuss.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Malt Tante Doris Rosen mit Dornen? Tante Doris malt <span class="merk">drei</span> runde Murmeln.</span>
+          </li>
+          <li class="sentence-item">
+            <span class="check-dot" aria-hidden="true"></span>
+            <span>Du lernst Mandarine und Nadel lesen.</span>
+          </li>
+        </ul>
+
+        <div class="draw-box">
+          <div class="draw-box-title">Male hier deinen Lieblingssatz (z. B. den Dino am Meer!):</div>
+        </div>
+
+        <div class="card-3-footer-art">
+          <svg viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
+            <circle cx="40" cy="18" r="12" fill="#f472b6"/>
+            <circle cx="59" cy="29" r="12" fill="#fb923c"/>
+            <circle cx="59" cy="51" r="12" fill="#facc15"/>
+            <circle cx="40" cy="62" r="12" fill="#4ade80"/>
+            <circle cx="21" cy="51" r="12" fill="#38bdf8"/>
+            <circle cx="21" cy="29" r="12" fill="#a78bfa"/>
+            <circle cx="40" cy="40" r="14" fill="#fef08a" stroke="#eab308" stroke-width="2.5"/>
+            <circle cx="35" cy="38" r="2" fill="#713f12"/>
+            <circle cx="45" cy="38" r="2" fill="#713f12"/>
+            <path d="M35 44 Q40 49 45 44" fill="none" stroke="#713f12" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+
+          <div class="encouragement">Super gemacht! Weiter so! ★</div>
+
+          <svg viewBox="0 0 110 75" width="76" height="52" aria-hidden="true">
+            <path d="M26,48 C14,48 10,34 18,26 C26,18 42,20 50,28 C58,36 66,34 74,26 C80,20 92,16 98,22 C104,28 96,38 86,38 C80,38 76,46 72,54 C64,62 38,62 26,48 Z" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.5"/>
+            <circle cx="32" cy="38" r="5" fill="#fde047"/>
+            <circle cx="48" cy="44" r="6" fill="#38bdf8"/>
+            <circle cx="62" cy="42" r="4.5" fill="#fb7185"/>
+            <circle cx="91" cy="25" r="2.2" fill="#0f172a"/>
+            <circle cx="90.3" cy="24.3" r="0.8" fill="#ffffff"/>
+            <path d="M88,31 Q93,34 97,30" fill="none" stroke="#6d28d9" stroke-width="2" stroke-linecap="round"/>
+            <rect x="34" y="54" width="8" height="14" rx="4" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.2"/>
+            <rect x="58" y="54" width="8" height="14" rx="4" fill="#a78bfa" stroke="#6d28d9" stroke-width="2.2"/>
+          </svg>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script>
+    // Layout-Umschalter (1 Seite vs. 2 Seiten)
+    document.querySelectorAll('#layout-chips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#layout-chips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.toggle('layout-2pages', btn.dataset.layout === '2pages');
+      });
+    });
+
+    // Silbenfarben-Umschalter
+    document.querySelectorAll('#syl-chips .chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#syl-chips .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.classList.remove('syl-1only', 'syl-all', 'syl-off');
+        document.body.classList.add(btn.dataset.syl);
+      });
+    });
+  </script>
+</body>
+</html>

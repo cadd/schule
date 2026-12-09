@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathe: Plus-Rechenaufgaben – Interaktiv &amp; Druckvorlagen (bis 10 &amp; 20)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #eef2f7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #93c5fd;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --amber: #d97706;
+      --green: #16a34a;
+      --purple: #7c3aed;
+      --sol-color: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* ================= TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 10px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-link:hover { background: #1e293b; }
+
+    .toolbar-title h1 { font-size: 17px; margin: 0; color: #0f172a; line-height: 1.2; }
+    .toolbar-title p { margin: 1px 0 0; font-size: 12px; color: #64748b; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+    .control-group > label { font-weight: 700; color: #334155; margin-right: 2px; }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
+
+    .btn-action {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-action:hover { background: #0369a1; }
+    .btn-action.secondary { background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; }
+    .btn-action.secondary:hover { background: #e2e8f0; }
+    .btn-action.secondary.active { background: #dcfce7; color: #166534; border-color: #4ade80; }
+
+    .btn-print {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+    .btn-print:hover { background: #15803d; }
+
+    .print-only-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    body[data-mode="interactive"] .print-only-controls { display: none; }
+    body[data-mode="interactive"] .print-view { display: none; }
+    body[data-mode="print"] .interactive-view { display: none; }
+
+    /* ================= INTERACTIVE VIEW ================= */
+    .interactive-view {
+      max-width: 900px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      transition: all 0.15s;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .mode-tab:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .mode-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+
+    .subfilter-bar {
+      display: none;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .subfilter-bar.show { display: flex; }
+
+    .play-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px 26px 28px;
+      border: 3px solid var(--accent-border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .play-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .blitz-bar {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .blitz-bar.show { display: flex; }
+    .blitz-track {
+      flex: 1;
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .blitz-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.25s ease;
+    }
+
+    .eq-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin: 12px 0 18px;
+    }
+
+    .big-equation {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: clamp(34px, 6vw, 52px);
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .eq-plus { color: var(--blue); }
+    .eq-slot {
+      min-width: 78px;
+      height: 66px;
+      border-radius: 16px;
+      border: 3px dashed #2563eb;
+      background: #eff6ff;
+      color: #2563eb;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      transition: all 0.15s;
+    }
+    .eq-slot.solved {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .eq-slot.wrong {
+      border-style: solid;
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .swap-row {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .swap-card {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 20px;
+      transition: all 0.2s;
+    }
+    .swap-card.active {
+      border-color: #2563eb;
+      background: #eff6ff;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+    .swap-card.done {
+      border-color: #4ade80;
+      background: #f0fdf4;
+    }
+    .swap-card .big-equation { font-size: clamp(26px, 4.5vw, 38px); }
+    .swap-card .eq-slot { min-width: 60px; height: 52px; font-size: 30px; }
+
+    /* Visual Dots */
+    .dots-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .dots-box.hidden { display: none; }
+    .dot-row {
+      display: inline-flex;
+      gap: 6px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 6px 10px;
+    }
+    .dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+    }
+    .dot.blue { background: #2563eb; border-color: #1d4ed8; }
+    .dot.red { background: #dc2626; border-color: #b91c1c; }
+    .dot.red-outline { background: #fff1f2; border-color: #dc2626; border-style: dashed; }
+    .dot.gap-after { margin-right: 8px; }
+
+    .feedback-banner {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .feedback-banner.ok { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+    .feedback-banner.err { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+    .feedback-banner.info { background: #f0f9ff; color: #0369a1; border: 2px solid #bae6fd; font-size: 14.5px; }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+      gap: 8px;
+      max-width: 720px;
+      margin: 0 auto 16px;
+    }
+
+    .num-btn {
+      cursor: pointer;
+      padding: 12px 6px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.1s;
+    }
+    .num-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .num-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .num-btn.correct { background: #16a34a; color: #fff; border-color: #15803d; box-shadow: 0 3px 0 #15803d; }
+    .num-btn.wrong { background: #fee2e2; color: #b91c1c; border-color: #f87171; }
+
+    .play-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn-next {
+      cursor: pointer;
+      padding: 11px 24px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+    .btn-next:hover { background: var(--accent-dark); }
+
+    /* ================= A4 PRINT VIEW ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      padding: 9mm 12mm 9mm 18mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet-header {
+      background: linear-gradient(135deg, #dbeafe 0%, #e0f2fe 52%, #dcfce7 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 13px;
+      padding: 2.6mm 4.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5pt;
+      width: 10.5mm;
+      height: 10.5mm;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--accent-dark);
+      flex-shrink: 0;
+    }
+    .header-titles h2 { margin: 0; font-size: 14.5pt; line-height: 1.15; color: #0f172a; }
+    .header-titles p { margin: 1px 0 0; font-size: 9pt; color: #334155; font-weight: 700; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .name-line { font-size: 9pt; color: #475569; display: flex; align-items: baseline; gap: 5px; }
+    .name-line .line { display: inline-block; width: 34mm; border-bottom: 1.5px dashed #94a3b8; }
+    .stars-tracker { display: flex; align-items: center; gap: 3px; font-size: 8.5pt; color: #64748b; }
+    .star-outline { font-size: 12pt; color: #f59e0b; line-height: 1; }
+
+    .sheet-card {
+      border-radius: 13px;
+      padding: 3.2mm 4.2mm 3.6mm;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 2.8mm;
+      flex: 1;
+    }
+    .sheet-card.c-blue { background: #f0f9ff; border-color: #7dd3fc; }
+    .sheet-card.c-green { background: #f0fdf4; border-color: #86efac; }
+    .sheet-card.c-amber { background: #fffbeb; border-color: #fcd34d; }
+    .sheet-card.c-purple { background: #faf5ff; border-color: #d8b4fe; }
+    .sheet-card.c-rose { background: #fff1f2; border-color: #fda4af; }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 10.5pt;
+      color: #0f172a;
+    }
+    .task-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 6.2mm;
+      height: 6.2mm;
+      border-radius: 50%;
+      background: #0284c7;
+      color: #fff;
+      font-size: 9.5pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .c-green .task-num { background: #16a34a; }
+    .c-amber .task-num { background: #d97706; }
+    .c-purple .task-num { background: #7c3aed; }
+    .c-rose .task-num { background: #e11d48; }
+
+    .box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 9.5mm;
+      height: 8mm;
+      border: 1.7px solid #475569;
+      border-radius: 6px;
+      background: #ffffff;
+      font-size: 12pt;
+      font-weight: 700;
+      color: transparent;
+      padding: 0 2px;
+    }
+
+    /* Print dots cards */
+    .p-dots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3mm;
+      flex: 1;
+      align-content: space-around;
+    }
+    .p-dot-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2.5mm 3mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2mm;
+    }
+    .p-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2mm;
+    }
+    .p-strip-row {
+      display: inline-flex;
+      gap: 1.4mm;
+      border: 1.2px solid #94a3b8;
+      border-radius: 6px;
+      padding: 1.2mm 1.8mm;
+      background: #f8fafc;
+    }
+    .p-dot {
+      width: 4.3mm;
+      height: 4.3mm;
+      border-radius: 50%;
+      border: 1.2px solid #94a3b8;
+      background: #ffffff;
+    }
+    .p-dot.blue { background: #2563eb; border-color: #1d4ed8; }
+    .p-dot.red { background: #dc2626; border-color: #b91c1c; }
+    .p-dot.gap { margin-right: 1.8mm; }
+
+    .p-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13pt;
+      font-weight: 700;
+    }
+    .p-eq .plus { color: var(--blue); }
+
+    /* Equation grids */
+    .eq-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5mm 4mm;
+      flex: 1;
+      align-content: space-around;
+    }
+    .eq-pill {
+      background: #ffffff;
+      border: 1.4px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 2mm 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12.5pt;
+      font-weight: 700;
+    }
+
+    /* Päckchen */
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5mm;
+      flex: 1;
+      align-items: stretch;
+    }
+    .pack-box {
+      background: #ffffff;
+      border: 1.6px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2.5mm 3mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      gap: 1.8mm;
+    }
+    .pack-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12pt;
+      font-weight: 700;
+    }
+
+    /* Tauschaufgaben */
+    .swap-print-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3mm;
+      flex: 1;
+      align-content: space-around;
+    }
+    .swap-print-item {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2.4mm 3.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12pt;
+      font-weight: 700;
+    }
+
+    /* Rechenmauern */
+    .walls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+      flex: 1;
+      align-items: center;
+    }
+    .wall {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .wall-row {
+      display: flex;
+      justify-content: center;
+    }
+    .brick {
+      width: 15.5mm;
+      height: 10.5mm;
+      border: 1.8px solid #475569;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5pt;
+      font-weight: 700;
+      margin: -0.9px;
+      border-radius: 4px;
+    }
+    .brick.top { background: #fef3c7; border-color: #d97706; }
+    .brick.blank { color: transparent; }
+
+    /* Stories */
+    .story-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.8mm;
+      flex: 1;
+      justify-content: space-around;
+    }
+    .story-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2.6mm 3.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+    .story-text { font-size: 10.5pt; line-height: 1.35; color: #1e293b; }
+    .story-ans {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11.5pt;
+      font-weight: 700;
+    }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 1.5mm;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Solutions */
+    body.show-solutions .box,
+    body.show-solutions .brick.blank {
+      color: var(--sol-color);
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+
+    /* BW Mode */
+    body.bw-mode .sheet-header,
+    body.bw-mode .sheet-card {
+      background: #ffffff !important;
+      border-color: #94a3b8 !important;
+    }
+    body.bw-mode .header-badge,
+    body.bw-mode .task-num {
+      background: #334155 !important;
+      box-shadow: none !important;
+    }
+    body.bw-mode .brick.top { background: #f1f5f9 !important; border-color: #475569 !important; }
+    body.bw-mode .p-dot.blue { background: #1e293b !important; border-color: #0f172a !important; }
+    body.bw-mode .p-dot.red { background: #94a3b8 !important; border-color: #475569 !important; }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .interactive-view { display: none !important; }
+      .print-view { display: block !important; }
+      .pages-container { margin: 0; gap: 0; max-width: none; }
+      .a4-page { margin: 0; box-shadow: none; border-radius: 0; width: 210mm; height: 297mm; }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body data-mode="interactive">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="home-link" href="index.html">🏠 Startseite</a>
+      <div class="toolbar-title">
+        <h1>➕ Mathe: Plus-Rechenaufgaben</h1>
+        <p>Interaktives Plus-Training &amp; 4 A4-Arbeitsblätter (bis 10 &amp; bis 20)</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Modus:</label>
+        <button class="chip active" data-set-mode="interactive">🎮 Interaktiv</button>
+        <button class="chip" data-set-mode="print">🖨️ Druckvorlagen (4)</button>
+      </div>
+
+      <div class="control-group">
+        <label>Zahlenraum:</label>
+        <button class="chip active" data-range="10">Bis 10</button>
+        <button class="chip" data-range="20">Bis 20</button>
+      </div>
+
+      <button class="btn-action secondary active" id="btn-sound">🔊 Ton</button>
+
+      <div class="print-only-controls">
+        <button class="btn-action" id="btn-shuffle">🎲 Neue Aufgaben</button>
+        <button class="btn-action secondary" id="btn-solutions">✓ Lösungen</button>
+        <button class="btn-action secondary" id="btn-bw">🖨️ Farbsparend</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERAKTIVER BEREICH ================= -->
+  <main class="interactive-view">
+    <div class="mode-tabs" id="game-tabs">
+      <button class="mode-tab active" data-game="classic">➕ Plus-Aufgaben</button>
+      <button class="mode-tab" data-game="gap">🧩 Lückenaufgaben</button>
+      <button class="mode-tab" data-game="swap">🔄 Tauschaufgaben</button>
+      <button class="mode-tab" data-game="blitz">⚡ Blitz-Runde (10)</button>
+    </div>
+
+    <div class="subfilter-bar" id="subfilter-bar">
+      <button class="chip active" data-carry="all">Alle bis 20</button>
+      <button class="chip" data-carry="no">Ohne Zehnerübergang (z. B. 12 + 4)</button>
+      <button class="chip" data-carry="yes">Mit Zehnerübergang (z. B. 8 + 5)</button>
+    </div>
+
+    <section class="play-card">
+      <div class="play-top">
+        <div class="score-pill">⭐ Punkte: <span id="score-count">0</span> &nbsp;|&nbsp; 🔥 Serie: <span id="streak-count">0</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action secondary active" id="btn-helper">💡 Punktefeld</button>
+          <button class="btn-action secondary" id="btn-skip">⏭️ Neue Aufgabe</button>
+        </div>
+      </div>
+
+      <div class="blitz-bar" id="blitz-bar">
+        <strong id="blitz-label">Aufgabe 1 / 10</strong>
+        <div class="blitz-track"><div class="blitz-fill" id="blitz-fill"></div></div>
+      </div>
+
+      <div class="eq-stage">
+        <div id="eq-container"></div>
+        <div class="dots-box" id="dots-helper"></div>
+      </div>
+
+      <div class="feedback-banner info" id="feedback-banner">
+        Tippe unten auf das richtige Ergebnis!
+      </div>
+
+      <div class="numpad" id="numpad"></div>
+
+      <div class="play-actions">
+        <button class="btn-next" id="btn-next" style="display:none;">Nächste Aufgabe →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DRUCKVORLAGEN (4 A4-BLÄTTER) ================= -->
+  <div class="print-view">
+    <div class="pages-container">
+      <!-- Blatt 1 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">1</div>
+            <div class="header-titles">
+              <h2>Plus mit Punktefeld <span class="range-label">(bis 10)</span></h2>
+              <p>Punkte zählen, Plusaufgabe schreiben &amp; rechnen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-blue" style="flex: 1.25;">
+          <div class="card-title-row"><span class="task-num">1</span> Zähle die blauen und roten Punkte. Schreibe die Plusaufgabe!</div>
+          <div class="p-dots-grid" id="p1-dots"></div>
+        </div>
+
+        <div class="sheet-card c-green" style="flex: 0.75;">
+          <div class="card-title-row"><span class="task-num">2</span> Rechne die Plusaufgaben aus!</div>
+          <div class="eq-grid-3" id="p1-eqs"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Plus-Rechenaufgaben · Blatt 1</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 2 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">2</div>
+            <div class="header-titles">
+              <h2>Rechenpäckchen &amp; Tauschaufgaben <span class="range-label">(bis 10)</span></h2>
+              <p>Muster entdecken &amp; Zahlen tauschen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-purple" style="flex: 1.05;">
+          <div class="card-title-row"><span class="task-num">1</span> Schöne Päckchen – rechne aus und entdecke das Muster!</div>
+          <div class="pack-grid" id="p2-packs"></div>
+        </div>
+
+        <div class="sheet-card c-amber" style="flex: 0.95;">
+          <div class="card-title-row"><span class="task-num">2</span> Tauschaufgaben: Rechne beide Aufgaben – was fällt dir auf?</div>
+          <div class="swap-print-grid" id="p2-swaps"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Plus-Rechenaufgaben · Blatt 2</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 3 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">3</div>
+            <div class="header-titles">
+              <h2>Lückenaufgaben &amp; Rechenmauern <span class="range-label">(bis 10)</span></h2>
+              <p>Fehlende Zahlen ergänzen &amp; Steine zusammenrechnen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-blue" style="flex: 0.9;">
+          <div class="card-title-row"><span class="task-num">1</span> Welche Zahl fehlt in der Lücke?</div>
+          <div class="eq-grid-3" id="p3-gaps"></div>
+        </div>
+
+        <div class="sheet-card c-rose" style="flex: 1.1;">
+          <div class="card-title-row"><span class="task-num">2</span> Plus-Rechenmauern: Zwei Steine nebeneinander ergeben den Stein darüber!</div>
+          <div class="walls-grid" id="p3-walls"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Plus-Rechenaufgaben · Blatt 3</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 4 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">4</div>
+            <div class="header-titles">
+              <h2>Plus-Profi &amp; Rechengeschichten <span class="range-label">(bis 10)</span></h2>
+              <p>Gemischtes Plus-Training &amp; kleine Geschichten</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-green" style="flex: 0.95;">
+          <div class="card-title-row"><span class="task-num">1</span> Buntes Plus-Training – wie schnell schaffst du alle?</div>
+          <div class="eq-grid-3" id="p4-mix"></div>
+        </div>
+
+        <div class="sheet-card c-amber" style="flex: 1.05;">
+          <div class="card-title-row"><span class="task-num">2</span> Kleine Rechengeschichten – schreibe die Plusaufgabe und das Ergebnis!</div>
+          <div class="story-stack" id="p4-stories"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Plus-Rechenaufgaben · Blatt 4</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    let maxRange = 10;
+    let currentGame = 'classic'; // 'classic' | 'gap' | 'swap' | 'blitz'
+    let carryMode = 'all';       // 'all' | 'no' | 'yes' (for Bis 20)
+    let soundOn = true;
+    let showHelper = true;
+    let score = 0;
+    let streak = 0;
+    let task = null;
+    let taskSolved = false;
+    let blitzStep = 0;
+    let blitzCorrect = 0;
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.35);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(180, now + 0.15);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.21);
+        }
+      } catch (e) {}
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function makePlusPair(maxN = maxRange, carry = carryMode) {
+      if (maxN <= 10) {
+        const a = randInt(1, 8);
+        const b = randInt(1, 10 - a);
+        return [a, b];
+      }
+      if (carry === 'yes') {
+        // Zehnerübergang: a in 2..9, b in (11-a)..9 so a+b in 11..18
+        const a = randInt(2, 9);
+        const b = randInt(11 - a, 9);
+        return [a, b];
+      }
+      if (carry === 'no') {
+        // Ohne Zehnerübergang im ZR 20: z. B. 11..18 + 1..(20-a)
+        const a = randInt(10, 18);
+        const b = randInt(1, 20 - a);
+        return [a, b];
+      }
+      // Mixed up to 20 (prefer sums > 10)
+      if (Math.random() < 0.55) {
+        const a = randInt(3, 9);
+        const b = randInt(11 - a, 9);
+        return [a, b];
+      } else {
+        const a = randInt(10, 17);
+        const b = randInt(1, 20 - a);
+        return [a, b];
+      }
+    }
+
+    function renderDotsInteractive(a, b, hideSecond = false) {
+      const total = a + b;
+      const rows = (maxRange > 10 || total > 10) ? 2 : 1;
+      let html = '';
+      for (let r = 0; r < rows; r++) {
+        html += '<div class="dot-row">';
+        for (let i = 0; i < 10; i++) {
+          const idx = r * 10 + i;
+          let cls = 'dot';
+          if (idx < a) cls += ' blue';
+          else if (idx < total) cls += hideSecond ? ' red-outline' : ' red';
+          if (i === 4) cls += ' gap-after';
+          html += `<span class="${cls}"></span>`;
+        }
+        html += '</div>';
+      }
+      return html;
+    }
+
+    // ============== INTERACTIVE LOGIC ==============
+    function buildNumpad() {
+      const pad = document.getElementById('numpad');
+      let html = '';
+      for (let n = 0; n <= maxRange; n++) {
+        html += `<button class="num-btn" data-val="${n}">${n}</button>`;
+      }
+      pad.innerHTML = html;
+      pad.querySelectorAll('.num-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.val), btn));
+      });
+    }
+
+    function generateTask() {
+      taskSolved = false;
+      document.getElementById('btn-next').style.display = 'none';
+      document.querySelectorAll('#numpad .num-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+
+      const blitzBar = document.getElementById('blitz-bar');
+      blitzBar.classList.toggle('show', currentGame === 'blitz');
+      if (currentGame === 'blitz') {
+        document.getElementById('blitz-label').textContent = `Aufgabe ${Math.min(blitzStep + 1, 10)} / 10`;
+        document.getElementById('blitz-fill').style.width = `${(blitzStep / 10) * 100}%`;
+      }
+
+      const [a, b] = makePlusPair(maxRange, carryMode);
+      const sum = a + b;
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner info';
+
+      if (currentGame === 'gap') {
+        const hideFirst = Math.random() < 0.45;
+        task = {
+          type: 'gap', a, b, sum,
+          hideFirst,
+          answer: hideFirst ? a : b
+        };
+        fb.textContent = 'Welche Zahl gehört in das blaue Kästchen?';
+      } else if (currentGame === 'swap') {
+        let sa = a, sb = b;
+        if (sa === sb) sb = sa > 1 ? sa - 1 : sa + 1;
+        task = {
+          type: 'swap', a: sa, b: sb, sum: sa + sb,
+          step: 0, // 0 = first eq, 1 = swapped eq
+          answer: sa + sb
+        };
+        fb.textContent = 'Löse zuerst die linke Aufgabe und dann die Tauschaufgabe!';
+      } else {
+        task = { type: currentGame, a, b, sum, answer: sum };
+        fb.textContent = 'Tippe unten auf das richtige Ergebnis!';
+      }
+
+      renderTask();
+    }
+
+    function renderTask(wrongVal = null) {
+      const container = document.getElementById('eq-container');
+      const helper = document.getElementById('dots-helper');
+
+      if (task.type === 'gap') {
+        const slotCls = `eq-slot ${taskSolved ? 'solved' : (wrongVal !== null ? 'wrong' : '')}`;
+        const slotVal = taskSolved ? task.answer : (wrongVal !== null ? wrongVal : '?');
+        container.innerHTML = task.hideFirst
+          ? `<div class="big-equation"><span class="${slotCls}">${slotVal}</span><span class="eq-plus">+</span><span>${task.b}</span><span>=</span><span>${task.sum}</span></div>`
+          : `<div class="big-equation"><span>${task.a}</span><span class="eq-plus">+</span><span class="${slotCls}">${slotVal}</span><span>=</span><span>${task.sum}</span></div>`;
+        helper.classList.toggle('hidden', !showHelper);
+        helper.innerHTML = renderDotsInteractive(task.hideFirst ? task.b : task.a, task.answer, !taskSolved);
+      } else if (task.type === 'swap') {
+        const s1Solved = task.step > 0 || taskSolved;
+        const s2Solved = taskSolved;
+        container.innerHTML = `
+          <div class="swap-row">
+            <div class="swap-card ${!s1Solved ? 'active' : 'done'}">
+              <div class="big-equation">
+                <span>${task.a}</span><span class="eq-plus">+</span><span>${task.b}</span><span>=</span>
+                <span class="eq-slot ${s1Solved ? 'solved' : (wrongVal !== null && task.step === 0 ? 'wrong' : '')}">${s1Solved ? task.sum : (wrongVal !== null && task.step === 0 ? wrongVal : '?')}</span>
+              </div>
+            </div>
+            <div style="font-size:28px;">🔄</div>
+            <div class="swap-card ${s1Solved && !s2Solved ? 'active' : (s2Solved ? 'done' : '')}">
+              <div class="big-equation">
+                <span>${task.b}</span><span class="eq-plus">+</span><span>${task.a}</span><span>=</span>
+                <span class="eq-slot ${s2Solved ? 'solved' : (wrongVal !== null && task.step === 1 ? 'wrong' : '')}">${s2Solved ? task.sum : (wrongVal !== null && task.step === 1 ? wrongVal : '?')}</span>
+              </div>
+            </div>
+          </div>
+        `;
+        helper.classList.toggle('hidden', !showHelper);
+        helper.innerHTML = renderDotsInteractive(task.step === 0 ? task.a : task.b, task.step === 0 ? task.b : task.a, false);
+      } else {
+        const slotCls = `eq-slot ${taskSolved ? 'solved' : (wrongVal !== null ? 'wrong' : '')}`;
+        const slotVal = taskSolved ? task.sum : (wrongVal !== null ? wrongVal : '?');
+        container.innerHTML = `
+          <div class="big-equation">
+            <span>${task.a}</span><span class="eq-plus">+</span><span>${task.b}</span><span>=</span>
+            <span class="${slotCls}">${slotVal}</span>
+          </div>
+        `;
+        helper.classList.toggle('hidden', !showHelper || currentGame === 'blitz');
+        helper.innerHTML = renderDotsInteractive(task.a, task.b, false);
+      }
+    }
+
+    function handleAnswer(val, btnEl) {
+      if (taskSolved) return;
+      const fb = document.getElementById('feedback-banner');
+
+      if (val === task.answer) {
+        if (task.type === 'swap' && task.step === 0) {
+          task.step = 1;
+          playTone('ok');
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `✅ Genau! ${task.a} + ${task.b} = ${task.sum}. Und was ist die Tauschaufgabe ${task.b} + ${task.a}?`;
+          renderTask();
+          return;
+        }
+
+        taskSolved = true;
+        score++;
+        streak++;
+        document.getElementById('score-count').textContent = score;
+        document.getElementById('streak-count').textContent = streak;
+        if (btnEl) btnEl.classList.add('correct');
+        playTone('ok');
+        renderTask();
+
+        if (currentGame === 'blitz') {
+          blitzStep++;
+          blitzCorrect++;
+          document.getElementById('blitz-fill').style.width = `${(blitzStep / 10) * 100}%`;
+          if (blitzStep >= 10) {
+            fb.className = 'feedback-banner ok';
+            fb.textContent = `🏆 Blitz-Runde geschafft! Alle 10 Aufgaben gelöst!`;
+            const nextBtn = document.getElementById('btn-next');
+            nextBtn.textContent = '🔄 Neue Blitz-Runde starten';
+            nextBtn.style.display = 'inline-block';
+            return;
+          }
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `⚡ Richtig! (${blitzStep} / 10)`;
+          setTimeout(generateTask, 650);
+          return;
+        }
+
+        fb.className = 'feedback-banner ok';
+        fb.textContent = task.type === 'swap'
+          ? `🌟 Super! Bei Tauschaufgaben kommt immer das gleiche Ergebnis (${task.sum}) heraus!`
+          : (streak >= 3 ? `🌟 Stark! ${val} ist richtig! (${streak} in Folge!)` : `✅ Richtig! Die Lösung ist ${val}.`);
+        const nextBtn = document.getElementById('btn-next');
+        nextBtn.textContent = 'Nächste Aufgabe →';
+        nextBtn.style.display = 'inline-block';
+      } else {
+        streak = 0;
+        document.getElementById('streak-count').textContent = streak;
+        if (btnEl) btnEl.classList.add('wrong');
+        playTone('err');
+        fb.className = 'feedback-banner err';
+        fb.textContent = `Fast! ${val} stimmt noch nicht – probier es noch mal!`;
+        renderTask(val);
+      }
+    }
+
+    // ============== PRINT WORKSHEETS GENERATOR ==============
+    function renderPrintStrip(a, b, maxN) {
+      const rows = (maxN > 10 || a + b > 10) ? 2 : 1;
+      let html = '<div class="p-strip">';
+      for (let r = 0; r < rows; r++) {
+        html += '<div class="p-strip-row">';
+        for (let i = 0; i < 10; i++) {
+          const idx = r * 10 + i;
+          let cls = 'p-dot';
+          if (idx < a) cls += ' blue';
+          else if (idx < a + b) cls += ' red';
+          if (i === 4) cls += ' gap';
+          html += `<span class="${cls}"></span>`;
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+      return html;
+    }
+
+    function buildPrintSheets() {
+      const maxN = maxRange;
+      document.querySelectorAll('.range-label').forEach(el => el.textContent = `(bis ${maxN})`);
+      document.querySelectorAll('.footer-range').forEach(el => el.textContent = `Zahlenraum bis ${maxN}`);
+
+      // Blatt 1: Punktefeld + 9 Plusaufgaben
+      const p1Dots = [];
+      while (p1Dots.length < 6) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (!p1Dots.some(p => p[0] === a && p[1] === b)) p1Dots.push([a, b]);
+      }
+      document.getElementById('p1-dots').innerHTML = p1Dots.map(([a, b]) => `
+        <div class="p-dot-card">
+          ${renderPrintStrip(a, b, maxN)}
+          <div class="p-eq">
+            <span class="box">${a}</span> <span class="plus">+</span>
+            <span class="box">${b}</span> <span>=</span>
+            <span class="box">${a + b}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const p1Eqs = [];
+      while (p1Eqs.length < 9) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (!p1Eqs.some(p => p[0] === a && p[1] === b)) p1Eqs.push([a, b]);
+      }
+      document.getElementById('p1-eqs').innerHTML = p1Eqs.map(([a, b]) => `
+        <div class="eq-pill">${a} <span style="color:var(--blue)">+</span> ${b} = <span class="box">${a + b}</span></div>
+      `).join('');
+
+      // Blatt 2: Rechenpäckchen (3 Stück à 4 Aufgaben) + Tauschaufgaben (6 Paare)
+      const packs = maxN === 10 ? [
+        (() => { const a = randInt(1, 5); return [0,1,2,3].map(i => [a, 1 + i]); })(),
+        (() => { const b = randInt(2, 5); return [0,1,2,3].map(i => [1 + i, b]); })(),
+        (() => { const s = randInt(7, 10); return [0,1,2,3].map(i => [1 + i, s - 1 - i]); })()
+      ] : [
+        (() => { const a = randInt(5, 8); return [0,1,2,3].map(i => [a, 5 + i]); })(),
+        (() => { const a = randInt(11, 14); return [0,1,2,3].map(i => [a, 2 + i]); })(),
+        (() => { const s = randInt(14, 18); return [0,1,2,3].map(i => [5 + i, s - 5 - i]); })()
+      ];
+      document.getElementById('p2-packs').innerHTML = packs.map(rows => `
+        <div class="pack-box">
+          ${rows.map(([a, b]) => `
+            <div class="pack-row">
+              <span>${a} <span style="color:var(--blue)">+</span> ${b} =</span>
+              <span class="box">${a + b}</span>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+
+      const swaps = [];
+      while (swaps.length < 6) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (a !== b && !swaps.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a))) {
+          swaps.push([a, b]);
+        }
+      }
+      document.getElementById('p2-swaps').innerHTML = swaps.map(([a, b]) => `
+        <div class="swap-print-item">
+          <span>${a} + ${b} = <span class="box">${a + b}</span></span>
+          <span style="color:#94a3b8;">🔄</span>
+          <span>${b} + ${a} = <span class="box">${a + b}</span></span>
+        </div>
+      `).join('');
+
+      // Blatt 3: Lückenaufgaben (9) + 6 Rechenmauern
+      const gaps = [];
+      while (gaps.length < 9) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (!gaps.some(p => p[0] === a && p[1] === b)) gaps.push([a, b]);
+      }
+      document.getElementById('p3-gaps').innerHTML = gaps.map(([a, b], idx) => {
+        const s = a + b;
+        return idx % 2 === 0
+          ? `<div class="eq-pill">${a} + <span class="box">${b}</span> = ${s}</div>`
+          : `<div class="eq-pill"><span class="box">${a}</span> + ${b} = ${s}</div>`;
+      }).join('');
+
+      const walls = [];
+      while (walls.length < 6) {
+        const b1 = randInt(1, maxN === 10 ? 4 : 6);
+        const b2 = randInt(1, maxN === 10 ? 3 : 5);
+        const b3 = randInt(1, maxN === 10 ? 4 : 6);
+        const m1 = b1 + b2, m2 = b2 + b3, top = m1 + m2;
+        if (top <= maxN) walls.push({ b1, b2, b3, m1, m2, top });
+      }
+      document.getElementById('p3-walls').innerHTML = walls.map((w, idx) => {
+        const missingBase = idx >= 4;
+        return `
+          <div class="wall">
+            <div class="wall-row"><div class="brick top blank">${w.top}</div></div>
+            <div class="wall-row">
+              <div class="brick ${missingBase ? '' : 'blank'}">${w.m1}</div>
+              <div class="brick blank">${w.m2}</div>
+            </div>
+            <div class="wall-row">
+              <div class="brick">${w.b1}</div>
+              <div class="brick ${missingBase ? 'blank' : ''}">${w.b2}</div>
+              <div class="brick">${w.b3}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Blatt 4: 12 Mix-Aufgaben + 3 Rechengeschichten
+      const mix = [];
+      while (mix.length < 12) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (!mix.some(p => p[0] === a && p[1] === b)) mix.push([a, b]);
+      }
+      document.getElementById('p4-mix').innerHTML = mix.map(([a, b]) => `
+        <div class="eq-pill">${a} <span style="color:var(--blue)">+</span> ${b} = <span class="box">${a + b}</span></div>
+      `).join('');
+
+      const [s1a, s1b] = makePlusPair(maxN, 'all');
+      const [s2a, s2b] = makePlusPair(maxN, 'all');
+      const [s3a, s3b] = makePlusPair(maxN, 'all');
+      const stories = [
+        {
+          icon: '🍎',
+          text: `Mia hat <strong>${s1a}</strong> rote Äpfel im Korb. Oma legt noch <strong>${s1b}</strong> grüne Äpfel dazu. Wie viele Äpfel sind es jetzt?`,
+          a: s1a, b: s1b, unit: 'Äpfel'
+        },
+        {
+          icon: '🐦',
+          text: `Auf dem Baum sitzen <strong>${s2a}</strong> Vögel. Es fliegen <strong>${s2b}</strong> weitere Vögel herbei. Wie viele Vögel sitzen nun auf dem Baum?`,
+          a: s2a, b: s2b, unit: 'Vögel'
+        },
+        {
+          icon: '🎈',
+          text: `Tom hat <strong>${s3a}</strong> blaue Luftballons und <strong>${s3b}</strong> gelbe Luftballons. Wie viele Luftballons hat Tom zusammen?`,
+          a: s3a, b: s3b, unit: 'Luftballons'
+        }
+      ];
+      document.getElementById('p4-stories').innerHTML = stories.map(st => `
+        <div class="story-card">
+          <div class="story-text">${st.icon} ${st.text}</div>
+          <div class="story-ans">
+            <span>Rechnung: <span class="box">${st.a}</span> + <span class="box">${st.b}</span> = <span class="box">${st.a + st.b}</span></span>
+            <span>Antwort: Es sind <span class="box">${st.a + st.b}</span> ${st.unit}.</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ============== EVENTS ==============
+    document.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.dataset.mode = btn.dataset.setMode;
+      });
+    });
+
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        maxRange = Number(btn.dataset.range);
+        document.getElementById('subfilter-bar').classList.toggle('show', maxRange === 20);
+        blitzStep = 0;
+        buildNumpad();
+        generateTask();
+        buildPrintSheets();
+      });
+    });
+
+    document.querySelectorAll('[data-carry]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-carry]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        carryMode = btn.dataset.carry;
+        generateTask();
+      });
+    });
+
+    document.querySelectorAll('#game-tabs .mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#game-tabs .mode-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGame = btn.dataset.game;
+        blitzStep = 0;
+        blitzCorrect = 0;
+        generateTask();
+      });
+    });
+
+    document.getElementById('btn-next').addEventListener('click', () => {
+      if (currentGame === 'blitz' && blitzStep >= 10) {
+        blitzStep = 0;
+        blitzCorrect = 0;
+      }
+      generateTask();
+    });
+
+    document.getElementById('btn-skip').addEventListener('click', generateTask);
+    document.getElementById('btn-shuffle').addEventListener('click', buildPrintSheets);
+
+    document.getElementById('btn-helper').addEventListener('click', (e) => {
+      showHelper = !showHelper;
+      e.currentTarget.classList.toggle('active', showHelper);
+      renderTask();
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.classList.toggle('active', soundOn);
+      e.currentTarget.textContent = soundOn ? '🔊 Ton' : '🔇 Ton aus';
+    });
+
+    document.getElementById('btn-solutions').addEventListener('click', (e) => {
+      document.body.classList.toggle('show-solutions');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    document.getElementById('btn-bw').addEventListener('click', (e) => {
+      document.body.classList.toggle('bw-mode');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    // Init
+    buildNumpad();
+    generateTask();
+    buildPrintSheets();
+  </script>
+</body>
+</html>

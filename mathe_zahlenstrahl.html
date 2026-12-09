@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathe: Zahlenstrahl – Interaktiv &amp; Druckvorlagen (bis 10 &amp; 20)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #eef2f7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #5eead4;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --amber: #d97706;
+      --green: #16a34a;
+      --purple: #7c3aed;
+      --sol-color: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* ================= TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 10px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-link:hover { background: #1e293b; }
+
+    .toolbar-title h1 {
+      font-size: 17px;
+      margin: 0;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+
+    .toolbar-title p {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+
+    .control-group > label {
+      font-weight: 700;
+      color: #334155;
+      margin-right: 2px;
+    }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .chip.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent-dark);
+    }
+
+    .btn-action {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-action:hover { background: #0369a1; }
+    .btn-action.secondary {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-action.secondary:hover { background: #e2e8f0; }
+    .btn-action.secondary.active {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #4ade80;
+    }
+
+    .btn-print {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+    .btn-print:hover { background: #15803d; }
+
+    .print-only-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    body[data-mode="interactive"] .print-only-controls { display: none; }
+    body[data-mode="interactive"] .print-view { display: none; }
+    body[data-mode="print"] .interactive-view { display: none; }
+
+    /* ================= INTERACTIVE VIEW ================= */
+    .interactive-view {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .mode-tab {
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #334155;
+      transition: all 0.15s;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .mode-tab:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .mode-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .play-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 24px 26px 28px;
+      border: 3px solid var(--accent-border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .play-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .task-prompt {
+      text-align: center;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 700;
+      color: #0f172a;
+      margin: 6px 0 16px;
+      line-height: 1.35;
+    }
+
+    .task-prompt .hl-blue { color: var(--blue); }
+    .task-prompt .hl-red { color: var(--red); }
+    .task-prompt .hl-teal { color: var(--accent-dark); }
+
+    .interactive-svg-box {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 10px 10px;
+      margin-bottom: 18px;
+    }
+
+    .interactive-svg-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+
+    .tick-btn { cursor: pointer; }
+    .tick-btn:hover .tick-hover-ring { opacity: 0.25; }
+
+    .feedback-banner {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 16px;
+      transition: all 0.2s;
+    }
+    .feedback-banner.ok { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+    .feedback-banner.err { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+    .feedback-banner.info { background: #f0f9ff; color: #0369a1; border: 2px solid #bae6fd; font-size: 15px; }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+      gap: 8px;
+      max-width: 720px;
+      margin: 0 auto 16px;
+    }
+
+    .num-btn {
+      cursor: pointer;
+      padding: 12px 6px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.1s;
+    }
+    .num-btn:hover { background: #f0fdfa; border-color: var(--accent); }
+    .num-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .num-btn.correct { background: #16a34a; color: #fff; border-color: #15803d; box-shadow: 0 3px 0 #15803d; }
+    .num-btn.wrong { background: #fee2e2; color: #b91c1c; border-color: #f87171; }
+
+    .play-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-next {
+      cursor: pointer;
+      padding: 11px 24px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+    .btn-next:hover { background: var(--accent-dark); }
+
+    /* ================= A4 PRINT VIEW ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      padding: 9mm 12mm 9mm 18mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet-header {
+      background: linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 55%, #fef3c7 100%);
+      border: 2px solid #99f6e4;
+      border-radius: 13px;
+      padding: 2.6mm 4.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+
+    .header-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5pt;
+      width: 10.5mm;
+      height: 10.5mm;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--accent-dark);
+      flex-shrink: 0;
+    }
+
+    .header-titles h2 { margin: 0; font-size: 14.5pt; line-height: 1.15; color: #0f172a; }
+    .header-titles p { margin: 1px 0 0; font-size: 9pt; color: #334155; font-weight: 700; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .name-line { font-size: 9pt; color: #475569; display: flex; align-items: baseline; gap: 5px; }
+    .name-line .line { display: inline-block; width: 34mm; border-bottom: 1.5px dashed #94a3b8; }
+    .stars-tracker { display: flex; align-items: center; gap: 3px; font-size: 8.5pt; color: #64748b; }
+    .star-outline { font-size: 12pt; color: #f59e0b; line-height: 1; }
+
+    .sheet-card {
+      border-radius: 13px;
+      padding: 3.2mm 4.2mm 3.5mm;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+      flex: 1;
+    }
+    .sheet-card.c-blue { background: #f0f9ff; border-color: #7dd3fc; }
+    .sheet-card.c-amber { background: #fffbeb; border-color: #fcd34d; }
+    .sheet-card.c-green { background: #f0fdf4; border-color: #86efac; }
+    .sheet-card.c-purple { background: #faf5ff; border-color: #d8b4fe; }
+    .sheet-card.c-rose { background: #fff1f2; border-color: #fda4af; }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 10.5pt;
+      color: #0f172a;
+    }
+
+    .task-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 6.2mm;
+      height: 6.2mm;
+      border-radius: 50%;
+      background: #0284c7;
+      color: #fff;
+      font-size: 9.5pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .c-amber .task-num { background: #d97706; }
+    .c-green .task-num { background: #16a34a; }
+    .c-purple .task-num { background: #7c3aed; }
+    .c-rose .task-num { background: #e11d48; }
+
+    .nl-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2.8mm;
+      flex: 1;
+      justify-content: space-around;
+    }
+
+    .nl-item {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2mm 3mm;
+    }
+
+    .nl-item svg { width: 100%; height: auto; display: block; }
+
+    .nl-eq-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 1.5mm;
+      font-size: 13.5pt;
+      font-weight: 700;
+    }
+
+    .op-plus { color: var(--blue); }
+    .op-minus { color: var(--red); }
+
+    .box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 9.5mm;
+      height: 8.5mm;
+      border: 1.8px solid #475569;
+      border-radius: 6px;
+      background: #ffffff;
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: transparent;
+      padding: 0 2px;
+    }
+
+    .hop-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2.5mm;
+    }
+
+    .hop-item {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 2mm 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10pt;
+      gap: 6px;
+    }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 1.5mm;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Solutions toggle */
+    .nl-sol-only { display: none; }
+    body.show-solutions .nl-sol-only { display: inline; }
+    body.show-solutions .box { color: var(--sol-color); border-color: #16a34a; background: #f0fdf4; }
+
+    /* BW Mode */
+    body.bw-mode .sheet-header,
+    body.bw-mode .sheet-card {
+      background: #ffffff !important;
+      border-color: #94a3b8 !important;
+    }
+    body.bw-mode .header-badge,
+    body.bw-mode .task-num {
+      background: #334155 !important;
+      box-shadow: none !important;
+    }
+
+    /* ================= PRINT MEDIA ================= */
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .interactive-view { display: none !important; }
+      .print-view { display: block !important; }
+      .pages-container { margin: 0; gap: 0; max-width: none; }
+      .a4-page {
+        margin: 0;
+        box-shadow: none;
+        border-radius: 0;
+        width: 210mm;
+        height: 297mm;
+      }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body data-mode="interactive">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="home-link" href="index.html">🏠 Startseite</a>
+      <div class="toolbar-title">
+        <h1>📏 Mathe: Zahlenstrahl</h1>
+        <p>Interaktive Übungen &amp; 4 A4-Arbeitsblätter (bis 10 &amp; bis 20)</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Modus:</label>
+        <button class="chip active" data-set-mode="interactive">🎮 Interaktiv</button>
+        <button class="chip" data-set-mode="print">🖨️ Druckvorlagen (4)</button>
+      </div>
+
+      <div class="control-group">
+        <label>Zahlenraum:</label>
+        <button class="chip active" data-range="10">Bis 10</button>
+        <button class="chip" data-range="20">Bis 20</button>
+      </div>
+
+      <button class="btn-action secondary active" id="btn-sound" title="Ton an/aus">🔊 Ton</button>
+
+      <div class="print-only-controls">
+        <button class="btn-action" id="btn-shuffle">🎲 Neue Aufgaben</button>
+        <button class="btn-action secondary" id="btn-solutions">✓ Lösungen</button>
+        <button class="btn-action secondary" id="btn-bw">🖨️ Farbsparend</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERAKTIVER BEREICH ================= -->
+  <main class="interactive-view">
+    <div class="mode-tabs" id="game-tabs">
+      <button class="mode-tab active" data-game="find">🔍 Zahl finden</button>
+      <button class="mode-tab" data-game="hop">🐸 Frosch-Hüpfen</button>
+      <button class="mode-tab" data-game="calc">➕ Plus &amp; Minus am Strahl</button>
+    </div>
+
+    <section class="play-card">
+      <div class="play-top">
+        <div class="score-pill">⭐ Sterne: <span id="star-count">0</span> &nbsp;|&nbsp; 🔥 Serie: <span id="streak-count">0</span></div>
+        <button class="btn-action secondary" id="btn-skip">⏭️ Andere Aufgabe</button>
+      </div>
+
+      <div class="task-prompt" id="task-prompt">Welche Zahl zeigt der Pfeil?</div>
+
+      <div class="interactive-svg-box" id="interactive-nl"></div>
+
+      <div class="feedback-banner info" id="feedback-banner">
+        Tippe unten auf die richtige Zahl oder klicke direkt auf den Zahlenstrahl!
+      </div>
+
+      <div class="numpad" id="numpad"></div>
+
+      <div class="play-actions">
+        <button class="btn-next" id="btn-next" style="display:none;">Nächste Aufgabe →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DRUCKVORLAGEN (4 A4-BLÄTTER) ================= -->
+  <div class="print-view">
+    <div class="pages-container">
+      <!-- Blatt 1 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">1</div>
+            <div class="header-titles">
+              <h2>Zahlenstrahl entdecken <span class="range-label">(bis 10)</span></h2>
+              <p>Fehlende Zahlen eintragen &amp; Pfeilzahlen ablesen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-blue">
+          <div class="card-title-row"><span class="task-num">1</span> Trage die fehlenden Zahlen am Zahlenstrahl ein!</div>
+          <div class="nl-stack" id="p1-fill"></div>
+        </div>
+
+        <div class="sheet-card c-amber" style="flex: 0.85;">
+          <div class="card-title-row"><span class="task-num">2</span> Welche Zahlen zeigen die Pfeile? Schreibe sie in die Kästchen!</div>
+          <div class="nl-stack" id="p1-arrows"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenstrahl · Blatt 1</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 2 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">2</div>
+            <div class="header-titles">
+              <h2>Hüpfen am Zahlenstrahl <span class="range-label">(bis 10)</span></h2>
+              <p>Vorwärts und rückwärts springen &amp; Sprungketten</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-green" style="flex: 0.95;">
+          <div class="card-title-row"><span class="task-num">1</span> Nutze den Zahlenstrahl als Hilfe. Wo landet der Frosch?</div>
+          <div class="nl-item" id="p2-helper"></div>
+          <div class="hop-grid" id="p2-hops"></div>
+        </div>
+
+        <div class="sheet-card c-purple" style="flex: 1.05;">
+          <div class="card-title-row"><span class="task-num">2</span> Sprungketten: Verfolge die Bögen und trage die fehlenden Zahlen ein!</div>
+          <div class="nl-stack" id="p2-chains"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenstrahl · Blatt 2</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 3 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">3</div>
+            <div class="header-titles">
+              <h2>Plusrechnen am Zahlenstrahl <span class="range-label">(bis 10)</span></h2>
+              <p>Plus-Sprünge ablesen &amp; selbst einzeichnen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-blue" style="flex: 0.85;">
+          <div class="card-title-row"><span class="task-num">1</span> Lies die Plusaufgabe am Zahlenstrahl ab!</div>
+          <div class="nl-stack" id="p3-read"></div>
+        </div>
+
+        <div class="sheet-card c-green" style="flex: 1.15;">
+          <div class="card-title-row"><span class="task-num">2</span> Zeichne den Plus-Sprung ein und schreibe das Ergebnis!</div>
+          <div class="nl-stack" id="p3-draw"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenstrahl · Blatt 3</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 4 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">4</div>
+            <div class="header-titles">
+              <h2>Minus &amp; Mix am Zahlenstrahl <span class="range-label">(bis 10)</span></h2>
+              <p>Rückwärtssprünge &amp; gemischtes Rechnen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-rose" style="flex: 0.85;">
+          <div class="card-title-row"><span class="task-num">1</span> Lies die Minusaufgabe am Zahlenstrahl ab!</div>
+          <div class="nl-stack" id="p4-read"></div>
+        </div>
+
+        <div class="sheet-card c-amber" style="flex: 1.15;">
+          <div class="card-title-row"><span class="task-num">2</span> Achtung: Plus oder Minus? Zeichne den Sprung ein und rechne!</div>
+          <div class="nl-stack" id="p4-draw"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenstrahl · Blatt 4</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // ============== STATE & AUDIO ==============
+    let maxRange = 10;
+    let currentGame = 'find'; // 'find' | 'hop' | 'calc'
+    let soundOn = true;
+    let stars = 0;
+    let streak = 0;
+    let currentTask = null;
+    let taskSolved = false;
+    let audioCtx = null;
+
+    function playTone(ok) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (ok) {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.37);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(180, now + 0.16);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        }
+      } catch (e) {}
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ============== SVG NUMBER LINE RENDERER (0..10 & 0..20) ==============
+    function nlX(n, maxN) {
+      if (maxN <= 10) return 32 + n * 48;
+      return 24 + n * 25;
+    }
+
+    function renderNumberLineSVG(opts = {}) {
+      const maxN = opts.maxN || maxRange;
+      const hiddenNums = opts.hiddenNums || [];
+      const arrows = opts.arrows || [];
+      const jumps = opts.jumps || [];
+      const frogAt = opts.frogAt !== undefined ? opts.frogAt : null;
+      const clickable = !!opts.clickable;
+      const highlightAnswer = opts.highlightAnswer !== undefined ? opts.highlightAnswer : null;
+
+      const hasTop = arrows.length > 0 || jumps.length > 0 || frogAt !== null;
+      const axisY = hasTop ? 62 : 20;
+      const height = axisY + 44;
+      const uid = 'nl' + Math.floor(Math.random() * 1e9);
+      const is20 = maxN > 10;
+
+      const defs = `
+        <defs>
+          <marker id="${uid}-axis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+          </marker>
+          <marker id="${uid}-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+          <marker id="${uid}-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          </marker>
+          <marker id="${uid}-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+          </marker>
+          <marker id="${uid}-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/>
+          </marker>
+          <marker id="${uid}-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+          </marker>
+        </defs>
+      `;
+
+      const axisEndX = is20 ? 548 : 540;
+      let content = `<line x1="16" y1="${axisY}" x2="${axisEndX}" y2="${axisY}" stroke="#334155" stroke-width="2.5" marker-end="url(#${uid}-axis)"/>`;
+
+      for (let n = 0; n <= maxN; n++) {
+        const x = nlX(n, maxN);
+        const isMajor = n % 5 === 0;
+        const tickHalf = isMajor ? 10 : 6;
+        const sw = isMajor ? 2.5 : 1.7;
+        const isHidden = hiddenNums.includes(n);
+        const isHl = highlightAnswer === n;
+
+        const tickMarkup = `
+          <line x1="${x}" y1="${axisY - tickHalf}" x2="${x}" y2="${axisY + tickHalf}" stroke="${isHl ? '#16a34a' : '#334155'}" stroke-width="${isHl ? 3.5 : sw}"/>
+          ${isHl ? `<circle cx="${x}" cy="${axisY}" r="7" fill="#16a34a"/>` : ''}
+        `;
+
+        let labelMarkup = '';
+        if (isHidden) {
+          const bw = is20 ? 20 : 26;
+          const bh = is20 ? 20 : 23;
+          const fs = is20 ? 11.5 : 14;
+          labelMarkup = `
+            <rect x="${x - bw / 2}" y="${axisY + 13}" width="${bw}" height="${bh}" rx="5" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+            <text class="nl-sol-only" x="${x}" y="${axisY + (is20 ? 27 : 29)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#15803d">${n}</text>
+          `;
+        } else {
+          const fs = is20 ? (isMajor ? 12.5 : 11) : (isMajor ? 15 : 14);
+          labelMarkup = `<text x="${x}" y="${axisY + 29}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${isHl ? '#15803d' : '#0f172a'}">${n}</text>`;
+        }
+
+        if (clickable) {
+          const hitW = is20 ? 24 : 44;
+          content += `
+            <g class="tick-btn" data-tick="${n}">
+              <rect x="${x - hitW / 2}" y="${axisY - 22}" width="${hitW}" height="62" fill="transparent"/>
+              <circle class="tick-hover-ring" cx="${x}" cy="${axisY}" r="${is20 ? 10 : 14}" fill="#0d9488" opacity="0"/>
+              ${tickMarkup}
+              ${labelMarkup}
+            </g>
+          `;
+        } else {
+          content += tickMarkup + labelMarkup;
+        }
+      }
+
+      // Arrows from above
+      arrows.forEach((a) => {
+        const n = typeof a === 'object' ? a.n : a;
+        const showQ = typeof a === 'object' && a.question;
+        const x = nlX(n, maxN);
+        const bw = is20 ? 22 : 26;
+        content += `
+          <rect x="${x - bw / 2}" y="4" width="${bw}" height="22" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+          ${showQ
+            ? `<text x="${x}" y="20" text-anchor="middle" font-size="14" font-weight="700" fill="#d97706">?</text>`
+            : `<text class="nl-sol-only" x="${x}" y="20" text-anchor="middle" font-size="${is20 ? 12 : 14}" font-weight="700" fill="#15803d">${n}</text>`
+          }
+          <line x1="${x}" y1="27" x2="${x}" y2="${axisY - 12}" stroke="#d97706" stroke-width="2.3" marker-end="url(#${uid}-amber)"/>
+        `;
+      });
+
+      // Frog marker
+      if (frogAt !== null) {
+        const fx = nlX(frogAt, maxN);
+        content += `
+          <circle cx="${fx}" cy="${axisY}" r="5.5" fill="#16a34a"/>
+          <text x="${fx}" y="${axisY - 14}" text-anchor="middle" font-size="22">🐸</text>
+        `;
+      }
+
+      // Jump arcs
+      jumps.forEach((j) => {
+        const x1 = nlX(j.from, maxN);
+        const x2 = nlX(j.to, maxN);
+        const midX = (x1 + x2) / 2;
+        const span = Math.abs(j.to - j.from);
+        const arcH = Math.min(44, 18 + span * (is20 ? 2.5 : 4));
+        const ctrlY = axisY - arcH - 14;
+        const labelY = Math.max(15, axisY - arcH * 0.72 - 12);
+
+        const colKey = j.solutionOnly ? 'green' : (j.color || 'blue');
+        const strokeMap = { blue: '#2563eb', red: '#dc2626', green: '#15803d', purple: '#7c3aed' };
+        const stroke = strokeMap[colKey] || '#2563eb';
+        const wrapClass = j.solutionOnly ? ' class="nl-sol-only"' : '';
+
+        content += `
+          <g${wrapClass}>
+            <circle cx="${x1}" cy="${axisY}" r="4.5" fill="${stroke}"/>
+            <path d="M ${x1} ${axisY - 3} Q ${midX} ${ctrlY} ${x2} ${axisY - 9}" fill="none" stroke="${stroke}" stroke-width="2.5" marker-end="url(#${uid}-${colKey})"/>
+            ${j.label ? `
+              <rect x="${midX - 17}" y="${labelY - 12}" width="34" height="17" rx="8" fill="#ffffff" stroke="${stroke}" stroke-width="1.4"/>
+              <text x="${midX}" y="${labelY + 1}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${stroke}">${j.label}</text>
+            ` : ''}
+          </g>
+        `;
+      });
+
+      return `<svg viewBox="0 0 560 ${height}">${defs}${content}</svg>`;
+    }
+
+    // ============== INTERACTIVE GAME LOGIC ==============
+    function buildNumpad() {
+      const pad = document.getElementById('numpad');
+      let html = '';
+      for (let n = 0; n <= maxRange; n++) {
+        html += `<button class="num-btn" data-val="${n}">${n}</button>`;
+      }
+      pad.innerHTML = html;
+      pad.querySelectorAll('.num-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleGuess(Number(btn.dataset.val), btn));
+      });
+    }
+
+    function generateInteractiveTask() {
+      taskSolved = false;
+      document.getElementById('btn-next').style.display = 'none';
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner info';
+
+      if (currentGame === 'find') {
+        const target = randInt(1, maxRange - 1);
+        // Keep 0, 5, 10 (, 15, 20) visible; hide others
+        const hidden = [];
+        for (let i = 0; i <= maxRange; i++) {
+          if (i % 5 !== 0) hidden.push(i);
+        }
+        currentTask = { type: 'find', answer: target, hidden };
+        document.getElementById('task-prompt').innerHTML = `🔍 Welche Zahl zeigt der <span class="hl-teal">Pfeil</span>?`;
+        fb.textContent = 'Tippe unten auf die richtige Zahl!';
+        renderInteractiveLine();
+      } else if (currentGame === 'hop') {
+        const forward = Math.random() < 0.55;
+        let start, step, ans;
+        if (forward) {
+          start = randInt(1, maxRange - 3);
+          step = randInt(2, Math.min(maxRange === 10 ? 4 : 7, maxRange - start));
+          ans = start + step;
+          currentTask = { type: 'hop', start, step, op: '+', answer: ans };
+          document.getElementById('task-prompt').innerHTML =
+            `🐸 Der Frosch startet bei <span class="hl-teal">${start}</span> und hüpft <span class="hl-blue">+${step} vor</span>. Wo landet er?`;
+        } else {
+          start = randInt(4, maxRange);
+          step = randInt(2, Math.min(maxRange === 10 ? 4 : 7, start - 1));
+          ans = start - step;
+          currentTask = { type: 'hop', start, step, op: '−', answer: ans };
+          document.getElementById('task-prompt').innerHTML =
+            `🐸 Der Frosch startet bei <span class="hl-teal">${start}</span> und hüpft <span class="hl-red">−${step} zurück</span>. Wo landet er?`;
+        }
+        fb.textContent = 'Klicke direkt auf die Ziel-Zahl am Zahlenstrahl oder tippe sie unten ein!';
+        renderInteractiveLine();
+      } else {
+        const isPlus = Math.random() < 0.6;
+        let a, b, ans;
+        if (isPlus) {
+          a = randInt(1, maxRange - 2);
+          b = randInt(1, Math.min(maxRange === 10 ? 6 : 9, maxRange - a));
+          ans = a + b;
+          currentTask = { type: 'calc', a, b, op: '+', answer: ans };
+          document.getElementById('task-prompt').innerHTML =
+            `➕ Rechne am Zahlenstrahl: <span class="hl-blue">${a} + ${b} = ?</span>`;
+        } else {
+          a = randInt(3, maxRange);
+          b = randInt(1, Math.min(maxRange === 10 ? 6 : 9, a - 1));
+          ans = a - b;
+          currentTask = { type: 'calc', a, b, op: '−', answer: ans };
+          document.getElementById('task-prompt').innerHTML =
+            `➖ Rechne am Zahlenstrahl: <span class="hl-red">${a} − ${b} = ?</span>`;
+        }
+        fb.textContent = 'Klicke das Ergebnis direkt auf dem Zahlenstrahl oder auf dem Zahlenfeld an!';
+        renderInteractiveLine();
+      }
+
+      document.querySelectorAll('#numpad .num-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+    }
+
+    function renderInteractiveLine(solved = false) {
+      const wrap = document.getElementById('interactive-nl');
+      let svg = '';
+      if (currentTask.type === 'find') {
+        svg = renderNumberLineSVG({
+          maxN: maxRange,
+          hiddenNums: solved ? currentTask.hidden.filter(n => n !== currentTask.answer) : currentTask.hidden,
+          arrows: [{ n: currentTask.answer, question: !solved }],
+          highlightAnswer: solved ? currentTask.answer : null
+        });
+      } else if (currentTask.type === 'hop') {
+        svg = renderNumberLineSVG({
+          maxN: maxRange,
+          frogAt: solved ? currentTask.answer : currentTask.start,
+          jumps: solved ? [{
+            from: currentTask.start,
+            to: currentTask.answer,
+            label: `${currentTask.op}${currentTask.step}`,
+            color: currentTask.op === '+' ? 'blue' : 'red'
+          }] : [],
+          clickable: !solved,
+          highlightAnswer: solved ? currentTask.answer : null
+        });
+      } else {
+        svg = renderNumberLineSVG({
+          maxN: maxRange,
+          jumps: solved ? [{
+            from: currentTask.a,
+            to: currentTask.answer,
+            label: `${currentTask.op}${currentTask.b}`,
+            color: currentTask.op === '+' ? 'blue' : 'red'
+          }] : [{
+            from: currentTask.a,
+            to: currentTask.a,
+            color: currentTask.op === '+' ? 'blue' : 'red'
+          }],
+          frogAt: solved ? null : currentTask.a,
+          clickable: !solved,
+          highlightAnswer: solved ? currentTask.answer : null
+        });
+      }
+      wrap.innerHTML = svg;
+      wrap.querySelectorAll('.tick-btn').forEach(g => {
+        g.addEventListener('click', () => {
+          const val = Number(g.dataset.tick);
+          const btn = document.querySelector(`#numpad .num-btn[data-val="${val}"]`);
+          handleGuess(val, btn);
+        });
+      });
+    }
+
+    function handleGuess(val, btnEl) {
+      if (taskSolved) return;
+      const fb = document.getElementById('feedback-banner');
+      if (val === currentTask.answer) {
+        taskSolved = true;
+        stars++;
+        streak++;
+        document.getElementById('star-count').textContent = stars;
+        document.getElementById('streak-count').textContent = streak;
+        if (btnEl) btnEl.classList.add('correct');
+        playTone(true);
+        fb.className = 'feedback-banner ok';
+        fb.textContent = streak >= 3
+          ? `🌟 Super! ${val} ist richtig! (${streak} in Folge!)`
+          : `✅ Genau richtig! Die Lösung ist ${val}.`;
+        renderInteractiveLine(true);
+        document.getElementById('btn-next').style.display = 'inline-block';
+      } else {
+        streak = 0;
+        document.getElementById('streak-count').textContent = streak;
+        if (btnEl) btnEl.classList.add('wrong');
+        playTone(false);
+        fb.className = 'feedback-banner err';
+        fb.textContent = val < currentTask.answer
+          ? `Fast! ${val} ist noch zu klein – probier es noch mal!`
+          : `Fast! ${val} ist etwas zu groß – probier es noch mal!`;
+      }
+    }
+
+    // ============== PRINT WORKSHEETS GENERATOR ==============
+    function buildPrintSheets() {
+      const maxN = maxRange;
+      document.querySelectorAll('.range-label').forEach(el => el.textContent = `(bis ${maxN})`);
+      document.querySelectorAll('.footer-range').forEach(el => el.textContent = `Zahlenraum bis ${maxN}`);
+
+      // Blatt 1: Entdecken
+      let fillConfigs;
+      if (maxN === 10) {
+        fillConfigs = [
+          [2, 4, 6, 8],
+          [1, 3, 5, 7, 9],
+          [1, 2, 4, 6, 8, 9],
+          [0, 2, 3, 5, 7, 9, 10]
+        ];
+      } else {
+        fillConfigs = [
+          [2, 4, 6, 8, 12, 14, 16, 18],
+          [1, 3, 7, 9, 11, 13, 17, 19],
+          [2, 3, 6, 8, 11, 14, 16, 18, 19],
+          [1, 4, 5, 7, 9, 12, 15, 17, 19]
+        ];
+      }
+      document.getElementById('p1-fill').innerHTML = fillConfigs.map(h => `
+        <div class="nl-item">${renderNumberLineSVG({ maxN, hiddenNums: h })}</div>
+      `).join('');
+
+      const arrowPool = [];
+      for (let i = 1; i < maxN; i++) if (i % 5 !== 0) arrowPool.push(i);
+      const hiddenBase = [];
+      for (let i = 0; i <= maxN; i++) if (i % 5 !== 0) hiddenBase.push(i);
+      const a1 = shuffle(arrowPool).slice(0, maxN === 10 ? 4 : 5).sort((a, b) => a - b);
+      const a2 = shuffle(arrowPool).slice(0, maxN === 10 ? 4 : 5).sort((a, b) => a - b);
+      document.getElementById('p1-arrows').innerHTML = [a1, a2].map(arr => `
+        <div class="nl-item">${renderNumberLineSVG({ maxN, hiddenNums: hiddenBase, arrows: arr })}</div>
+      `).join('');
+
+      // Blatt 2: Hüpfen & Ketten
+      document.getElementById('p2-helper').innerHTML = renderNumberLineSVG({ maxN });
+      const hops = [];
+      for (let i = 0; i < 6; i++) {
+        const fwd = i % 2 === 0;
+        if (fwd) {
+          const s = randInt(1, maxN - 4);
+          const st = randInt(2, Math.min(maxN === 10 ? 4 : 7, maxN - s));
+          hops.push({ text: `Start bei <strong>${s}</strong>, hüpfe <strong>+${st}</strong> vor:`, ans: s + st });
+        } else {
+          const s = randInt(Math.floor(maxN / 2), maxN);
+          const st = randInt(2, Math.min(maxN === 10 ? 4 : 7, s - 1));
+          hops.push({ text: `Start bei <strong>${s}</strong>, hüpfe <strong>−${st}</strong> zurück:`, ans: s - st });
+        }
+      }
+      document.getElementById('p2-hops').innerHTML = hops.map(h => `
+        <div class="hop-item">
+          <span>🐸 ${h.text}</span>
+          <span class="box">${h.ans}</span>
+        </div>
+      `).join('');
+
+      const chains = maxN === 10 ? (() => {
+        const c1 = randInt(0, 2), c2 = randInt(1, 2), c3 = randInt(8, 10);
+        return [
+          {
+            jumps: [
+              { from: c1, to: c1 + 2, label: '+2', color: 'purple' },
+              { from: c1 + 2, to: c1 + 4, label: '+2', color: 'purple' },
+              { from: c1 + 4, to: c1 + 6, label: '+2', color: 'purple' }
+            ],
+            hidden: [c1 + 2, c1 + 4, c1 + 6]
+          },
+          {
+            jumps: [
+              { from: c2, to: c2 + 3, label: '+3', color: 'blue' },
+              { from: c2 + 3, to: c2 + 5, label: '+2', color: 'blue' },
+              { from: c2 + 5, to: c2 + 8, label: '+3', color: 'blue' }
+            ],
+            hidden: [c2 + 3, c2 + 5, c2 + 8]
+          },
+          {
+            jumps: [
+              { from: c3, to: c3 - 2, label: '−2', color: 'red' },
+              { from: c3 - 2, to: c3 - 4, label: '−2', color: 'red' },
+              { from: c3 - 4, to: c3 - 6, label: '−2', color: 'red' }
+            ],
+            hidden: [c3 - 2, c3 - 4, c3 - 6]
+          }
+        ];
+      })() : (() => {
+        const c1 = randInt(1, 4), c2 = randInt(2, 5), c3 = randInt(16, 20);
+        return [
+          {
+            jumps: [
+              { from: c1, to: c1 + 4, label: '+4', color: 'purple' },
+              { from: c1 + 4, to: c1 + 8, label: '+4', color: 'purple' },
+              { from: c1 + 8, to: c1 + 12, label: '+4', color: 'purple' }
+            ],
+            hidden: [c1 + 4, c1 + 8, c1 + 12]
+          },
+          {
+            jumps: [
+              { from: c2, to: c2 + 5, label: '+5', color: 'blue' },
+              { from: c2 + 5, to: c2 + 9, label: '+4', color: 'blue' },
+              { from: c2 + 9, to: c2 + 14, label: '+5', color: 'blue' }
+            ],
+            hidden: [c2 + 5, c2 + 9, c2 + 14]
+          },
+          {
+            jumps: [
+              { from: c3, to: c3 - 4, label: '−4', color: 'red' },
+              { from: c3 - 4, to: c3 - 8, label: '−4', color: 'red' },
+              { from: c3 - 8, to: c3 - 12, label: '−4', color: 'red' }
+            ],
+            hidden: [c3 - 4, c3 - 8, c3 - 12]
+          }
+        ];
+      })();
+
+      document.getElementById('p2-chains').innerHTML = chains.map(ch => `
+        <div class="nl-item">${renderNumberLineSVG({ maxN, hiddenNums: ch.hidden, jumps: ch.jumps })}</div>
+      `).join('');
+
+      // Blatt 3: Plus
+      const p3Read = [];
+      while (p3Read.length < 2) {
+        const a = randInt(1, Math.floor(maxN * 0.6));
+        const b = randInt(2, Math.min(maxN === 10 ? 5 : 9, maxN - a));
+        if (!p3Read.some(p => p[0] === a && p[1] === b)) p3Read.push([a, b]);
+      }
+      document.getElementById('p3-read').innerHTML = p3Read.map(([a, b]) => `
+        <div class="nl-item">
+          ${renderNumberLineSVG({ maxN, jumps: [{ from: a, to: a + b, label: `+${b}`, color: 'blue' }] })}
+          <div class="nl-eq-row">
+            <span class="box">${a}</span> <span class="op-plus">+</span>
+            <span class="box">${b}</span> <span>=</span>
+            <span class="box">${a + b}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const p3Draw = [];
+      while (p3Draw.length < 3) {
+        const a = randInt(1, Math.floor(maxN * 0.65));
+        const b = randInt(2, Math.min(maxN === 10 ? 5 : 9, maxN - a));
+        if (!p3Draw.some(p => p[0] === a && p[1] === b) && !p3Read.some(p => p[0] === a && p[1] === b)) {
+          p3Draw.push([a, b]);
+        }
+      }
+      document.getElementById('p3-draw').innerHTML = p3Draw.map(([a, b]) => `
+        <div class="nl-item">
+          ${renderNumberLineSVG({ maxN, jumps: [{ from: a, to: a + b, label: `+${b}`, solutionOnly: true }] })}
+          <div class="nl-eq-row">
+            <span>${a}</span> <span class="op-plus">+</span>
+            <span>${b}</span> <span>=</span>
+            <span class="box">${a + b}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Blatt 4: Minus & Mix
+      const p4Read = [];
+      while (p4Read.length < 2) {
+        const a = randInt(Math.floor(maxN * 0.55), maxN);
+        const b = randInt(2, Math.min(maxN === 10 ? 6 : 9, a - 1));
+        if (!p4Read.some(p => p[0] === a && p[1] === b)) p4Read.push([a, b]);
+      }
+      document.getElementById('p4-read').innerHTML = p4Read.map(([a, b]) => `
+        <div class="nl-item">
+          ${renderNumberLineSVG({ maxN, jumps: [{ from: a, to: a - b, label: `−${b}`, color: 'red' }] })}
+          <div class="nl-eq-row">
+            <span class="box">${a}</span> <span class="op-minus">−</span>
+            <span class="box">${b}</span> <span>=</span>
+            <span class="box">${a - b}</span>
+          </div>
+        </div>
+      `).join('');
+
+      const p4Draw = [
+        (() => { const a = randInt(Math.floor(maxN * 0.6), maxN), b = randInt(2, Math.min(maxN === 10 ? 5 : 9, a - 1)); return { a, b, op: '−', res: a - b }; })(),
+        (() => { const a = randInt(2, Math.floor(maxN * 0.55)), b = randInt(2, Math.min(maxN === 10 ? 5 : 9, maxN - a)); return { a, b, op: '+', res: a + b }; })(),
+        (() => { const a = randInt(Math.floor(maxN * 0.6), maxN), b = randInt(2, Math.min(maxN === 10 ? 5 : 9, a - 1)); return { a, b, op: '−', res: a - b }; })()
+      ];
+      document.getElementById('p4-draw').innerHTML = p4Draw.map(t => `
+        <div class="nl-item">
+          ${renderNumberLineSVG({ maxN, jumps: [{ from: t.a, to: t.res, label: `${t.op}${t.b}`, solutionOnly: true }] })}
+          <div class="nl-eq-row">
+            <span>${t.a}</span>
+            <span class="${t.op === '+' ? 'op-plus' : 'op-minus'}">${t.op}</span>
+            <span>${t.b}</span> <span>=</span>
+            <span class="box">${t.res}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ============== EVENTS ==============
+    document.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.dataset.mode = btn.dataset.setMode;
+      });
+    });
+
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        maxRange = Number(btn.dataset.range);
+        buildNumpad();
+        generateInteractiveTask();
+        buildPrintSheets();
+      });
+    });
+
+    document.querySelectorAll('#game-tabs .mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#game-tabs .mode-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGame = btn.dataset.game;
+        generateInteractiveTask();
+      });
+    });
+
+    document.getElementById('btn-next').addEventListener('click', generateInteractiveTask);
+    document.getElementById('btn-skip').addEventListener('click', generateInteractiveTask);
+    document.getElementById('btn-shuffle').addEventListener('click', buildPrintSheets);
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.classList.toggle('active', soundOn);
+      e.currentTarget.textContent = soundOn ? '🔊 Ton' : '🔇 Ton aus';
+    });
+
+    document.getElementById('btn-solutions').addEventListener('click', (e) => {
+      document.body.classList.toggle('show-solutions');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    document.getElementById('btn-bw').addEventListener('click', (e) => {
+      document.body.classList.toggle('bw-mode');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    // Init
+    buildNumpad();
+    generateInteractiveTask();
+    buildPrintSheets();
+  </script>
+</body>
+</html>
