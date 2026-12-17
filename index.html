@@ -33,6 +33,9 @@
       --indigo: #4f46e5;
       --indigo-soft: #eef2ff;
       --indigo-border: #a5b4fc;
+      --orange: #ea580c;
+      --orange-soft: #fff7ed;
+      --orange-border: #fdba74;
     }
 
     * {
@@ -156,6 +159,11 @@
       background: linear-gradient(180deg, var(--indigo-soft) 0%, #ffffff 42%);
     }
 
+    .card-orange {
+      border-color: var(--orange-border);
+      background: linear-gradient(180deg, var(--orange-soft) 0%, #ffffff 42%);
+    }
+
     .card-top {
       display: flex;
       align-items: center;
@@ -221,6 +229,7 @@
     .card-teal .cta { background: var(--teal); }
     .card-rose .cta { background: var(--rose); }
     .card-indigo .cta { background: var(--indigo); }
+    .card-orange .cta { background: var(--orange); }
 
     footer {
       text-align: center;
@@ -299,6 +308,16 @@
         <h2>Mathe: Zahlenhäuser</h2>
         <p>Zahlen sicher zerlegen mit Punkte-Hilfe, Dachzahl-Profi &amp; Wunsch-Haus – interaktiv oder als 4 A4-Arbeitsblätter.</p>
         <span class="cta">Zahlenhäuser starten →</span>
+      </a>
+
+      <a class="card card-orange" href="mathe_rechenstaebe.html">
+        <div class="card-top">
+          <div class="icon-circle" aria-hidden="true">🧱</div>
+          <span class="tag">Animiert + A4 · bis 10 &amp; 20</span>
+        </div>
+        <h2>Zahlenhäuser mit Rechenstäben</h2>
+        <p>Animierte farbige Rechenstäbe zeigen Schritt für Schritt, welcher Stab genau passt – inkl. 4 A4-Druckvorlagen.</p>
+        <span class="cta">Rechenstäbe starten →</span>
       </a>
 
       <a class="card card-indigo" href="mathe_plus.html">

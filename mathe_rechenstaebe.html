@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathe: Zahlenhäuser mit Rechenstäben – Animiert &amp; Druckvorlagen (bis 10 &amp; 20)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #eef2f7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --accent: #ea580c;
+      --accent-dark: #c2410c;
+      --accent-soft: #fff7ed;
+      --accent-border: #fdba74;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --green: #16a34a;
+      --sol-color: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* ================= TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 10px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-link:hover { background: #1e293b; }
+
+    .toolbar-title h1 { font-size: 17px; margin: 0; color: #0f172a; line-height: 1.2; }
+    .toolbar-title p { margin: 1px 0 0; font-size: 12px; color: #64748b; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+    .control-group > label { font-weight: 700; color: #334155; margin-right: 2px; }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
+
+    .btn-action {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .btn-action:hover { background: #0369a1; }
+    .btn-action.accent { background: var(--accent); }
+    .btn-action.accent:hover { background: var(--accent-dark); }
+    .btn-action.secondary { background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; }
+    .btn-action.secondary:hover { background: #e2e8f0; }
+    .btn-action.secondary.active { background: #dcfce7; color: #166534; border-color: #4ade80; }
+
+    .btn-print {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+    .btn-print:hover { background: #15803d; }
+
+    .print-only-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    body[data-mode="interactive"] .print-only-controls { display: none; }
+    body[data-mode="interactive"] .print-view { display: none; }
+    body[data-mode="print"] .interactive-view { display: none; }
+
+    /* ================= INTERACTIVE VIEW ================= */
+    .interactive-view {
+      max-width: 980px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #334155;
+      transition: all 0.15s;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .mode-tab:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .mode-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+
+    .picker-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 16px;
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+    }
+    .picker-bar.show { display: flex; }
+
+    .pick-num {
+      cursor: pointer;
+      min-width: 38px;
+      height: 36px;
+      border-radius: 9px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .pick-num.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
+
+    .play-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 24px 26px;
+      border: 3px solid var(--accent-border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .play-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .play-stage {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .play-stage { grid-template-columns: 1fr; }
+    }
+
+    /* Interactive House */
+    .big-house {
+      width: 100%;
+      max-width: 246px;
+      margin: 0 auto;
+    }
+
+    .big-roof {
+      width: 100%;
+      height: 78px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 9px;
+    }
+    .big-roof svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .big-roof-num {
+      position: relative;
+      z-index: 2;
+      min-width: 54px;
+      height: 42px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 3px solid var(--house-color, #ea580c);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--house-color, #ea580c);
+      padding: 0 8px;
+    }
+
+    .big-house-body {
+      border: 3.5px solid var(--house-color, #ea580c);
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .big-floor {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 2px solid #e2e8f0;
+      transition: background 0.15s;
+    }
+    .big-floor.active-floor { background: #fff7ed; }
+
+    .big-cell {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 23px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .big-cell:first-child { border-right: 2px solid #e2e8f0; }
+
+    .slot-btn {
+      cursor: pointer;
+      width: 64px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2.5px dashed #94a3b8;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .slot-btn.active {
+      border-style: solid;
+      border-color: var(--accent);
+      background: #fff7ed;
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.2);
+    }
+    .slot-btn.solved {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .slot-btn.wrong {
+      border-style: solid;
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* ================= ANIMATED RECHENSTÄBE STAGE ================= */
+    .rod-stage-card {
+      background: linear-gradient(180deg, #fffbeb 0%, #f8fafc 100%);
+      border: 2.5px solid #fde68a;
+      border-radius: 18px;
+      padding: 14px 16px 16px;
+      margin-bottom: 14px;
+    }
+
+    .rod-stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .rod-stage-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #92400e;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rod-canvas {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      overflow: hidden;
+    }
+
+    /* Subtle unit grid behind rods */
+    .rod-track-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rod-track-row:last-of-type { margin-bottom: 6px; }
+
+    .track-label {
+      width: 58px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .track-rail {
+      position: relative;
+      flex: 1;
+      height: 44px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+    }
+
+    .target-guide-line {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      width: 2.5px;
+      border-right: 2.5px dashed #ea580c;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.75;
+    }
+
+    /* Individual Cuisenaire Rod */
+    .rod-piece {
+      height: 100%;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 2px 4px rgba(15, 23, 42, 0.12);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .rod-piece.composite {
+      padding: 0;
+      box-shadow: none;
+      background: transparent !important;
+      display: inline-flex;
+      gap: 0;
+      overflow: visible;
+    }
+
+    .rod-sub {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      position: relative;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 2px 4px rgba(15, 23, 42, 0.12);
+    }
+    .rod-sub.first { border-radius: 8px 0 0 8px; }
+    .rod-sub.second { border-radius: 0 8px 8px 0; border-left: 2px solid rgba(255,255,255,0.65); }
+
+    /* Unit tick marks inside rods */
+    .show-ticks .rod-piece:not(.composite)::before,
+    .show-ticks .rod-sub::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(100% / var(--u, 1) - 1.5px),
+        rgba(255, 255, 255, 0.45) calc(100% / var(--u, 1) - 1.5px),
+        rgba(255, 255, 255, 0.45) calc(100% / var(--u, 1))
+      );
+      pointer-events: none;
+    }
+    .show-ticks .rod-piece.light-rod::before,
+    .show-ticks .rod-sub.light-rod::before {
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(100% / var(--u, 1) - 1.5px),
+        rgba(15, 23, 42, 0.22) calc(100% / var(--u, 1) - 1.5px),
+        rgba(15, 23, 42, 0.22) calc(100% / var(--u, 1))
+      );
+    }
+
+    .rod-gap {
+      height: 100%;
+      border-radius: 8px;
+      border: 2.5px dashed #94a3b8;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f8fafc,
+        #f8fafc 6px,
+        #f1f5f9 6px,
+        #f1f5f9 12px
+      );
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #64748b;
+      flex-shrink: 0;
+      transition: width 0.3s ease;
+    }
+
+    .rod-piece.slide-in {
+      animation: rodSlideIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .rod-piece.snap-ok {
+      animation: rodSnapOk 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      outline: 3px solid #16a34a;
+      outline-offset: 1px;
+    }
+
+    .rod-piece.try-wrong {
+      animation: rodShake 0.45s ease;
+      outline: 3px solid #dc2626;
+      outline-offset: 1px;
+    }
+
+    .rod-piece.step-building {
+      outline: 3px solid #f59e0b;
+      outline-offset: 1px;
+    }
+
+    @keyframes rodSlideIn {
+      from { transform: translateX(48px) scale(0.92); opacity: 0.2; }
+      to { transform: translateX(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes rodSnapOk {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes rodShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      55% { transform: translateX(6px); }
+      80% { transform: translateX(-3px); }
+    }
+
+    /* Ruler ticks underneath the rod canvas */
+    .ruler-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .ruler-scale {
+      flex: 1;
+      display: flex;
+      padding: 0 3px;
+    }
+    .ruler-cell {
+      flex: 1;
+      text-align: right;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      border-right: 1px solid #cbd5e1;
+      padding-right: 2px;
+      line-height: 1.2;
+    }
+    .ruler-cell.major { color: #475569; border-right-color: #64748b; }
+
+    .rod-equation-readout {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: #334155;
+      min-height: 24px;
+    }
+
+    /* Feedback + Numpad with Rod Colors */
+    .feedback-banner {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .feedback-banner.ok { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+    .feedback-banner.err { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+    .feedback-banner.info { background: #f0f9ff; color: #0369a1; border: 2px solid #bae6fd; font-size: 14.5px; }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .num-btn {
+      cursor: pointer;
+      padding: 8px 4px 6px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.1s;
+    }
+    .num-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .num-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+
+    .btn-rod-swatch {
+      height: 6px;
+      border-radius: 999px;
+      display: block;
+    }
+
+    .play-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-next {
+      cursor: pointer;
+      padding: 10px 22px;
+      border-radius: 13px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+    .btn-next:hover { background: var(--accent-dark); }
+
+    /* ================= A4 PRINT VIEW ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      padding: 9mm 12mm 9mm 18mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet-header {
+      background: linear-gradient(135deg, #ffedd5 0%, #fef3c7 52%, #e0f2fe 100%);
+      border: 2px solid #fdba74;
+      border-radius: 13px;
+      padding: 2.6mm 4.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5pt;
+      width: 10.5mm;
+      height: 10.5mm;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--accent-dark);
+      flex-shrink: 0;
+    }
+    .header-titles h2 { margin: 0; font-size: 14pt; line-height: 1.15; color: #0f172a; }
+    .header-titles p { margin: 1px 0 0; font-size: 8.8pt; color: #334155; font-weight: 700; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .name-line { font-size: 9pt; color: #475569; display: flex; align-items: baseline; gap: 5px; }
+    .name-line .line { display: inline-block; width: 34mm; border-bottom: 1.5px dashed #94a3b8; }
+    .stars-tracker { display: flex; align-items: center; gap: 3px; font-size: 8.5pt; color: #64748b; }
+    .star-outline { font-size: 12pt; color: #f59e0b; line-height: 1; }
+
+    /* Legend strip for Rechenstäbe on Sheet 1 */
+    .rod-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      justify-content: center;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 1.6mm 2.5mm;
+    }
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #334155;
+    }
+    .legend-dot {
+      width: 4.5mm;
+      height: 3.5mm;
+      border-radius: 3px;
+      border: 1px solid rgba(15,23,42,0.2);
+    }
+
+    .sheet-card {
+      border-radius: 13px;
+      padding: 3mm 4mm 3.4mm;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+      flex: 1;
+    }
+    .sheet-card.c-blue { background: #f0f9ff; border-color: #7dd3fc; }
+    .sheet-card.c-green { background: #f0fdf4; border-color: #86efac; }
+    .sheet-card.c-amber { background: #fffbeb; border-color: #fcd34d; }
+    .sheet-card.c-purple { background: #faf5ff; border-color: #d8b4fe; }
+    .sheet-card.c-rose { background: #fff1f2; border-color: #fda4af; }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 10pt;
+      color: #0f172a;
+    }
+    .task-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 6mm;
+      height: 6mm;
+      border-radius: 50%;
+      background: #ea580c;
+      color: #fff;
+      font-size: 9pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .c-blue .task-num { background: #0284c7; }
+    .c-green .task-num { background: #16a34a; }
+    .c-purple .task-num { background: #7c3aed; }
+    .c-rose .task-num { background: #e11d48; }
+
+    /* Print House + Rods pair */
+    .print-pair-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3.5mm;
+      flex: 1;
+      align-items: stretch;
+    }
+
+    .print-rod-house-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2.5mm 3mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2mm;
+    }
+
+    .prh-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      border-bottom: 1.2px solid #e2e8f0;
+      padding-bottom: 1.5mm;
+    }
+
+    .prh-roof-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      font-size: 11pt;
+      color: #0f172a;
+    }
+    .prh-roof-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 9mm;
+      height: 7.5mm;
+      border-radius: 6px;
+      border: 2px solid var(--hc, #ea580c);
+      background: #ffffff;
+      color: var(--hc, #ea580c);
+      font-weight: 700;
+      font-size: 12pt;
+    }
+    .prh-roof-box.blank { color: transparent; border-style: dashed; }
+
+    .prh-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+      flex: 1;
+      justify-content: space-around;
+    }
+
+    .prh-row {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+    }
+
+    .prh-bar {
+      flex: 1;
+      height: 6.2mm;
+      display: flex;
+      border: 1.2px solid #64748b;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .prh-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5pt;
+      font-weight: 700;
+      position: relative;
+    }
+    .prh-seg.known {
+      border-right: 1.4px solid #334155;
+    }
+    .prh-seg.unknown {
+      background: #f8fafc !important;
+      color: transparent !important;
+    }
+    .prh-seg.target-bar {
+      width: 100%;
+    }
+
+    .prh-eq {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5pt;
+      font-weight: 700;
+      flex-shrink: 0;
+      min-width: 24mm;
+      justify-content: flex-end;
+    }
+
+    .p-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 7.2mm;
+      height: 6.8mm;
+      border: 1.5px solid #475569;
+      border-radius: 5px;
+      background: #ffffff;
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: transparent;
+      padding: 0 2px;
+    }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 1.5mm;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Solutions */
+    body.show-solutions .p-box,
+    body.show-solutions .prh-roof-box.blank {
+      color: var(--sol-color);
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    body.show-solutions .prh-seg.unknown {
+      background: #dcfce7 !important;
+      color: #15803d !important;
+    }
+
+    /* BW Mode */
+    body.bw-mode .sheet-header,
+    body.bw-mode .sheet-card {
+      background: #ffffff !important;
+      border-color: #94a3b8 !important;
+    }
+    body.bw-mode .header-badge,
+    body.bw-mode .task-num {
+      background: #334155 !important;
+      box-shadow: none !important;
+    }
+    body.bw-mode .prh-seg.known,
+    body.bw-mode .prh-seg.target-bar {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .interactive-view { display: none !important; }
+      .print-view { display: block !important; }
+      .pages-container { margin: 0; gap: 0; max-width: none; }
+      .a4-page { margin: 0; box-shadow: none; border-radius: 0; width: 210mm; height: 297mm; }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body data-mode="interactive">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="home-link" href="index.html">🏠 Startseite</a>
+      <div class="toolbar-title">
+        <h1>🧱 Mathe: Zahlenhäuser mit Rechenstäben</h1>
+        <p>Animierte Rechenstäbe als Lösungshilfe &amp; 4 A4-Arbeitsblätter (bis 10 &amp; bis 20)</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Modus:</label>
+        <button class="chip active" data-set-mode="interactive">🎮 Interaktiv</button>
+        <button class="chip" data-set-mode="print">🖨️ Druckvorlagen (4)</button>
+      </div>
+
+      <div class="control-group">
+        <label>Zahlenraum:</label>
+        <button class="chip active" data-range="10">Bis 10</button>
+        <button class="chip" data-range="20">Bis 20</button>
+      </div>
+
+      <button class="btn-action secondary active" id="btn-sound">🔊 Ton</button>
+
+      <div class="print-only-controls">
+        <button class="btn-action" id="btn-shuffle">🎲 Neue Aufgaben</button>
+        <button class="btn-action secondary" id="btn-solutions">✓ Lösungen</button>
+        <button class="btn-action secondary" id="btn-bw">🖨️ Farbsparend</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERAKTIVER BEREICH ================= -->
+  <main class="interactive-view">
+    <div class="mode-tabs" id="game-tabs">
+      <button class="mode-tab active" data-game="floors">🏠 Etagen mit Rechenstäben</button>
+      <button class="mode-tab" data-game="roof">🔺 Dachzahl finden (Profi)</button>
+      <button class="mode-tab" data-game="pick">🎯 Wunsch-Haus wählen</button>
+    </div>
+
+    <div class="picker-bar" id="picker-bar"></div>
+
+    <section class="play-card">
+      <div class="play-top">
+        <div class="score-pill">⭐ Häuser gelöst: <span id="house-count">0</span> &nbsp;|&nbsp; 🔥 Serie: <span id="streak-count">0</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action secondary active" id="btn-ticks">📏 Einteilung</button>
+          <button class="btn-action secondary" id="btn-new-house">🎲 Neues Haus</button>
+        </div>
+      </div>
+
+      <div class="play-stage">
+        <div id="interactive-house-wrap"></div>
+
+        <div>
+          <!-- Animierte Rechenstäbe-Rechenhilfe -->
+          <div class="rod-stage-card">
+            <div class="rod-stage-header">
+              <div class="rod-stage-title">🧱 Rechenstäbe-Hilfe (Längen vergleichen)</div>
+              <button class="btn-action accent" id="btn-animate-hint">🎬 Lösung animieren</button>
+            </div>
+            <div class="rod-canvas show-ticks" id="rod-canvas"></div>
+            <div class="rod-equation-readout" id="rod-readout"></div>
+          </div>
+
+          <div class="feedback-banner info" id="feedback-banner">
+            Tippe auf die fehlende Zahl – die Rechenstäbe zeigen dir, ob sie genau passt!
+          </div>
+
+          <div class="numpad" id="numpad"></div>
+
+          <div class="play-actions">
+            <button class="btn-next" id="btn-next" style="display:none;">Nächstes Haus →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DRUCKVORLAGEN (4 A4-BLÄTTER) ================= -->
+  <div class="print-view">
+    <div class="pages-container">
+      <!-- Blatt 1 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">1</div>
+            <div class="header-titles">
+              <h2>Rechenstab-Häuser – Start <span class="range-label">(bis 10)</span></h2>
+              <p>Längen vergleichen &amp; fehlende Zahlen ergänzen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="rod-legend" id="p1-legend"></div>
+
+        <div class="sheet-card c-blue">
+          <div class="card-title-row"><span class="task-num">1</span> Male den fehlenden Stab aus und schreibe die passende Zahl!</div>
+          <div class="print-pair-grid" id="p1-top"></div>
+        </div>
+
+        <div class="sheet-card c-green">
+          <div class="card-title-row"><span class="task-num">2</span> Noch zwei Rechenstab-Häuser zum Üben!</div>
+          <div class="print-pair-grid" id="p1-bot"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenhäuser mit Rechenstäben · Blatt 1</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 2 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">2</div>
+            <div class="header-titles">
+              <h2>Rechenstab-Häuser – Mittel <span class="range-label">(bis 10)</span></h2>
+              <p>Zahlen sicher mit Rechenstäben zerlegen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-amber">
+          <div class="card-title-row"><span class="task-num">1</span> Welche Stablänge fehlt bis zur Dachzahl?</div>
+          <div class="print-pair-grid" id="p2-top"></div>
+        </div>
+
+        <div class="sheet-card c-purple">
+          <div class="card-title-row"><span class="task-num">2</span> Ergänze auch diese beiden Rechenstab-Häuser!</div>
+          <div class="print-pair-grid" id="p2-bot"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenhäuser mit Rechenstäben · Blatt 2</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 3 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">3</div>
+            <div class="header-titles">
+              <h2>Rechenstab-Häuser – Groß <span class="range-label">(bis 10)</span></h2>
+              <p>Die großen Zahlen mit Rechenstäben zerlegen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-rose">
+          <div class="card-title-row"><span class="task-num">1</span> Große Zahlen zerlegen – vergleiche die Stäbe!</div>
+          <div class="print-pair-grid" id="p3-top"></div>
+        </div>
+
+        <div class="sheet-card c-blue">
+          <div class="card-title-row"><span class="task-num">2</span> Starke Rechenstab-Häuser!</div>
+          <div class="print-pair-grid" id="p3-bot"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenhäuser mit Rechenstäben · Blatt 3</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 4 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">4</div>
+            <div class="header-titles">
+              <h2>Rechenstab-Häuser – Profi &amp; Mix <span class="range-label">(bis 10)</span></h2>
+              <p>Dachzahl herausfinden &amp; bunter Abschluss-Mix</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-purple">
+          <div class="card-title-row"><span class="task-num">1</span> Profi-Aufgabe: Rechne die obersten beiden Stäbe zusammen für die Dachzahl!</div>
+          <div class="print-pair-grid" id="p4-top"></div>
+        </div>
+
+        <div class="sheet-card c-green">
+          <div class="card-title-row"><span class="task-num">2</span> Bunter Abschluss-Mix!</div>
+          <div class="print-pair-grid" id="p4-bot"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenhäuser mit Rechenstäben · Blatt 4</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // Klassische Cuisenaire-Farben (1–10)
+    const ROD_STYLES = {
+      0:  { bg: '#f1f5f9', fg: '#64748b', border: '#cbd5e1', name: 'Leer', light: true },
+      1:  { bg: '#f8fafc', fg: '#1e293b', border: '#94a3b8', name: 'Weiß', light: true },
+      2:  { bg: '#ef4444', fg: '#ffffff', border: '#b91c1c', name: 'Rot', light: false },
+      3:  { bg: '#84cc16', fg: '#1a2e05', border: '#4d7c0f', name: 'Hellgrün', light: true },
+      4:  { bg: '#a855f7', fg: '#ffffff', border: '#7e22ce', name: 'Lila', light: false },
+      5:  { bg: '#facc15', fg: '#422006', border: '#ca8a04', name: 'Gelb', light: true },
+      6:  { bg: '#15803d', fg: '#ffffff', border: '#166534', name: 'Dunkelgrün', light: false },
+      7:  { bg: '#334155', fg: '#ffffff', border: '#0f172a', name: 'Schwarz', light: false },
+      8:  { bg: '#92400e', fg: '#ffffff', border: '#78350f', name: 'Braun', light: false },
+      9:  { bg: '#2563eb', fg: '#ffffff', border: '#1d4ed8', name: 'Blau', light: false },
+      10: { bg: '#f97316', fg: '#ffffff', border: '#c2410c', name: 'Orange', light: false }
+    };
+
+    const HOUSE_PALETTE = ['#ea580c', '#0284c7', '#16a34a', '#7c3aed', '#e11d48', '#0d9488'];
+
+    let maxRange = 10;
+    let currentGame = 'floors'; // 'floors' | 'roof' | 'pick'
+    let pickedTarget = 7;
+    let soundOn = true;
+    let showTicks = true;
+    let solvedHouses = 0;
+    let streak = 0;
+    let houseState = null;
+    let activeSlotId = null;
+    let animTimers = [];
+    let isAnimating = false;
+    let audioCtx = null;
+
+    function clearAnimations() {
+      animTimers.forEach(id => clearTimeout(id));
+      animTimers = [];
+      isAnimating = false;
+    }
+
+    function playTone(type, stepIdx = 0) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'step') {
+          // Gentle ascending pentatonic note per counted unit
+          const freqs = [392, 440, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880, 987.77];
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freqs[stepIdx % freqs.length], now);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now); osc.stop(now + 0.15);
+        } else if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.08);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now); osc.stop(now + 0.27);
+        } else if (type === 'win') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.5, now + 0.24);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.46);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        }
+      } catch (e) {}
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function makeFloors(target, count) {
+      const allLefts = [];
+      const minL = target <= 4 ? 1 : 1;
+      const maxL = target - 1;
+      for (let l = minL; l <= maxL; l++) allLefts.push(l);
+      const chosen = shuffle(allLefts).slice(0, Math.min(count, allLefts.length));
+      return chosen.map(l => [l, target - l]);
+    }
+
+    function getRodStyle(n) {
+      if (n <= 10) return ROD_STYLES[Math.max(0, n)];
+      return ROD_STYLES[n - 10] || ROD_STYLES[10];
+    }
+
+    // Renders a single or composite (10 + remainder) Cuisenaire rod
+    function renderRodHtml(value, scaleMax, extraClass = '', labelOverride = null) {
+      if (value <= 0) {
+        return `<div class="rod-piece light-rod ${extraClass}" style="width:0%; opacity:0;"></div>`;
+      }
+      const pct = (value / scaleMax) * 100;
+      const label = labelOverride !== null ? labelOverride : String(value);
+
+      if (value <= 10) {
+        const st = ROD_STYLES[value];
+        return `
+          <div class="rod-piece ${st.light ? 'light-rod' : ''} ${extraClass}"
+               style="width:${pct}%; background:${st.bg}; color:${st.fg}; border:1.5px solid ${st.border}; --u:${value};">
+            <span style="position:relative; z-index:2;">${label}</span>
+          </div>
+        `;
+      }
+
+      // Composite rod: 10er-Stab (Orange) + Einer-Stab (value - 10)
+      const rem = value - 10;
+      const st10 = ROD_STYLES[10];
+      const stRem = ROD_STYLES[rem];
+      const p10 = (10 / value) * 100;
+      const pRem = (rem / value) * 100;
+      return `
+        <div class="rod-piece composite ${extraClass}" style="width:${pct}%;">
+          <div class="rod-sub first" style="width:${p10}%; background:${st10.bg}; color:${st10.fg}; border:1.5px solid ${st10.border}; --u:10;">
+            <span style="position:relative; z-index:2;">10</span>
+          </div>
+          <div class="rod-sub second ${stRem.light ? 'light-rod' : ''}" style="width:${pRem}%; background:${stRem.bg}; color:${stRem.fg}; border:1.5px solid ${stRem.border}; --u:${rem};">
+            <span style="position:relative; z-index:2;">${rem}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // ============== INTERACTIVE LOGIC ==============
+    function buildPickerBar() {
+      const bar = document.getElementById('picker-bar');
+      const start = maxRange === 10 ? 3 : 11;
+      if (pickedTarget < start || pickedTarget > maxRange) {
+        pickedTarget = maxRange === 10 ? 7 : 14;
+      }
+      let html = '<span style="font-weight:700; color:#475569; align-self:center; margin-right:4px;">Dachzahl:</span>';
+      for (let n = start; n <= maxRange; n++) {
+        html += `<button class="pick-num ${n === pickedTarget ? 'active' : ''}" data-pick="${n}">${n}</button>`;
+      }
+      bar.innerHTML = html;
+      bar.querySelectorAll('.pick-num').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pickedTarget = Number(btn.dataset.pick);
+          bar.querySelectorAll('.pick-num').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          startInteractiveHouse();
+        });
+      });
+    }
+
+    function buildNumpad() {
+      const pad = document.getElementById('numpad');
+      let html = '';
+      for (let n = 1; n <= maxRange; n++) {
+        const st = n <= 10 ? ROD_STYLES[n] : ROD_STYLES[n - 10];
+        const swWidth = n <= 10 ? Math.max(14, n * 3.8) : 38;
+        const swatch = n <= 10
+          ? `<span class="btn-rod-swatch" style="width:${swWidth}px; background:${st.bg}; border:1px solid ${st.border};"></span>`
+          : `<span style="display:flex; gap:1px;"><span class="btn-rod-swatch" style="width:20px; background:${ROD_STYLES[10].bg};"></span><span class="btn-rod-swatch" style="width:${Math.max(8, (n-10)*2)}px; background:${st.bg};"></span></span>`;
+        html += `<button class="num-btn" data-val="${n}"><span>${n}</span>${swatch}</button>`;
+      }
+      pad.innerHTML = html;
+      pad.querySelectorAll('.num-btn').forEach(btn => {
+        btn.addEventListener('click', () => submitNumber(Number(btn.dataset.val)));
+      });
+    }
+
+    function startInteractiveHouse() {
+      clearAnimations();
+      document.getElementById('btn-next').style.display = 'none';
+      const minT = maxRange === 10 ? 4 : 11;
+      const target = currentGame === 'pick' ? pickedTarget : randInt(minT, maxRange);
+      const color = HOUSE_PALETTE[randInt(0, HOUSE_PALETTE.length - 1)];
+      const pairs = makeFloors(target, 5);
+      const blankRoof = currentGame === 'roof';
+
+      const slots = [];
+      if (blankRoof) {
+        slots.push({ id: 'roof', expected: target, solved: false, wrong: false });
+      }
+      const floors = pairs.map(([l, r], idx) => {
+        if (blankRoof && idx === 0) {
+          return { left: l, right: r, hideSide: null };
+        }
+        const hideSide = idx % 2 === 0 ? 'right' : 'left';
+        const id = `f-${idx}`;
+        slots.push({
+          id,
+          floorIdx: idx,
+          side: hideSide,
+          known: hideSide === 'right' ? l : r,
+          expected: hideSide === 'right' ? r : l,
+          solved: false,
+          wrong: false
+        });
+        return { left: l, right: r, hideSide, slotId: id };
+      });
+
+      houseState = { target, color, blankRoof, floors, slots, completed: false };
+      activeSlotId = slots[0].id;
+
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner info';
+      fb.textContent = blankRoof
+        ? 'Finde zuerst die Dachzahl! Die Rechenstäbe zeigen die oberste Etage.'
+        : `Jede Etage ergibt zusammen ${target}. Nutze die Rechenstäbe oder tippe auf „🎬 Lösung animieren“!`;
+
+      renderInteractiveHouse();
+      renderRodStage();
+    }
+
+    function renderInteractiveHouse() {
+      const h = houseState;
+      const roofSlot = h.slots.find(s => s.id === 'roof');
+      const roofHtml = h.blankRoof
+        ? `<button class="slot-btn ${activeSlotId === 'roof' ? 'active' : ''} ${roofSlot.solved ? 'solved' : ''} ${roofSlot.wrong ? 'wrong' : ''}" data-slot="roof" style="position:relative; z-index:2; height:40px;">${roofSlot.solved ? roofSlot.expected : '?'}</button>`
+        : `<div class="big-roof-num">${h.target}</div>`;
+
+      const floorsHtml = h.floors.map((f) => {
+        const slot = h.slots.find(s => s.id === f.slotId);
+        const isActiveFloor = slot && activeSlotId === slot.id;
+        const renderCell = (side) => {
+          if (f.hideSide === side) {
+            const cls = `slot-btn ${activeSlotId === slot.id ? 'active' : ''} ${slot.solved ? 'solved' : ''} ${slot.wrong ? 'wrong' : ''}`;
+            return `<div class="big-cell"><button class="${cls}" data-slot="${slot.id}">${slot.solved ? slot.expected : '?'}</button></div>`;
+          }
+          return `<div class="big-cell">${side === 'left' ? f.left : f.right}</div>`;
+        };
+        return `<div class="big-floor ${isActiveFloor ? 'active-floor' : ''}">${renderCell('left')}${renderCell('right')}</div>`;
+      }).join('');
+
+      const wrap = document.getElementById('interactive-house-wrap');
+      wrap.innerHTML = `
+        <div class="big-house" style="--house-color:${h.color}">
+          <div class="big-roof">
+            <svg viewBox="0 0 240 80" preserveAspectRatio="none">
+              <polygon points="120,4 236,78 4,78" fill="${h.color}22" stroke="${h.color}" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            ${roofHtml}
+          </div>
+          <div class="big-house-body">${floorsHtml}</div>
+        </div>
+      `;
+
+      wrap.querySelectorAll('.slot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = h.slots.find(x => x.id === btn.dataset.slot);
+          if (s && !s.solved) {
+            clearAnimations();
+            activeSlotId = s.id;
+            renderInteractiveHouse();
+            renderRodStage();
+          }
+        });
+      });
+    }
+
+    // Renders the animated Cuisenaire rod comparison stage
+    function renderRodStage(opts = {}) {
+      const canvas = document.getElementById('rod-canvas');
+      const readout = document.getElementById('rod-readout');
+      canvas.classList.toggle('show-ticks', showTicks);
+      if (!houseState) return;
+
+      const slot = houseState.slots.find(s => s.id === activeSlotId) || houseState.slots[houseState.slots.length - 1];
+      const target = houseState.target;
+
+      // Determine scale so even a too-long wrong guess fits visibly inside the rail!
+      let secondVal = opts.secondVal !== undefined ? opts.secondVal : null;
+      const isRoofMode = slot && slot.id === 'roof';
+
+      let topRowHtml = '';
+      let botRowHtml = '';
+      let scaleMax = maxRange;
+
+      if (isRoofMode) {
+        const topFloor = houseState.floors[0];
+        const guessRoof = opts.roofVal !== undefined ? opts.roofVal : (slot.solved ? target : null);
+        scaleMax = Math.max(maxRange, guessRoof || target);
+        const guidePct = (target / scaleMax) * 100;
+
+        if (guessRoof !== null) {
+          topRowHtml = renderRodHtml(guessRoof, scaleMax, opts.rodClass || 'slide-in', opts.labelOverride !== undefined ? opts.labelOverride : String(guessRoof));
+        } else {
+          topRowHtml = `<div class="rod-gap" style="width:${(target / scaleMax) * 100}%;">Dach = ?</div>`;
+        }
+        botRowHtml = renderRodHtml(topFloor.left, scaleMax) + renderRodHtml(topFloor.right, scaleMax);
+
+        canvas.innerHTML = `
+          <div class="rod-track-row">
+            <div class="track-label">Dach</div>
+            <div class="track-rail">
+              <div class="target-guide-line" style="left:calc(${guidePct}% + 2px);"></div>
+              ${topRowHtml}
+            </div>
+          </div>
+          <div class="rod-track-row">
+            <div class="track-label">Etage 1</div>
+            <div class="track-rail">
+              <div class="target-guide-line" style="left:calc(${guidePct}% + 2px);"></div>
+              ${botRowHtml}
+            </div>
+          </div>
+          ${renderRulerHtml(scaleMax)}
+        `;
+        readout.innerHTML = guessRoof !== null
+          ? `${topFloor.left} + ${topFloor.right} = <span style="color:var(--accent-dark)">${guessRoof}</span>`
+          : `${topFloor.left} + ${topFloor.right} = ?`;
+        return;
+      }
+
+      // Standard floor decomposition
+      const known = slot.known;
+      const expected = slot.expected;
+      const shownSecond = secondVal !== null ? secondVal : (slot.solved ? expected : null);
+      scaleMax = Math.max(maxRange, known + (shownSecond || 0), target);
+      const guidePct = (target / scaleMax) * 100;
+
+      topRowHtml = renderRodHtml(target, scaleMax);
+
+      const knownHtml = renderRodHtml(known, scaleMax);
+      let missingHtml = '';
+      if (shownSecond !== null) {
+        missingHtml = renderRodHtml(shownSecond, scaleMax, opts.rodClass || 'slide-in', opts.labelOverride !== undefined ? opts.labelOverride : String(shownSecond));
+      } else {
+        missingHtml = `<div class="rod-gap" style="width:${(expected / scaleMax) * 100}%;">?</div>`;
+      }
+
+      // Respect left/right order of the floor!
+      botRowHtml = slot.side === 'right' ? (knownHtml + missingHtml) : (missingHtml + knownHtml);
+
+      canvas.innerHTML = `
+        <div class="rod-track-row">
+          <div class="track-label">Dach ${target}</div>
+          <div class="track-rail">
+            <div class="target-guide-line" style="left:calc(${guidePct}% + 2px);"></div>
+            ${topRowHtml}
+          </div>
+        </div>
+        <div class="rod-track-row">
+          <div class="track-label">Etage</div>
+          <div class="track-rail">
+            <div class="target-guide-line" style="left:calc(${guidePct}% + 2px);"></div>
+            ${botRowHtml}
+          </div>
+        </div>
+        ${renderRulerHtml(scaleMax)}
+      `;
+
+      const leftText = slot.side === 'right' ? known : (shownSecond !== null ? shownSecond : '?');
+      const rightText = slot.side === 'right' ? (shownSecond !== null ? shownSecond : '?') : known;
+      const sumText = shownSecond !== null ? (known + shownSecond) : target;
+      const matchColor = shownSecond === null ? '#334155' : (known + shownSecond === target ? '#15803d' : '#dc2626');
+      readout.innerHTML = `${leftText} + ${rightText} = <span style="color:${matchColor}">${sumText}</span>${shownSecond !== null && known + shownSecond !== target ? ` (Ziel: ${target})` : ''}`;
+    }
+
+    function renderRulerHtml(scaleMax) {
+      let cells = '';
+      for (let i = 1; i <= scaleMax; i++) {
+        const isMajor = i % 5 === 0;
+        cells += `<div class="ruler-cell ${isMajor ? 'major' : ''}">${scaleMax <= 10 || isMajor || i === scaleMax ? i : ''}</div>`;
+      }
+      return `<div class="ruler-row"><div class="track-label"></div><div class="ruler-scale">${cells}</div></div>`;
+    }
+
+    // Step-by-step animation helper ("🎬 Lösung animieren")
+    function animateSolutionHint() {
+      if (!houseState || houseState.completed || !activeSlotId) return;
+      clearAnimations();
+      isAnimating = true;
+      const slot = houseState.slots.find(s => s.id === activeSlotId);
+      if (!slot) return;
+
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner info';
+      fb.textContent = '🎬 Schau genau hin: Der Rechenstab wächst Stück für Stück bis zur Dachzahl!';
+
+      const totalSteps = slot.expected;
+      const stepDelay = totalSteps > 10 ? 220 : 320;
+
+      for (let step = 1; step <= totalSteps; step++) {
+        const t = setTimeout(() => {
+          const isLast = step === totalSteps;
+          playTone(isLast ? 'ok' : 'step', step - 1);
+          if (slot.id === 'roof') {
+            renderRodStage({
+              roofVal: step,
+              rodClass: isLast ? 'snap-ok' : 'step-building',
+              labelOverride: isLast ? String(step) : `+${step}`
+            });
+          } else {
+            renderRodStage({
+              secondVal: step,
+              rodClass: isLast ? 'snap-ok' : 'step-building',
+              labelOverride: isLast ? String(step) : `+${step}`
+            });
+          }
+          if (isLast) {
+            isAnimating = false;
+            fb.className = 'feedback-banner ok';
+            fb.textContent = `✨ Genau ${totalSteps} passt perfekt! Tippe jetzt unten auf die ${totalSteps}!`;
+          }
+        }, step * stepDelay);
+        animTimers.push(t);
+      }
+    }
+
+    function submitNumber(val) {
+      if (!houseState || houseState.completed || !activeSlotId) return;
+      clearAnimations();
+      const slot = houseState.slots.find(s => s.id === activeSlotId);
+      if (!slot || slot.solved) return;
+      const fb = document.getElementById('feedback-banner');
+
+      if (val === slot.expected) {
+        slot.solved = true;
+        slot.wrong = false;
+
+        // First animate the rod snapping into place!
+        if (slot.id === 'roof') {
+          renderRodStage({ roofVal: val, rodClass: 'snap-ok' });
+        } else {
+          renderRodStage({ secondVal: val, rodClass: 'snap-ok' });
+        }
+
+        const nextSlot = houseState.slots.find(s => !s.solved);
+        if (nextSlot) {
+          playTone('ok');
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `✅ Perfekt! Der ${val}er-Stab passt genau!`;
+          renderInteractiveHouse();
+          const t = setTimeout(() => {
+            activeSlotId = nextSlot.id;
+            renderInteractiveHouse();
+            renderRodStage();
+          }, 900);
+          animTimers.push(t);
+        } else {
+          houseState.completed = true;
+          solvedHouses++;
+          streak++;
+          document.getElementById('house-count').textContent = solvedHouses;
+          document.getElementById('streak-count').textContent = streak;
+          playTone('win');
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `🎉 Spitze! Das Zahlenhaus ${houseState.target} ist komplett gelöst!`;
+          document.getElementById('btn-next').style.display = 'inline-block';
+          renderInteractiveHouse();
+        }
+      } else {
+        slot.wrong = true;
+        streak = 0;
+        document.getElementById('streak-count').textContent = streak;
+        playTone('err');
+
+        // Visually animate the wrong rod so the child SEES whether it's too short or too long!
+        if (slot.id === 'roof') {
+          renderRodStage({ roofVal: val, rodClass: 'try-wrong' });
+          fb.className = 'feedback-banner err';
+          fb.textContent = val > slot.expected
+            ? `Der ${val}er-Stab ist zu lang! Schau auf die orange Linie.`
+            : `Der ${val}er-Stab ist noch zu kurz! Es fehlt noch ein Stück.`;
+        } else {
+          renderRodStage({ secondVal: val, rodClass: 'try-wrong' });
+          fb.className = 'feedback-banner err';
+          fb.textContent = (slot.known + val) > houseState.target
+            ? `Zu lang! ${slot.known} + ${val} = ${slot.known + val}, der Stab ragt über ${houseState.target} hinaus.`
+            : `Noch zu kurz! ${slot.known} + ${val} = ${slot.known + val}, bis ${houseState.target} fehlt noch etwas.`;
+        }
+        renderInteractiveHouse();
+      }
+    }
+
+    // ============== PRINT WORKSHEETS GENERATOR ==============
+    function buildLegend() {
+      const el = document.getElementById('p1-legend');
+      let html = '<span style="font-size:8.5pt; font-weight:700; color:#475569; margin-right:4px;">Rechenstäbe:</span>';
+      for (let n = 1; n <= 10; n++) {
+        const st = ROD_STYLES[n];
+        html += `<span class="legend-chip"><span class="legend-dot" style="background:${st.bg}; border-color:${st.border};"></span>${n}</span>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function renderPrintRodHouse(target, color, opts = {}) {
+      const pairs = makeFloors(target, 4);
+      const blankRoof = !!opts.blankRoof;
+      const offset = opts.offset || 0;
+      const targetSt = target <= 10 ? ROD_STYLES[target] : ROD_STYLES[10];
+
+      const rowsHtml = pairs.map(([l, r], idx) => {
+        const isClueRow = blankRoof && idx === 0;
+        const hideRight = !isClueRow && ((idx + offset) % 2 === 0);
+        const hideLeft = !isClueRow && !hideRight;
+        const lPct = (l / target) * 100;
+        const rPct = (r / target) * 100;
+        const lSt = getRodStyle(l);
+        const rSt = getRodStyle(r);
+
+        return `
+          <div class="prh-row">
+            <div class="prh-bar">
+              <div class="prh-seg ${hideLeft ? 'unknown' : 'known'}" style="width:${lPct}%; background:${lSt.bg}; color:${lSt.fg};">${l}</div>
+              <div class="prh-seg ${hideRight ? 'unknown' : 'known'}" style="width:${rPct}%; background:${rSt.bg}; color:${rSt.fg}; border-right:none;">${r}</div>
+            </div>
+            <div class="prh-eq">
+              ${hideLeft ? `<span class="p-box">${l}</span>` : `<span>${l}</span>`}
+              <span>+</span>
+              ${hideRight ? `<span class="p-box">${r}</span>` : `<span>${r}</span>`}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="print-rod-house-card" style="--hc:${color};">
+          <div class="prh-top">
+            <div class="prh-roof-badge">
+              <span>🏠 Dach:</span>
+              <span class="prh-roof-box ${blankRoof ? 'blank' : ''}">${target}</span>
+            </div>
+            <div class="prh-bar" style="max-width:46mm; height:5.5mm;">
+              <div class="prh-seg target-bar ${blankRoof ? 'unknown' : ''}" style="background:${targetSt.bg}; color:${targetSt.fg};">${target}</div>
+            </div>
+          </div>
+          <div class="prh-rows">${rowsHtml}</div>
+        </div>
+      `;
+    }
+
+    function buildPrintSheets() {
+      const maxN = maxRange;
+      document.querySelectorAll('.range-label').forEach(el => el.textContent = `(bis ${maxN})`);
+      document.querySelectorAll('.footer-range').forEach(el => el.textContent = `Zahlenraum bis ${maxN}`);
+
+      const sets = maxN === 10 ? {
+        p1t: [4, 5], p1b: [5, 6],
+        p2t: [6, 7], p2b: [7, 8],
+        p3t: [8, 9], p3b: [9, 10],
+        p4t: shuffle([6, 7, 8, 9, 10]).slice(0, 2),
+        p4b: shuffle([5, 6, 7, 8, 9, 10]).slice(0, 2)
+      } : {
+        p1t: [11, 12], p1b: [12, 13],
+        p2t: [14, 15], p2b: [15, 16],
+        p3t: [17, 18], p3b: [19, 20],
+        p4t: shuffle([12, 14, 15, 16, 18, 20]).slice(0, 2),
+        p4b: shuffle([11, 13, 15, 17, 19, 20]).slice(0, 2)
+      };
+
+      const fill = (id, nums, offsetBase, blankRoof = false) => {
+        document.getElementById(id).innerHTML = nums.map((n, i) =>
+          renderPrintRodHouse(n, HOUSE_PALETTE[(i + offsetBase) % HOUSE_PALETTE.length], { offset: i + offsetBase, blankRoof })
+        ).join('');
+      };
+
+      fill('p1-top', sets.p1t, 0);
+      fill('p1-bot', sets.p1b, 2);
+      fill('p2-top', sets.p2t, 1);
+      fill('p2-bot', sets.p2b, 3);
+      fill('p3-top', sets.p3t, 2);
+      fill('p3-bot', sets.p3b, 4);
+      fill('p4-top', sets.p4t, 3, true);
+      fill('p4-bot', sets.p4b, 0, false);
+    }
+
+    // ============== EVENTS ==============
+    document.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.dataset.mode = btn.dataset.setMode;
+      });
+    });
+
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        maxRange = Number(btn.dataset.range);
+        buildPickerBar();
+        buildNumpad();
+        startInteractiveHouse();
+        buildPrintSheets();
+      });
+    });
+
+    document.querySelectorAll('#game-tabs .mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#game-tabs .mode-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGame = btn.dataset.game;
+        document.getElementById('picker-bar').classList.toggle('show', currentGame === 'pick');
+        startInteractiveHouse();
+      });
+    });
+
+    document.getElementById('btn-animate-hint').addEventListener('click', animateSolutionHint);
+    document.getElementById('btn-next').addEventListener('click', startInteractiveHouse);
+    document.getElementById('btn-new-house').addEventListener('click', startInteractiveHouse);
+    document.getElementById('btn-shuffle').addEventListener('click', buildPrintSheets);
+
+    document.getElementById('btn-ticks').addEventListener('click', (e) => {
+      showTicks = !showTicks;
+      e.currentTarget.classList.toggle('active', showTicks);
+      document.getElementById('rod-canvas').classList.toggle('show-ticks', showTicks);
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.classList.toggle('active', soundOn);
+      e.currentTarget.textContent = soundOn ? '🔊 Ton' : '🔇 Ton aus';
+    });
+
+    document.getElementById('btn-solutions').addEventListener('click', (e) => {
+      document.body.classList.toggle('show-solutions');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    document.getElementById('btn-bw').addEventListener('click', (e) => {
+      document.body.classList.toggle('bw-mode');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    // Init
+    buildLegend();
+    buildPickerBar();
+    buildNumpad();
+    startInteractiveHouse();
+    buildPrintSheets();
+  </script>
+</body>
+</html>
