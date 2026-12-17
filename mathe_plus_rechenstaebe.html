@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathe: Plus mit Rechenstäbchen – Animierter Rechenweg &amp; Druckvorlagen (bis 10 &amp; 20)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #eef2f7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --accent: #0891b2;
+      --accent-dark: #0e7490;
+      --accent-soft: #ecfeff;
+      --accent-border: #67e8f9;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --green: #16a34a;
+      --amber: #d97706;
+      --sol-color: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* ================= TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 10px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-link:hover { background: #1e293b; }
+
+    .toolbar-title h1 { font-size: 17px; margin: 0; color: #0f172a; line-height: 1.2; }
+    .toolbar-title p { margin: 1px 0 0; font-size: 12px; color: #64748b; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+    .control-group > label { font-weight: 700; color: #334155; margin-right: 2px; }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
+
+    .btn-action {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .btn-action:hover { background: #0369a1; }
+    .btn-action.accent { background: var(--accent); }
+    .btn-action.accent:hover { background: var(--accent-dark); }
+    .btn-action.secondary { background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; }
+    .btn-action.secondary:hover { background: #e2e8f0; }
+    .btn-action.secondary.active { background: #dcfce7; color: #166534; border-color: #4ade80; }
+
+    .btn-print {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+    .btn-print:hover { background: #15803d; }
+
+    .print-only-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    body[data-mode="interactive"] .print-only-controls { display: none; }
+    body[data-mode="interactive"] .print-view { display: none; }
+    body[data-mode="print"] .interactive-view { display: none; }
+
+    /* ================= INTERACTIVE VIEW ================= */
+    .interactive-view {
+      max-width: 940px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      transition: all 0.15s;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .mode-tab:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .mode-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+
+    .subfilter-bar {
+      display: none;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .subfilter-bar.show { display: flex; }
+
+    .play-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 22px 24px 26px;
+      border: 3px solid var(--accent-border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .play-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    /* Equation Display */
+    .eq-banner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 6px 0 16px;
+    }
+
+    .big-equation {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: clamp(32px, 5.5vw, 46px);
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .eq-plus { color: var(--accent); }
+
+    .eq-slot {
+      min-width: 72px;
+      height: 58px;
+      border-radius: 15px;
+      border: 3px dashed var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      transition: all 0.15s;
+    }
+    .eq-slot.solved { border-style: solid; border-color: #16a34a; background: #dcfce7; color: #15803d; }
+    .eq-slot.wrong { border-style: solid; border-color: #dc2626; background: #fee2e2; color: #b91c1c; }
+
+    .swap-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+    .swap-card {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 10px 16px;
+    }
+    .swap-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 4px rgba(8, 145, 178, 0.16); }
+    .swap-card.done { border-color: #4ade80; background: #f0fdf4; }
+    .swap-card .big-equation { font-size: clamp(24px, 4vw, 34px); }
+    .swap-card .eq-slot { min-width: 56px; height: 46px; font-size: 26px; }
+
+    /* ================= ANIMATED RECHENSTÄBCHEN STAGE ================= */
+    .rod-stage-card {
+      background: linear-gradient(180deg, #ecfeff 0%, #f8fafc 100%);
+      border: 2.5px solid #a5f3fc;
+      border-radius: 18px;
+      padding: 14px 16px 16px;
+      margin-bottom: 14px;
+    }
+
+    .rod-stage-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .rod-stage-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #155e75;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rod-canvas {
+      position: relative;
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 14px 14px 10px;
+      overflow: hidden;
+    }
+
+    .rod-track-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .rod-track-row:last-of-type { margin-bottom: 6px; }
+
+    .track-label {
+      width: 72px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #64748b;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .track-rail {
+      position: relative;
+      flex: 1;
+      height: 44px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border: 1.5px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+    }
+
+    /* 10er-Linie für Zehnerübergang */
+    .ten-guide-line {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      width: 2.5px;
+      border-right: 2.5px dashed #f97316;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.8;
+    }
+    .ten-guide-tag {
+      position: absolute;
+      top: -15px;
+      transform: translateX(-50%);
+      background: #f97316;
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 999px;
+      z-index: 6;
+      pointer-events: none;
+    }
+
+    .sum-guide-line {
+      position: absolute;
+      top: -6px;
+      bottom: -6px;
+      width: 2.5px;
+      border-right: 2.5px dashed #16a34a;
+      pointer-events: none;
+      z-index: 5;
+      opacity: 0.85;
+    }
+
+    /* Cuisenaire Rod Pieces */
+    .rod-piece {
+      height: 100%;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 17px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 2px 4px rgba(15, 23, 42, 0.12);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .rod-piece.composite {
+      padding: 0;
+      box-shadow: none;
+      background: transparent !important;
+      display: inline-flex;
+      gap: 0;
+      overflow: visible;
+    }
+
+    .rod-sub {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 15px;
+      position: relative;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.16), 0 2px 4px rgba(15, 23, 42, 0.12);
+    }
+    .rod-sub.first { border-radius: 8px 0 0 8px; }
+    .rod-sub.second { border-radius: 0 8px 8px 0; border-left: 2px solid rgba(255,255,255,0.65); }
+
+    /* Unit tick marks */
+    .show-ticks .rod-piece:not(.composite)::before,
+    .show-ticks .rod-sub::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(100% / var(--u, 1) - 1.5px),
+        rgba(255, 255, 255, 0.45) calc(100% / var(--u, 1) - 1.5px),
+        rgba(255, 255, 255, 0.45) calc(100% / var(--u, 1))
+      );
+      pointer-events: none;
+    }
+    .show-ticks .rod-piece.light-rod::before,
+    .show-ticks .rod-sub.light-rod::before {
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(100% / var(--u, 1) - 1.5px),
+        rgba(15, 23, 42, 0.22) calc(100% / var(--u, 1) - 1.5px),
+        rgba(15, 23, 42, 0.22) calc(100% / var(--u, 1))
+      );
+    }
+
+    .rod-gap {
+      height: 100%;
+      border-radius: 8px;
+      border: 2.5px dashed #94a3b8;
+      background: repeating-linear-gradient(-45deg, #f8fafc, #f8fafc 6px, #f1f5f9 6px, #f1f5f9 12px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    .rod-piece.slide-left { animation: slideFromLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .rod-piece.slide-right { animation: slideFromRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .rod-piece.snap-ok { animation: rodSnapOk 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); outline: 3px solid #16a34a; outline-offset: 1px; }
+    .rod-piece.try-wrong { animation: rodShake 0.45s ease; outline: 3px solid #dc2626; outline-offset: 1px; }
+    .rod-piece.step-building { outline: 3px solid #f59e0b; outline-offset: 1px; }
+
+    @keyframes slideFromLeft {
+      from { transform: translateX(-36px); opacity: 0.2; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideFromRight {
+      from { transform: translateX(52px); opacity: 0.2; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes rodSnapOk {
+      0% { transform: scale(0.92); }
+      55% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    @keyframes rodShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      55% { transform: translateX(6px); }
+      80% { transform: translateX(-3px); }
+    }
+
+    .ruler-row { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+    .ruler-scale { flex: 1; display: flex; padding: 0 3px; }
+    .ruler-cell {
+      flex: 1;
+      text-align: right;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      border-right: 1px solid #cbd5e1;
+      padding-right: 2px;
+      line-height: 1.2;
+    }
+    .ruler-cell.major { color: #475569; border-right-color: #64748b; }
+    .ruler-cell.ten { color: #ea580c; border-right-color: #f97316; border-right-width: 2px; }
+
+    /* Step-by-step calculation pills */
+    .steps-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      min-height: 30px;
+    }
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      color: #0369a1;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      animation: fadePop 0.3s ease;
+    }
+    .step-pill.ten-step { border-color: #fdba74; background: #fff7ed; color: #c2410c; }
+    .step-pill.final-step { border-color: #86efac; background: #f0fdf4; color: #15803d; }
+
+    @keyframes fadePop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    /* Feedback + Numpad */
+    .feedback-banner {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .feedback-banner.ok { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+    .feedback-banner.err { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+    .feedback-banner.info { background: #f0f9ff; color: #0369a1; border: 2px solid #bae6fd; font-size: 14.5px; }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+      gap: 7px;
+      max-width: 760px;
+      margin: 0 auto 14px;
+    }
+
+    .num-btn {
+      cursor: pointer;
+      padding: 8px 4px 6px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.1s;
+    }
+    .num-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .num-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .num-btn.correct { background: #16a34a; color: #fff; border-color: #15803d; box-shadow: 0 3px 0 #15803d; }
+    .num-btn.wrong { background: #fee2e2; color: #b91c1c; border-color: #f87171; }
+
+    .btn-rod-swatch { height: 6px; border-radius: 999px; display: block; }
+
+    .play-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-next {
+      cursor: pointer;
+      padding: 10px 22px;
+      border-radius: 13px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+    .btn-next:hover { background: var(--accent-dark); }
+
+    /* ================= A4 PRINT VIEW ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      padding: 9mm 12mm 9mm 18mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 4mm;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet-header {
+      background: linear-gradient(135deg, #cffafe 0%, #e0f2fe 52%, #dcfce7 100%);
+      border: 2px solid #67e8f9;
+      border-radius: 13px;
+      padding: 2.6mm 4.2mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5pt;
+      width: 10.5mm;
+      height: 10.5mm;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--accent-dark);
+      flex-shrink: 0;
+    }
+    .header-titles h2 { margin: 0; font-size: 14pt; line-height: 1.15; color: #0f172a; }
+    .header-titles p { margin: 1px 0 0; font-size: 8.8pt; color: #334155; font-weight: 700; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .name-line { font-size: 9pt; color: #475569; display: flex; align-items: baseline; gap: 5px; }
+    .name-line .line { display: inline-block; width: 34mm; border-bottom: 1.5px dashed #94a3b8; }
+    .stars-tracker { display: flex; align-items: center; gap: 3px; font-size: 8.5pt; color: #64748b; }
+    .star-outline { font-size: 12pt; color: #f59e0b; line-height: 1; }
+
+    .rod-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2mm;
+      justify-content: center;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 1.5mm 2.5mm;
+    }
+    .legend-chip { display: inline-flex; align-items: center; gap: 3px; font-size: 8.5pt; font-weight: 700; color: #334155; }
+    .legend-dot { width: 4.5mm; height: 3.5mm; border-radius: 3px; border: 1px solid rgba(15,23,42,0.2); }
+
+    .sheet-card {
+      border-radius: 13px;
+      padding: 3mm 4mm 3.4mm;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5mm;
+      flex: 1;
+    }
+    .sheet-card.c-blue { background: #f0f9ff; border-color: #7dd3fc; }
+    .sheet-card.c-green { background: #f0fdf4; border-color: #86efac; }
+    .sheet-card.c-amber { background: #fffbeb; border-color: #fcd34d; }
+    .sheet-card.c-purple { background: #faf5ff; border-color: #d8b4fe; }
+    .sheet-card.c-rose { background: #fff1f2; border-color: #fda4af; }
+
+    .card-title-row { display: flex; align-items: center; gap: 7px; font-weight: 700; font-size: 10pt; color: #0f172a; }
+    .task-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 6mm;
+      height: 6mm;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 9pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .c-green .task-num { background: #16a34a; }
+    .c-amber .task-num { background: #d97706; }
+    .c-purple .task-num { background: #7c3aed; }
+    .c-rose .task-num { background: #e11d48; }
+
+    .p-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 8.5mm;
+      height: 7.4mm;
+      border: 1.6px solid #475569;
+      border-radius: 5px;
+      background: #ffffff;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: transparent;
+      padding: 0 2px;
+    }
+
+    /* Print rod task cards */
+    .p-rod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 3mm;
+      flex: 1;
+      align-content: space-around;
+    }
+    .p-rod-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2.4mm 3mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+    .p-rail {
+      width: 100%;
+      height: 6.4mm;
+      background: #f8fafc;
+      border: 1.2px solid #94a3b8;
+      border-radius: 5px;
+      display: flex;
+      overflow: hidden;
+      position: relative;
+    }
+    .p-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5pt;
+      font-weight: 700;
+      border-right: 1.2px solid rgba(15, 23, 42, 0.35);
+    }
+    .p-seg:last-child { border-right: none; }
+    .p-seg.unknown { background: #f8fafc !important; color: transparent !important; border-left: 1.4px dashed #64748b; }
+
+    .p-eq-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 12pt;
+      font-weight: 700;
+    }
+    .p-eq-line .plus { color: var(--accent); }
+
+    .p-step-sub {
+      font-size: 9pt;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .eq-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5mm 3.5mm;
+      flex: 1;
+      align-content: space-around;
+    }
+    .eq-pill {
+      background: #ffffff;
+      border: 1.4px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 2mm 2.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 12pt;
+      font-weight: 700;
+    }
+
+    .story-stack { display: flex; flex-direction: column; gap: 2.8mm; flex: 1; justify-content: space-around; }
+    .story-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2.5mm 3.4mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+    }
+    .story-text { font-size: 10pt; line-height: 1.35; color: #1e293b; }
+    .story-ans { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 11pt; font-weight: 700; }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 1.5mm;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Solutions */
+    body.show-solutions .p-box {
+      color: var(--sol-color);
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    body.show-solutions .p-seg.unknown {
+      background: #dcfce7 !important;
+      color: #15803d !important;
+    }
+
+    /* BW Mode */
+    body.bw-mode .sheet-header,
+    body.bw-mode .sheet-card { background: #ffffff !important; border-color: #94a3b8 !important; }
+    body.bw-mode .header-badge,
+    body.bw-mode .task-num { background: #334155 !important; box-shadow: none !important; }
+    body.bw-mode .p-seg:not(.unknown) { background: #e2e8f0 !important; color: #0f172a !important; }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .interactive-view { display: none !important; }
+      .print-view { display: block !important; }
+      .pages-container { margin: 0; gap: 0; max-width: none; }
+      .a4-page { margin: 0; box-shadow: none; border-radius: 0; width: 210mm; height: 297mm; }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body data-mode="interactive">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="home-link" href="index.html">🏠 Startseite</a>
+      <div class="toolbar-title">
+        <h1>➕🧱 Mathe: Plus mit Rechenstäbchen</h1>
+        <p>Animierter Rechenweg (inkl. Zehnerübergang) &amp; 4 A4-Arbeitsblätter (bis 10 &amp; bis 20)</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Modus:</label>
+        <button class="chip active" data-set-mode="interactive">🎮 Interaktiv</button>
+        <button class="chip" data-set-mode="print">🖨️ Druckvorlagen (4)</button>
+      </div>
+
+      <div class="control-group">
+        <label>Zahlenraum:</label>
+        <button class="chip active" data-range="10">Bis 10</button>
+        <button class="chip" data-range="20">Bis 20</button>
+      </div>
+
+      <button class="btn-action secondary active" id="btn-sound">🔊 Ton</button>
+
+      <div class="print-only-controls">
+        <button class="btn-action" id="btn-shuffle">🎲 Neue Aufgaben</button>
+        <button class="btn-action secondary" id="btn-solutions">✓ Lösungen</button>
+        <button class="btn-action secondary" id="btn-bw">🖨️ Farbsparend</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERAKTIVER BEREICH ================= -->
+  <main class="interactive-view">
+    <div class="mode-tabs" id="game-tabs">
+      <button class="mode-tab active" data-game="classic">➕ Plus mit Rechenstäbchen</button>
+      <button class="mode-tab" data-game="gap">🧩 Lückenaufgaben</button>
+      <button class="mode-tab" data-game="swap">🔄 Tauschaufgaben</button>
+    </div>
+
+    <div class="subfilter-bar" id="subfilter-bar">
+      <button class="chip active" data-carry="all">Alle bis 20</button>
+      <button class="chip" data-carry="yes">Mit Zehnerübergang (Erst bis 10!)</button>
+      <button class="chip" data-carry="no">Ohne Zehnerübergang (z. B. 12 + 4)</button>
+    </div>
+
+    <section class="play-card">
+      <div class="play-top">
+        <div class="score-pill">⭐ Punkte: <span id="score-count">0</span> &nbsp;|&nbsp; 🔥 Serie: <span id="streak-count">0</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action secondary active" id="btn-ticks">📏 Einteilung</button>
+          <button class="btn-action secondary" id="btn-skip">⏭️ Neue Aufgabe</button>
+        </div>
+      </div>
+
+      <div class="eq-banner" id="eq-container"></div>
+
+      <!-- Animierte Rechenstäbchen-Rechenhilfe -->
+      <div class="rod-stage-card">
+        <div class="rod-stage-header">
+          <div class="rod-stage-title">🧱 Rechenweg mit Rechenstäbchen</div>
+          <button class="btn-action accent" id="btn-animate-path">🎬 Rechenweg animieren</button>
+        </div>
+        <div class="rod-canvas show-ticks" id="rod-canvas"></div>
+        <div class="steps-bar" id="steps-bar"></div>
+      </div>
+
+      <div class="feedback-banner info" id="feedback-banner">
+        Tippe unten auf das Ergebnis oder starte „🎬 Rechenweg animieren“!
+      </div>
+
+      <div class="numpad" id="numpad"></div>
+
+      <div class="play-actions">
+        <button class="btn-next" id="btn-next" style="display:none;">Nächste Aufgabe →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DRUCKVORLAGEN (4 A4-BLÄTTER) ================= -->
+  <div class="print-view">
+    <div class="pages-container">
+      <!-- Blatt 1 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">1</div>
+            <div class="header-titles">
+              <h2>Plus mit Rechenstäbchen <span class="range-label">(bis 10)</span></h2>
+              <p>Rechenstäbe ablesen, zusammenlegen &amp; Plusrechnen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="rod-legend" id="p1-legend"></div>
+
+        <div class="sheet-card c-blue" style="flex: 1.25;">
+          <div class="card-title-row"><span class="task-num">1</span> Lies die beiden Rechenstäbchen ab und rechne sie zusammen!</div>
+          <div class="p-rod-grid" id="p1-rods"></div>
+        </div>
+
+        <div class="sheet-card c-green" style="flex: 0.75;">
+          <div class="card-title-row"><span class="task-num">2</span> Rechne die Plusaufgaben im Kopf oder mit Rechenstäbchen!</div>
+          <div class="eq-grid-3" id="p1-eqs"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Plus mit Rechenstäbchen · Blatt 1</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 2 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">2</div>
+            <div class="header-titles">
+              <h2>Rechenweg Schritt für Schritt <span class="range-label">(bis 10)</span></h2>
+              <p id="p2-subtitle">Stäbe verlängern &amp; Muster entdecken</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-amber" style="flex: 1.2;">
+          <div class="card-title-row"><span class="task-num">1</span> <span id="p2-t1-label">Rechne Schritt für Schritt mit den Rechenstäbchen!</span></div>
+          <div class="p-rod-grid" id="p2-steps"></div>
+        </div>
+
+        <div class="sheet-card c-purple" style="flex: 0.8;">
+          <div class="card-title-row"><span class="task-num">2</span> Noch mehr Plus-Training!</div>
+          <div class="eq-grid-3" id="p2-eqs"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Plus mit Rechenstäbchen · Blatt 2</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 3 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">3</div>
+            <div class="header-titles">
+              <h2>Lücken- &amp; Tauschaufgaben <span class="range-label">(bis 10)</span></h2>
+              <p>Fehlenden Rechenstab finden &amp; Stäbe tauschen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-rose" style="flex: 1.1;">
+          <div class="card-title-row"><span class="task-num">1</span> Welcher Rechenstab fehlt in der Lücke?</div>
+          <div class="p-rod-grid" id="p3-gaps"></div>
+        </div>
+
+        <div class="sheet-card c-blue" style="flex: 0.9;">
+          <div class="card-title-row"><span class="task-num">2</span> Tauschaufgaben: Beide Stäbe getauscht ergeben dieselbe Länge!</div>
+          <div class="p-rod-grid" id="p3-swaps"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Plus mit Rechenstäbchen · Blatt 3</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 4 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">4</div>
+            <div class="header-titles">
+              <h2>Plus-Profi &amp; Rechengeschichten <span class="range-label">(bis 10)</span></h2>
+              <p>Gemischtes Plus-Training &amp; Sachaufgaben mit Stab-Skizze</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-green" style="flex: 0.9;">
+          <div class="card-title-row"><span class="task-num">1</span> Buntes Plus-Training – wie sicher rechnest du schon?</div>
+          <div class="eq-grid-3" id="p4-mix"></div>
+        </div>
+
+        <div class="sheet-card c-amber" style="flex: 1.1;">
+          <div class="card-title-row"><span class="task-num">2</span> Rechengeschichten mit Rechenstab-Hilfe!</div>
+          <div class="story-stack" id="p4-stories"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Plus mit Rechenstäbchen · Blatt 4</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const ROD_STYLES = {
+      0:  { bg: '#f1f5f9', fg: '#64748b', border: '#cbd5e1', light: true },
+      1:  { bg: '#f8fafc', fg: '#1e293b', border: '#94a3b8', light: true },
+      2:  { bg: '#ef4444', fg: '#ffffff', border: '#b91c1c', light: false },
+      3:  { bg: '#84cc16', fg: '#1a2e05', border: '#4d7c0f', light: true },
+      4:  { bg: '#a855f7', fg: '#ffffff', border: '#7e22ce', light: false },
+      5:  { bg: '#facc15', fg: '#422006', border: '#ca8a04', light: true },
+      6:  { bg: '#15803d', fg: '#ffffff', border: '#166534', light: false },
+      7:  { bg: '#334155', fg: '#ffffff', border: '#0f172a', light: false },
+      8:  { bg: '#92400e', fg: '#ffffff', border: '#78350f', light: false },
+      9:  { bg: '#2563eb', fg: '#ffffff', border: '#1d4ed8', light: false },
+      10: { bg: '#f97316', fg: '#ffffff', border: '#c2410c', light: false }
+    };
+
+    let maxRange = 10;
+    let currentGame = 'classic'; // 'classic' | 'gap' | 'swap'
+    let carryMode = 'all';       // 'all' | 'yes' | 'no'
+    let soundOn = true;
+    let showTicks = true;
+    let score = 0;
+    let streak = 0;
+    let task = null;
+    let taskSolved = false;
+    let animTimers = [];
+    let audioCtx = null;
+
+    function clearAnimations() {
+      animTimers.forEach(id => clearTimeout(id));
+      animTimers = [];
+    }
+
+    function playTone(type, stepIdx = 0) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'step') {
+          const freqs = [392, 440, 493.88, 523.25, 587.33, 659.25, 739.99, 783.99, 880, 987.77];
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freqs[stepIdx % freqs.length], now);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+          osc.start(now); osc.stop(now + 0.15);
+        } else if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.35);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(230, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.15);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+          osc.start(now); osc.stop(now + 0.22);
+        }
+      } catch (e) {}
+    }
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function getRodStyle(n) {
+      if (n <= 10) return ROD_STYLES[Math.max(0, n)];
+      return ROD_STYLES[n - 10] || ROD_STYLES[10];
+    }
+
+    function makePlusPair(maxN = maxRange, carry = carryMode) {
+      if (maxN <= 10) {
+        const a = randInt(1, 8);
+        const b = randInt(1, 10 - a);
+        return [a, b];
+      }
+      if (carry === 'yes') {
+        const a = randInt(3, 9);
+        const b = randInt(11 - a, 9);
+        return [a, b];
+      }
+      if (carry === 'no') {
+        const a = randInt(11, 18);
+        const b = randInt(1, 20 - a);
+        return [a, b];
+      }
+      if (Math.random() < 0.6) {
+        const a = randInt(3, 9);
+        const b = randInt(11 - a, 9);
+        return [a, b];
+      }
+      const a = randInt(11, 17);
+      const b = randInt(1, 20 - a);
+      return [a, b];
+    }
+
+    function renderRodHtml(value, scaleMax, extraClass = '', labelOverride = null) {
+      if (value <= 0) return '';
+      const pct = (value / scaleMax) * 100;
+      const label = labelOverride !== null ? labelOverride : String(value);
+
+      if (value <= 10) {
+        const st = ROD_STYLES[value];
+        return `
+          <div class="rod-piece ${st.light ? 'light-rod' : ''} ${extraClass}"
+               style="width:${pct}%; background:${st.bg}; color:${st.fg}; border:1.5px solid ${st.border}; --u:${value};">
+            <span style="position:relative; z-index:2;">${label}</span>
+          </div>
+        `;
+      }
+      const rem = value - 10;
+      const st10 = ROD_STYLES[10];
+      const stRem = ROD_STYLES[rem];
+      const p10 = (10 / value) * 100;
+      const pRem = (rem / value) * 100;
+      return `
+        <div class="rod-piece composite ${extraClass}" style="width:${pct}%;">
+          <div class="rod-sub first" style="width:${p10}%; background:${st10.bg}; color:${st10.fg}; border:1.5px solid ${st10.border}; --u:10;">
+            <span style="position:relative; z-index:2;">10</span>
+          </div>
+          <div class="rod-sub second ${stRem.light ? 'light-rod' : ''}" style="width:${pRem}%; background:${stRem.bg}; color:${stRem.fg}; border:1.5px solid ${stRem.border}; --u:${rem};">
+            <span style="position:relative; z-index:2;">${rem}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderRulerHtml(scaleMax) {
+      let cells = '';
+      for (let i = 1; i <= scaleMax; i++) {
+        const isTen = i === 10 && scaleMax > 10;
+        const isMajor = i % 5 === 0;
+        cells += `<div class="ruler-cell ${isMajor ? 'major' : ''} ${isTen ? 'ten' : ''}">${scaleMax <= 10 || isMajor || i === scaleMax ? i : ''}</div>`;
+      }
+      return `<div class="ruler-row"><div class="track-label"></div><div class="ruler-scale">${cells}</div></div>`;
+    }
+
+    // ============== INTERACTIVE LOGIC ==============
+    function buildNumpad() {
+      const pad = document.getElementById('numpad');
+      let html = '';
+      for (let n = 1; n <= maxRange; n++) {
+        const st = n <= 10 ? ROD_STYLES[n] : ROD_STYLES[n - 10];
+        const swWidth = n <= 10 ? Math.max(14, n * 3.8) : 38;
+        const swatch = n <= 10
+          ? `<span class="btn-rod-swatch" style="width:${swWidth}px; background:${st.bg}; border:1px solid ${st.border};"></span>`
+          : `<span style="display:flex; gap:1px;"><span class="btn-rod-swatch" style="width:20px; background:${ROD_STYLES[10].bg};"></span><span class="btn-rod-swatch" style="width:${Math.max(8, (n-10)*2)}px; background:${st.bg};"></span></span>`;
+        html += `<button class="num-btn" data-val="${n}"><span>${n}</span>${swatch}</button>`;
+      }
+      pad.innerHTML = html;
+      pad.querySelectorAll('.num-btn').forEach(btn => {
+        btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.val), btn));
+      });
+    }
+
+    function generateTask() {
+      clearAnimations();
+      taskSolved = false;
+      document.getElementById('btn-next').style.display = 'none';
+      document.querySelectorAll('#numpad .num-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+
+      const [a, b] = makePlusPair(maxRange, carryMode);
+      const sum = a + b;
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner info';
+
+      if (currentGame === 'gap') {
+        const hideFirst = Math.random() < 0.4;
+        task = { type: 'gap', a, b, sum, hideFirst, answer: hideFirst ? a : b };
+        fb.textContent = 'Welcher Rechenstab passt in die Lücke? Tippe die Zahl an oder animiere den Rechenweg!';
+      } else if (currentGame === 'swap') {
+        let sa = a, sb = b;
+        if (sa === sb) sb = sa > 1 ? sa - 1 : sa + 1;
+        task = { type: 'swap', a: sa, b: sb, sum: sa + sb, step: 0, answer: sa + sb };
+        fb.textContent = 'Löse zuerst die linke Aufgabe und dann die Tauschaufgabe!';
+      } else {
+        task = { type: 'classic', a, b, sum, answer: sum };
+        fb.textContent = 'Tippe unten auf das Ergebnis oder klicke auf „🎬 Rechenweg animieren“!';
+      }
+
+      renderEquation();
+      renderInitialRods();
+    }
+
+    function renderEquation(wrongVal = null) {
+      const container = document.getElementById('eq-container');
+      if (task.type === 'gap') {
+        const cls = `eq-slot ${taskSolved ? 'solved' : (wrongVal !== null ? 'wrong' : '')}`;
+        const val = taskSolved ? task.answer : (wrongVal !== null ? wrongVal : '?');
+        container.innerHTML = task.hideFirst
+          ? `<div class="big-equation"><span class="${cls}">${val}</span><span class="eq-plus">+</span><span>${task.b}</span><span>=</span><span>${task.sum}</span></div>`
+          : `<div class="big-equation"><span>${task.a}</span><span class="eq-plus">+</span><span class="${cls}">${val}</span><span>=</span><span>${task.sum}</span></div>`;
+      } else if (task.type === 'swap') {
+        const s1 = task.step > 0 || taskSolved;
+        const s2 = taskSolved;
+        container.innerHTML = `
+          <div class="swap-row">
+            <div class="swap-card ${!s1 ? 'active' : 'done'}">
+              <div class="big-equation">
+                <span>${task.a}</span><span class="eq-plus">+</span><span>${task.b}</span><span>=</span>
+                <span class="eq-slot ${s1 ? 'solved' : (wrongVal !== null && task.step === 0 ? 'wrong' : '')}">${s1 ? task.sum : (wrongVal !== null && task.step === 0 ? wrongVal : '?')}</span>
+              </div>
+            </div>
+            <div style="font-size:26px;">🔄</div>
+            <div class="swap-card ${s1 && !s2 ? 'active' : (s2 ? 'done' : '')}">
+              <div class="big-equation">
+                <span>${task.b}</span><span class="eq-plus">+</span><span>${task.a}</span><span>=</span>
+                <span class="eq-slot ${s2 ? 'solved' : (wrongVal !== null && task.step === 1 ? 'wrong' : '')}">${s2 ? task.sum : (wrongVal !== null && task.step === 1 ? wrongVal : '?')}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        const cls = `eq-slot ${taskSolved ? 'solved' : (wrongVal !== null ? 'wrong' : '')}`;
+        const val = taskSolved ? task.sum : (wrongVal !== null ? wrongVal : '?');
+        container.innerHTML = `
+          <div class="big-equation">
+            <span>${task.a}</span><span class="eq-plus">+</span><span>${task.b}</span><span>=</span>
+            <span class="${cls}">${val}</span>
+          </div>
+        `;
+      }
+    }
+
+    function renderRodCanvas(opts = {}) {
+      const canvas = document.getElementById('rod-canvas');
+      const stepsBar = document.getElementById('steps-bar');
+      canvas.classList.toggle('show-ticks', showTicks);
+
+      const scaleMax = opts.scaleMax || maxRange;
+      const showTenGuide = scaleMax > 10;
+      const tenPct = (10 / scaleMax) * 100;
+      const sumGuidePct = opts.sumGuide ? (opts.sumGuide / scaleMax) * 100 : null;
+
+      const rowsHtml = opts.rows.map(r => `
+        <div class="rod-track-row">
+          <div class="track-label">${r.label}</div>
+          <div class="track-rail">
+            ${showTenGuide ? `<div class="ten-guide-line" style="left:calc(${tenPct}% + 2px);"></div>` : ''}
+            ${showTenGuide && r.showTenTag ? `<div class="ten-guide-tag" style="left:calc(${tenPct}% + 3px);">10</div>` : ''}
+            ${sumGuidePct !== null ? `<div class="sum-guide-line" style="left:calc(${sumGuidePct}% + 2px);"></div>` : ''}
+            ${r.html}
+          </div>
+        </div>
+      `).join('');
+
+      canvas.innerHTML = rowsHtml + renderRulerHtml(scaleMax);
+      stepsBar.innerHTML = (opts.pills || []).map(p =>
+        `<span class="step-pill ${p.cls || ''}">${p.text}</span>`
+      ).join('');
+    }
+
+    function renderInitialRods() {
+      const scaleMax = maxRange;
+      if (task.type === 'gap') {
+        const known = task.hideFirst ? task.b : task.a;
+        const missing = task.answer;
+        const knownHtml = renderRodHtml(known, scaleMax, 'slide-left');
+        const gapHtml = `<div class="rod-gap" style="width:${(missing / scaleMax) * 100}%;">?</div>`;
+        renderRodCanvas({
+          scaleMax,
+          sumGuide: task.sum,
+          rows: [
+            { label: `Ziel ${task.sum}`, showTenTag: true, html: renderRodHtml(task.sum, scaleMax) },
+            { label: 'Aufgabe', html: task.hideFirst ? (gapHtml + knownHtml) : (knownHtml + gapHtml) }
+          ],
+          pills: [{ text: task.hideFirst ? `? + ${task.b} = ${task.sum}` : `${task.a} + ? = ${task.sum}` }]
+        });
+        return;
+      }
+
+      if (task.type === 'swap') {
+        const r1 = renderRodHtml(task.a, scaleMax, 'slide-left') + renderRodHtml(task.b, scaleMax, 'slide-right');
+        const r2 = task.step > 0 || taskSolved
+          ? renderRodHtml(task.b, scaleMax, 'slide-left') + renderRodHtml(task.a, scaleMax, 'slide-right')
+          : `<div class="rod-gap" style="width:${(task.sum / scaleMax) * 100}%;">Tauschaufgabe</div>`;
+        renderRodCanvas({
+          scaleMax,
+          sumGuide: task.sum,
+          rows: [
+            { label: `${task.a} + ${task.b}`, showTenTag: true, html: r1 },
+            { label: `${task.b} + ${task.a}`, html: r2 }
+          ],
+          pills: [{ text: task.step === 0 ? `Zuerst: ${task.a} + ${task.b}` : `Jetzt getauscht: ${task.b} + ${task.a}` }]
+        });
+        return;
+      }
+
+      // Classic Plus: show both rods docked together, result row waiting
+      renderRodCanvas({
+        scaleMax,
+        rows: [
+          { label: `${task.a} + ${task.b}`, showTenTag: true, html: renderRodHtml(task.a, scaleMax, 'slide-left') + renderRodHtml(task.b, scaleMax, 'slide-right') },
+          { label: 'Ergebnis', html: `<div class="rod-gap" style="width:${(task.sum / scaleMax) * 100}%;">Wie lang zusammen?</div>` }
+        ],
+        pills: [{ text: `${task.a}er-Stab + ${task.b}er-Stab = ?` }]
+      });
+    }
+
+    // ============== ANIMATED RECHENWEG (THE STAR FEATURE!) ==============
+    function animateCalculationPath() {
+      if (!task) return;
+      clearAnimations();
+      const fb = document.getElementById('feedback-banner');
+      const scaleMax = maxRange;
+
+      // Case 1: Lückenaufgabe -> grow missing rod +1, +2, ... up to target
+      if (task.type === 'gap') {
+        const known = task.hideFirst ? task.b : task.a;
+        const expected = task.answer;
+        fb.className = 'feedback-banner info';
+        fb.textContent = '🎬 Schau hin: Der fehlende Stab wächst Stück für Stück bis zur Ziel-Linie!';
+
+        const delay = expected > 8 ? 240 : 340;
+        for (let step = 1; step <= expected; step++) {
+          const t = setTimeout(() => {
+            const isLast = step === expected;
+            playTone(isLast ? 'ok' : 'step', step - 1);
+            const kHtml = renderRodHtml(known, scaleMax);
+            const gHtml = renderRodHtml(step, scaleMax, isLast ? 'snap-ok' : 'step-building', isLast ? String(step) : `+${step}`);
+            renderRodCanvas({
+              scaleMax,
+              sumGuide: task.sum,
+              rows: [
+                { label: `Ziel ${task.sum}`, showTenTag: true, html: renderRodHtml(task.sum, scaleMax) },
+                { label: 'Aufgabe', html: task.hideFirst ? (gHtml + kHtml) : (kHtml + gHtml) }
+              ],
+              pills: [
+                { text: `Start: ${known}` },
+                { text: `+ ${step} = ${known + step}`, cls: isLast ? 'final-step' : '' }
+              ]
+            });
+            if (isLast) {
+              fb.className = 'feedback-banner ok';
+              fb.textContent = `✨ Genau ${expected} passt in die Lücke! Tippe jetzt unten auf ${expected}.`;
+            }
+          }, step * delay);
+          animTimers.push(t);
+        }
+        return;
+      }
+
+      // Case 2: Classic or Swap -> determine active a & b
+      const a = (task.type === 'swap' && task.step === 1) ? task.b : task.a;
+      const b = (task.type === 'swap' && task.step === 1) ? task.a : task.b;
+      const sum = a + b;
+      const isZehneruebergang = (a < 10 && sum > 10);
+
+      if (isZehneruebergang) {
+        // MAGIC ZEHNERÜBERGANG ANIMATION: "Erst bis zur 10!"
+        const toTen = 10 - a;
+        const rest = b - toTen;
+        fb.className = 'feedback-banner info';
+        fb.textContent = `🎬 Rechentrick „Erst bis zur 10!“: Wir teilen die ${b} in ${toTen} + ${rest}!`;
+
+        // Step 1: First rod slides in
+        animTimers.push(setTimeout(() => {
+          playTone('step', 0);
+          renderRodCanvas({
+            scaleMax,
+            rows: [
+              { label: 'Schritt 1', showTenTag: true, html: renderRodHtml(a, scaleMax, 'slide-left') },
+              { label: 'Ergebnis', html: '' }
+            ],
+            pills: [{ text: `1. Start bei ${a}` }]
+          });
+        }, 120));
+
+        // Step 2: Fill up to 10!
+        animTimers.push(setTimeout(() => {
+          playTone('step', 3);
+          renderRodCanvas({
+            scaleMax,
+            rows: [
+              { label: 'Bis 10!', showTenTag: true, html: renderRodHtml(a, scaleMax) + renderRodHtml(toTen, scaleMax, 'slide-right step-building', `+${toTen}`) },
+              { label: 'Ergebnis', html: renderRodHtml(10, scaleMax, 'slide-left') }
+            ],
+            pills: [
+              { text: `1. Start: ${a}` },
+              { text: `2. Bis zur 10: ${a} + ${toTen} = 10`, cls: 'ten-step' }
+            ]
+          });
+        }, 1050));
+
+        // Step 3: Add remaining piece past 10!
+        animTimers.push(setTimeout(() => {
+          playTone('step', 6);
+          renderRodCanvas({
+            scaleMax,
+            sumGuide: sum,
+            rows: [
+              { label: `+ Rest ${rest}`, showTenTag: true, html: renderRodHtml(a, scaleMax) + renderRodHtml(toTen, scaleMax) + renderRodHtml(rest, scaleMax, 'slide-right step-building', `+${rest}`) },
+              { label: 'Ergebnis', html: renderRodHtml(sum, scaleMax, 'snap-ok') }
+            ],
+            pills: [
+              { text: `${a} + ${toTen} = 10`, cls: 'ten-step' },
+              { text: `10 + ${rest} = ${sum}`, cls: 'final-step' }
+            ]
+          });
+        }, 2100));
+
+        // Step 4: Final summary
+        animTimers.push(setTimeout(() => {
+          playTone('ok');
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `✨ Rechenweg: ${a} + ${toTen} = 10, und 10 + ${rest} = ${sum}! Tippe jetzt auf ${sum}.`;
+        }, 2800));
+        return;
+      }
+
+      // Standard Plus (Bis 10 or Bis 20 ohne Übergang): step-by-step slide & count up!
+      fb.className = 'feedback-banner info';
+      fb.textContent = `🎬 Schau hin: Wir legen den ${b}er-Stab Schritt für Schritt an die ${a}!`;
+
+      // Step 0: Show first rod
+      animTimers.push(setTimeout(() => {
+        playTone('step', 0);
+        renderRodCanvas({
+          scaleMax,
+          rows: [
+            { label: `Start ${a}`, showTenTag: true, html: renderRodHtml(a, scaleMax, 'slide-left') },
+            { label: 'Ergebnis', html: '' }
+          ],
+          pills: [{ text: `Start: ${a}` }]
+        });
+      }, 100));
+
+      const stepDelay = b > 6 ? 260 : 350;
+      for (let step = 1; step <= b; step++) {
+        animTimers.push(setTimeout(() => {
+          const isLast = step === b;
+          playTone(isLast ? 'ok' : 'step', step);
+          const curSum = a + step;
+          renderRodCanvas({
+            scaleMax,
+            sumGuide: isLast ? sum : null,
+            rows: [
+              {
+                label: `${a} + ${step}`,
+                showTenTag: true,
+                html: renderRodHtml(a, scaleMax) + renderRodHtml(step, scaleMax, isLast ? 'snap-ok' : 'step-building', isLast ? String(b) : `+${step}`)
+              },
+              {
+                label: 'Ergebnis',
+                html: isLast ? renderRodHtml(sum, scaleMax, 'snap-ok') : `<div class="rod-gap" style="width:${(curSum / scaleMax) * 100}%;">${curSum}</div>`
+              }
+            ],
+            pills: [
+              { text: `Start: ${a}` },
+              { text: `${a} + ${step} = ${curSum}`, cls: isLast ? 'final-step' : '' }
+            ]
+          });
+          if (isLast) {
+            fb.className = 'feedback-banner ok';
+            fb.textContent = `✨ Zusammen sind die Stäbe genau ${sum} lang! Tippe jetzt unten auf ${sum}.`;
+          }
+        }, 500 + step * stepDelay));
+      }
+    }
+
+    function handleAnswer(val, btnEl) {
+      if (taskSolved) return;
+      clearAnimations();
+      const fb = document.getElementById('feedback-banner');
+      const scaleMax = Math.max(maxRange, val, task.sum);
+
+      if (val === task.answer) {
+        if (task.type === 'swap' && task.step === 0) {
+          task.step = 1;
+          playTone('ok');
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `✅ Genau! ${task.a} + ${task.b} = ${task.sum}. Und was ist die Tauschaufgabe ${task.b} + ${task.a}?`;
+          renderEquation();
+          renderRodCanvas({
+            scaleMax: maxRange,
+            sumGuide: task.sum,
+            rows: [
+              { label: `${task.a} + ${task.b}`, showTenTag: true, html: renderRodHtml(task.a, maxRange) + renderRodHtml(task.b, maxRange, 'snap-ok') },
+              { label: `${task.b} + ${task.a}`, html: renderRodHtml(task.b, maxRange, 'slide-left') + renderRodHtml(task.a, maxRange, 'slide-right') }
+            ],
+            pills: [{ text: `${task.a} + ${task.b} = ${task.sum}`, cls: 'final-step' }, { text: `Jetzt: ${task.b} + ${task.a} = ?` }]
+          });
+          return;
+        }
+
+        taskSolved = true;
+        score++;
+        streak++;
+        document.getElementById('score-count').textContent = score;
+        document.getElementById('streak-count').textContent = streak;
+        if (btnEl) btnEl.classList.add('correct');
+        playTone('ok');
+        renderEquation();
+
+        if (task.type === 'gap') {
+          const kHtml = renderRodHtml(task.hideFirst ? task.b : task.a, maxRange);
+          const aHtml = renderRodHtml(task.answer, maxRange, 'snap-ok');
+          renderRodCanvas({
+            scaleMax: maxRange,
+            sumGuide: task.sum,
+            rows: [
+              { label: `Ziel ${task.sum}`, showTenTag: true, html: renderRodHtml(task.sum, maxRange) },
+              { label: 'Lösung', html: task.hideFirst ? (aHtml + kHtml) : (kHtml + aHtml) }
+            ],
+            pills: [{ text: `${task.a} + ${task.b} = ${task.sum}`, cls: 'final-step' }]
+          });
+        } else if (task.type === 'swap') {
+          renderRodCanvas({
+            scaleMax: maxRange,
+            sumGuide: task.sum,
+            rows: [
+              { label: `${task.a} + ${task.b}`, showTenTag: true, html: renderRodHtml(task.a, maxRange) + renderRodHtml(task.b, maxRange) },
+              { label: `${task.b} + ${task.a}`, html: renderRodHtml(task.b, maxRange) + renderRodHtml(task.a, maxRange, 'snap-ok') }
+            ],
+            pills: [
+              { text: `${task.a} + ${task.b} = ${task.sum}`, cls: 'final-step' },
+              { text: `${task.b} + ${task.a} = ${task.sum}`, cls: 'final-step' }
+            ]
+          });
+        } else {
+          renderRodCanvas({
+            scaleMax: maxRange,
+            sumGuide: task.sum,
+            rows: [
+              { label: `${task.a} + ${task.b}`, showTenTag: true, html: renderRodHtml(task.a, maxRange) + renderRodHtml(task.b, maxRange) },
+              { label: `Summe ${task.sum}`, html: renderRodHtml(task.sum, maxRange, 'snap-ok') }
+            ],
+            pills: [{ text: `${task.a} + ${task.b} = ${task.sum}`, cls: 'final-step' }]
+          });
+        }
+
+        fb.className = 'feedback-banner ok';
+        fb.textContent = streak >= 3
+          ? `🌟 Super! ${val} ist genau richtig! (${streak} in Folge!)`
+          : `✅ Perfekt! Der Rechenstab ${val} passt genau!`;
+        document.getElementById('btn-next').style.display = 'inline-block';
+      } else {
+        streak = 0;
+        document.getElementById('streak-count').textContent = streak;
+        if (btnEl) btnEl.classList.add('wrong');
+        playTone('err');
+        renderEquation(val);
+
+        // Visually compare the wrong rod!
+        if (task.type === 'gap') {
+          const known = task.hideFirst ? task.b : task.a;
+          const sc = Math.max(maxRange, known + val, task.sum);
+          const kHtml = renderRodHtml(known, sc);
+          const wHtml = renderRodHtml(val, sc, 'try-wrong');
+          renderRodCanvas({
+            scaleMax: sc,
+            sumGuide: task.sum,
+            rows: [
+              { label: `Ziel ${task.sum}`, showTenTag: true, html: renderRodHtml(task.sum, sc) },
+              { label: 'Dein Stab', html: task.hideFirst ? (wHtml + kHtml) : (kHtml + wHtml) }
+            ],
+            pills: [{ text: `${known} + ${val} = ${known + val} (Ziel: ${task.sum})` }]
+          });
+          fb.className = 'feedback-banner err';
+          fb.textContent = (known + val) > task.sum
+            ? `Zu lang! ${known} + ${val} = ${known + val}, das ist mehr als ${task.sum}.`
+            : `Noch zu kurz! ${known} + ${val} = ${known + val}, bis ${task.sum} fehlt noch ein Stück.`;
+        } else {
+          const a = (task.type === 'swap' && task.step === 1) ? task.b : task.a;
+          const b = (task.type === 'swap' && task.step === 1) ? task.a : task.b;
+          renderRodCanvas({
+            scaleMax,
+            sumGuide: task.sum,
+            rows: [
+              { label: `${a} + ${b}`, showTenTag: true, html: renderRodHtml(a, scaleMax) + renderRodHtml(b, scaleMax) },
+              { label: `Dein Tipp`, html: renderRodHtml(val, scaleMax, 'try-wrong') }
+            ],
+            pills: [{ text: val > task.sum ? `${val} ist länger als ${a} + ${b}!` : `${val} ist kürzer als ${a} + ${b}!` }]
+          });
+          fb.className = 'feedback-banner err';
+          fb.textContent = val > task.sum
+            ? `Der ${val}er-Stab ist zu lang! Vergleiche mit den beiden Stäben oben.`
+            : `Der ${val}er-Stab ist noch zu kurz! Schau auf die Länge oben oder klicke auf „🎬 Rechenweg animieren“.`;
+        }
+      }
+    }
+
+    // ============== PRINT WORKSHEETS GENERATOR ==============
+    function buildLegend() {
+      const el = document.getElementById('p1-legend');
+      let html = '<span style="font-size:8.5pt; font-weight:700; color:#475569; margin-right:4px;">Rechenstäbe:</span>';
+      for (let n = 1; n <= 10; n++) {
+        const st = ROD_STYLES[n];
+        html += `<span class="legend-chip"><span class="legend-dot" style="background:${st.bg}; border-color:${st.border};"></span>${n}</span>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function renderPrintRail(segments, maxN) {
+      return `
+        <div class="p-rail">
+          ${segments.map(seg => {
+            const pct = (seg.val / maxN) * 100;
+            const st = getRodStyle(seg.val);
+            return `<div class="p-seg ${seg.unknown ? 'unknown' : ''}" style="width:${pct}%; background:${st.bg}; color:${st.fg};">${seg.label !== undefined ? seg.label : seg.val}</div>`;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function buildPrintSheets() {
+      const maxN = maxRange;
+      document.querySelectorAll('.range-label').forEach(el => el.textContent = `(bis ${maxN})`);
+      document.querySelectorAll('.footer-range').forEach(el => el.textContent = `Zahlenraum bis ${maxN}`);
+
+      // Blatt 1: 6 Rechenstab-Aufgaben + 9 Plusaufgaben
+      const p1Rods = [];
+      while (p1Rods.length < 6) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (!p1Rods.some(p => p[0] === a && p[1] === b)) p1Rods.push([a, b]);
+      }
+      document.getElementById('p1-rods').innerHTML = p1Rods.map(([a, b]) => {
+        const segs = a > 10
+          ? [{ val: 10 }, { val: a - 10 }, { val: b }]
+          : [{ val: a }, { val: b }];
+        return `
+          <div class="p-rod-card">
+            ${renderPrintRail(segs, maxN)}
+            <div class="p-eq-line">
+              <span class="p-box">${a}</span> <span class="plus">+</span>
+              <span class="p-box">${b}</span> <span>=</span>
+              <span class="p-box">${a + b}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const p1Eqs = [];
+      while (p1Eqs.length < 9) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (!p1Eqs.some(p => p[0] === a && p[1] === b)) p1Eqs.push([a, b]);
+      }
+      document.getElementById('p1-eqs').innerHTML = p1Eqs.map(([a, b]) =>
+        `<div class="eq-pill">${a} <span style="color:var(--accent)">+</span> ${b} = <span class="p-box">${a + b}</span></div>`
+      ).join('');
+
+      // Blatt 2: Rechenweg Schritt für Schritt (in Bis 20: Erst bis zur 10!)
+      document.getElementById('p2-subtitle').textContent = maxN === 20
+        ? 'Zehnerübergang mit geteiltem Rechenstab: Erst bis zur 10!'
+        : 'Zwei Rechenstäbe aneinanderlegen & Ergebnis finden';
+      document.getElementById('p2-t1-label').textContent = maxN === 20
+        ? 'Erst bis zur 10! Teile den zweiten Rechenstab in zwei Stücke:'
+        : 'Rechne mit den Rechenstäbchen und schreibe das Ergebnis!';
+
+      const p2Items = [];
+      while (p2Items.length < 6) {
+        const [a, b] = makePlusPair(maxN, maxN === 20 ? 'yes' : 'all');
+        if (!p2Items.some(p => p[0] === a && p[1] === b)) p2Items.push([a, b]);
+      }
+      document.getElementById('p2-steps').innerHTML = p2Items.map(([a, b]) => {
+        if (maxN === 20 && a < 10 && a + b > 10) {
+          const toTen = 10 - a;
+          const rest = b - toTen;
+          return `
+            <div class="p-rod-card">
+              ${renderPrintRail([{ val: a }, { val: toTen }, { val: rest }], 20)}
+              <div class="p-eq-line">${a} <span class="plus">+</span> ${b} = <span class="p-box">${a + b}</span></div>
+              <div class="p-step-sub">
+                <span>${a} + <span class="p-box" style="min-width:6.5mm;height:5.8mm;font-size:9.5pt;">${toTen}</span> = 10</span>
+                <span>→</span>
+                <span>10 + <span class="p-box" style="min-width:6.5mm;height:5.8mm;font-size:9.5pt;">${rest}</span> = <span class="p-box" style="min-width:7mm;height:5.8mm;font-size:9.5pt;">${a + b}</span></span>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <div class="p-rod-card">
+            ${renderPrintRail([{ val: a }, { val: b }], maxN)}
+            <div class="p-eq-line">${a} <span class="plus">+</span> ${b} = <span class="p-box">${a + b}</span></div>
+          </div>
+        `;
+      }).join('');
+
+      const p2Eqs = [];
+      while (p2Eqs.length < 9) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (!p2Eqs.some(p => p[0] === a && p[1] === b)) p2Eqs.push([a, b]);
+      }
+      document.getElementById('p2-eqs').innerHTML = p2Eqs.map(([a, b]) =>
+        `<div class="eq-pill">${a} <span style="color:var(--accent)">+</span> ${b} = <span class="p-box">${a + b}</span></div>`
+      ).join('');
+
+      // Blatt 3: Lückenaufgaben (6) & Tauschaufgaben (4)
+      const p3Gaps = [];
+      while (p3Gaps.length < 6) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (!p3Gaps.some(p => p[0] === a && p[1] === b)) p3Gaps.push([a, b]);
+      }
+      document.getElementById('p3-gaps').innerHTML = p3Gaps.map(([a, b]) => {
+        const segs = a > 10
+          ? [{ val: 10 }, { val: a - 10 }, { val: b, unknown: true }]
+          : [{ val: a }, { val: b, unknown: true }];
+        return `
+          <div class="p-rod-card">
+            ${renderPrintRail(segs, maxN)}
+            <div class="p-eq-line">${a} <span class="plus">+</span> <span class="p-box">${b}</span> = ${a + b}</div>
+          </div>
+        `;
+      }).join('');
+
+      const p3Swaps = [];
+      while (p3Swaps.length < 4) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (a !== b && !p3Swaps.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a))) {
+          p3Swaps.push([a, b]);
+        }
+      }
+      document.getElementById('p3-swaps').innerHTML = p3Swaps.map(([a, b]) => `
+        <div class="p-rod-card">
+          ${renderPrintRail([{ val: a }, { val: b }], maxN)}
+          ${renderPrintRail([{ val: b }, { val: a }], maxN)}
+          <div class="p-eq-line" style="font-size:10.5pt;">
+            ${a}+${b}=<span class="p-box" style="min-width:7mm;height:6mm;font-size:10pt;">${a+b}</span>
+            &nbsp;🔄&nbsp;
+            ${b}+${a}=<span class="p-box" style="min-width:7mm;height:6mm;font-size:10pt;">${a+b}</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Blatt 4: 12 Mix + 3 Geschichten mit Rechenstab-Skizze
+      const p4Mix = [];
+      while (p4Mix.length < 12) {
+        const [a, b] = makePlusPair(maxN, 'all');
+        if (!p4Mix.some(p => p[0] === a && p[1] === b)) p4Mix.push([a, b]);
+      }
+      document.getElementById('p4-mix').innerHTML = p4Mix.map(([a, b]) =>
+        `<div class="eq-pill">${a} <span style="color:var(--accent)">+</span> ${b} = <span class="p-box">${a + b}</span></div>`
+      ).join('');
+
+      const [s1a, s1b] = makePlusPair(maxN, 'all');
+      const [s2a, s2b] = makePlusPair(maxN, 'all');
+      const [s3a, s3b] = makePlusPair(maxN, 'all');
+      const stories = [
+        { icon: '🧱', text: `Lina baut einen Turm aus <strong>${s1a}</strong> Bauklötzen. Ihr Bruder legt noch <strong>${s1b}</strong> Bauklötze oben drauf. Wie viele Klötze hat der Turm?`, a: s1a, b: s1b, unit: 'Klötze' },
+        { icon: '🍓', text: `In der Schale liegen <strong>${s2a}</strong> Erdbeeren. Papa pflückt noch <strong>${s2b}</strong> Erdbeeren dazu. Wie viele Erdbeeren sind es zusammen?`, a: s2a, b: s2b, unit: 'Erdbeeren' },
+        { icon: '🚗', text: `Auf dem Parkplatz stehen <strong>${s3a}</strong> Autos. Es fahren <strong>${s3b}</strong> neue Autos dazu. Wie viele Autos parken jetzt dort?`, a: s3a, b: s3b, unit: 'Autos' }
+      ];
+      document.getElementById('p4-stories').innerHTML = stories.map(st => {
+        const segs = st.a > 10 ? [{ val: 10 }, { val: st.a - 10 }, { val: st.b }] : [{ val: st.a }, { val: st.b }];
+        return `
+          <div class="story-card">
+            <div class="story-text">${st.icon} ${st.text}</div>
+            ${renderPrintRail(segs, maxN)}
+            <div class="story-ans">
+              <span>Rechnung: <span class="p-box">${st.a}</span> + <span class="p-box">${st.b}</span> = <span class="p-box">${st.a + st.b}</span></span>
+              <span>Antwort: Es sind <span class="p-box">${st.a + st.b}</span> ${st.unit}.</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ============== EVENTS ==============
+    document.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.dataset.mode = btn.dataset.setMode;
+      });
+    });
+
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        maxRange = Number(btn.dataset.range);
+        document.getElementById('subfilter-bar').classList.toggle('show', maxRange === 20);
+        buildNumpad();
+        generateTask();
+        buildPrintSheets();
+      });
+    });
+
+    document.querySelectorAll('[data-carry]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-carry]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        carryMode = btn.dataset.carry;
+        generateTask();
+      });
+    });
+
+    document.querySelectorAll('#game-tabs .mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#game-tabs .mode-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGame = btn.dataset.game;
+        generateTask();
+      });
+    });
+
+    document.getElementById('btn-animate-path').addEventListener('click', animateCalculationPath);
+    document.getElementById('btn-next').addEventListener('click', generateTask);
+    document.getElementById('btn-skip').addEventListener('click', generateTask);
+    document.getElementById('btn-shuffle').addEventListener('click', buildPrintSheets);
+
+    document.getElementById('btn-ticks').addEventListener('click', (e) => {
+      showTicks = !showTicks;
+      e.currentTarget.classList.toggle('active', showTicks);
+      document.getElementById('rod-canvas').classList.toggle('show-ticks', showTicks);
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.classList.toggle('active', soundOn);
+      e.currentTarget.textContent = soundOn ? '🔊 Ton' : '🔇 Ton aus';
+    });
+
+    document.getElementById('btn-solutions').addEventListener('click', (e) => {
+      document.body.classList.toggle('show-solutions');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    document.getElementById('btn-bw').addEventListener('click', (e) => {
+      document.body.classList.toggle('bw-mode');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    // Init
+    buildLegend();
+    buildNumpad();
+    generateTask();
+    buildPrintSheets();
+  </script>
+</body>
+</html>

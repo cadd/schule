@@ -36,6 +36,9 @@
       --orange: #ea580c;
       --orange-soft: #fff7ed;
       --orange-border: #fdba74;
+      --cyan: #0891b2;
+      --cyan-soft: #ecfeff;
+      --cyan-border: #67e8f9;
     }
 
     * {
@@ -164,6 +167,11 @@
       background: linear-gradient(180deg, var(--orange-soft) 0%, #ffffff 42%);
     }
 
+    .card-cyan {
+      border-color: var(--cyan-border);
+      background: linear-gradient(180deg, var(--cyan-soft) 0%, #ffffff 42%);
+    }
+
     .card-top {
       display: flex;
       align-items: center;
@@ -230,6 +238,7 @@
     .card-rose .cta { background: var(--rose); }
     .card-indigo .cta { background: var(--indigo); }
     .card-orange .cta { background: var(--orange); }
+    .card-cyan .cta { background: var(--cyan); }
 
     footer {
       text-align: center;
@@ -328,6 +337,16 @@
         <h2>Mathe: Plus-Rechenaufgaben</h2>
         <p>Plus-Training mit Punktefeld, Lückenaufgaben, Tauschaufgaben, Blitz-Runde &amp; 4 bunten A4-Druckvorlagen.</p>
         <span class="cta">Plus-Set starten →</span>
+      </a>
+
+      <a class="card card-cyan" href="mathe_plus_rechenstaebe.html">
+        <div class="card-top">
+          <div class="icon-circle" aria-hidden="true">➕🧱</div>
+          <span class="tag">Animiert + A4 · bis 10 &amp; 20</span>
+        </div>
+        <h2>Plus mit Rechenstäbchen</h2>
+        <p>Animierter Rechenweg mit farbigen Rechenstäbchen (inkl. Zehnerübergang „Erst bis zur 10!“) &amp; 4 A4-Blättern.</p>
+        <span class="cta">Plus-Stäbchen starten →</span>
       </a>
     </div>
   </main>
