@@ -1,0 +1,2570 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch-Übungsset – 1. Klasse (Lesen &amp; Laute hören)</title>
+  <!-- Andika: Grundschul-Druckschrift mit einfachem 'a' für Leseanfänger -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #eef2f7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+
+      --syl-a: #1d4ed8;   /* Blau – 1. Silbe */
+      --syl-b: #dc2626;   /* Rot  – 2. Silbe */
+
+      /* Farbwelten */
+      --c1-bg: #f0f9ff; --c1-border: #7dd3fc; --c1-accent: #0284c7;
+      --c2-bg: #f0fdf4; --c2-border: #86efac; --c2-accent: #16a34a;
+      --c3-bg: #fffbeb; --c3-border: #fcd34d; --c3-accent: #d97706;
+      --c4-bg: #faf5ff; --c4-border: #d8b4fe; --c4-accent: #7c3aed;
+      --c5-bg: #fff1f2; --c5-border: #fda4af; --c5-accent: #e11d48;
+
+      --sol-color: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* ================= TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 10px 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-link:hover { background: #1e293b; }
+
+    .toolbar-title h1 {
+      font-size: 16.5px;
+      margin: 0;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .toolbar-title p {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+    .control-group > label {
+      font-weight: 700;
+      color: #334155;
+      margin-right: 2px;
+    }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .chip.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+    }
+
+    .page-select {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 4px 8px;
+      cursor: pointer;
+    }
+
+    .btn-action {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .btn-action:hover { background: #0369a1; }
+    .btn-action.secondary {
+      background: #f8fafc;
+      color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-action.secondary:hover { background: #e2e8f0; }
+    .btn-action.secondary.active {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #4ade80;
+    }
+
+    .btn-print {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.28);
+    }
+    .btn-print:hover { background: #15803d; }
+
+    .print-only-controls {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    body.mode-print .print-only-controls { display: flex; }
+    body.mode-print .interactive-view { display: none; }
+    body.mode-interactive .print-view { display: none; }
+
+    /* ================= SILBENFARBEN ================= */
+    .syl-a { color: var(--syl-a); }
+    .syl-b { color: var(--syl-b); }
+    body.no-syl-colors .syl-a,
+    body.no-syl-colors .syl-b {
+      color: inherit !important;
+    }
+
+    /* ================= INTERAKTIVER BEREICH ================= */
+    .interactive-view {
+      max-width: 960px;
+      margin: 22px auto 52px;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      justify-content: center;
+    }
+
+    .mode-tab {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      transition: all 0.15s;
+    }
+    .mode-tab:hover { border-color: #93c5fd; background: #f8fafc; }
+    .mode-tab.active {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+    }
+
+    .subfilter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .play-card {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 3px solid #bfdbfe;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+      padding: 22px 24px 26px;
+    }
+
+    .play-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #e2e8f0;
+    }
+
+    .score-pill {
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .stage-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+      padding: 6px 0 10px;
+    }
+
+    .prompt-headline {
+      font-size: 21px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+    }
+
+    .letter-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      padding: 4px 16px;
+      border-radius: 12px;
+      margin: 0 4px;
+      box-shadow: 0 3px 0 #1e3a8a;
+      vertical-align: middle;
+    }
+
+    .picture-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 2.5px solid #bfdbfe;
+      border-radius: 22px;
+      padding: 18px 32px;
+      min-width: 240px;
+    }
+
+    .big-emoji {
+      font-size: 76px;
+      line-height: 1.05;
+      user-select: none;
+    }
+
+    .speak-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #0369a1;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .speak-btn:hover { background: #0369a1; }
+    .speak-btn:active { transform: translateY(2px); }
+
+    .word-reveal {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      min-height: 38px;
+    }
+
+    /* Laut-Position 3 Kästchen */
+    .pos-choices {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 190px));
+      gap: 14px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .pos-btn {
+      cursor: pointer;
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 12px;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .pos-btn:hover {
+      border-color: #60a5fa;
+      background: #eff6ff;
+      transform: translateY(-2px);
+    }
+    .pos-btn.selected {
+      border-color: #2563eb;
+      background: #dbeafe;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    }
+    .pos-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #14532d;
+    }
+    .pos-btn.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #7f1d1d;
+    }
+
+    .mini-boxes {
+      display: inline-flex;
+      border: 2.5px solid #334155;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .mini-box {
+      width: 32px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      color: #2563eb;
+    }
+    .mini-box + .mini-box {
+      border-left: 2px solid #334155;
+    }
+
+    .pos-label {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    /* Silbenbögen-Auswahl */
+    .swing-section {
+      width: 100%;
+      max-width: 640px;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+    .swing-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #334155;
+    }
+    .arc-choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .arc-btn {
+      cursor: pointer;
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #1e293b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 108px;
+      transition: all 0.15s;
+    }
+    .arc-btn:hover { border-color: #60a5fa; background: #eff6ff; }
+    .arc-btn.selected { border-color: #2563eb; background: #dbeafe; }
+    .arc-btn.correct { border-color: #16a34a; background: #dcfce7; }
+    .arc-btn.wrong { border-color: #dc2626; background: #fee2e2; }
+
+    /* Lese-Modus */
+    .read-word-card {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+      border: 3px solid #fcd34d;
+      border-radius: 22px;
+      padding: 20px 36px;
+      min-width: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .read-big-text {
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: 0.6px;
+    }
+    .read-sentence-text {
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.4;
+      max-width: 660px;
+    }
+
+    .pic-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      width: 100%;
+      max-width: 660px;
+    }
+    .pic-opt-btn {
+      cursor: pointer;
+      background: #ffffff;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 16px 12px;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .pic-opt-btn:hover { border-color: #60a5fa; background: #eff6ff; transform: translateY(-2px); }
+    .pic-opt-btn .opt-emoji { font-size: 56px; line-height: 1.1; }
+    .pic-opt-btn .opt-cap { font-size: 13px; color: #64748b; font-weight: 700; min-height: 18px; }
+    .pic-opt-btn.correct { border-color: #16a34a; background: #dcfce7; }
+    .pic-opt-btn.wrong { border-color: #dc2626; background: #fee2e2; }
+
+    /* Silben-Baukasten */
+    .builder-slots {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      min-height: 60px;
+    }
+    .builder-slot {
+      min-width: 84px;
+      height: 56px;
+      border: 2.5px dashed #94a3b8;
+      border-radius: 14px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    .builder-slot.filled {
+      border-style: solid;
+      border-color: #2563eb;
+      background: #eff6ff;
+    }
+    .builder-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      max-width: 600px;
+    }
+    .syl-tile {
+      cursor: pointer;
+      background: #ffffff;
+      border: 2.5px solid #93c5fd;
+      border-radius: 14px;
+      padding: 10px 20px;
+      font-family: inherit;
+      font-size: 26px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #93c5fd;
+      transition: all 0.12s;
+    }
+    .syl-tile:hover { background: #eff6ff; transform: translateY(-2px); }
+    .syl-tile.used { opacity: 0.32; pointer-events: none; }
+
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 16px;
+      text-align: center;
+    }
+    .feedback-banner.info { background: #eff6ff; color: #1e40af; border: 2px solid #bfdbfe; }
+    .feedback-banner.ok   { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+    .feedback-banner.err  { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+
+    .play-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .btn-next {
+      cursor: pointer;
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 26px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 #15803d;
+    }
+    .btn-next:hover { background: #15803d; }
+
+    /* ================= A4 DRUCKVORLAGEN ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      padding: 8.5mm 11mm 8.5mm 18mm; /* 18mm Heftrand links */
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3.6mm;
+      overflow: hidden;
+    }
+    .a4-page.hidden-sheet { display: none !important; }
+
+    .sheet-header {
+      background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 52%, #dcfce7 100%);
+      border: 2px solid #bae6fd;
+      border-radius: 13px;
+      padding: 2.4mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-badge {
+      background: #0284c7;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14pt;
+      width: 10mm;
+      height: 10mm;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 #0369a1;
+      flex-shrink: 0;
+    }
+    .badge-green  { background: #16a34a; box-shadow: 0 2px 0 #15803d; }
+    .badge-amber  { background: #d97706; box-shadow: 0 2px 0 #b45309; }
+    .badge-rose   { background: #e11d48; box-shadow: 0 2px 0 #be123c; }
+    .badge-purple { background: #7c3aed; box-shadow: 0 2px 0 #6d28d9; }
+    .badge-teal   { background: #0d9488; box-shadow: 0 2px 0 #0f766e; }
+
+    .header-titles h2 { margin: 0; font-size: 14pt; line-height: 1.15; color: #0f172a; }
+    .header-titles p  { margin: 1px 0 0; font-size: 9pt; color: #334155; font-weight: 700; }
+
+    .header-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+    .name-line {
+      font-size: 9pt;
+      color: #475569;
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+    }
+    .name-line .line {
+      display: inline-block;
+      width: 34mm;
+      border-bottom: 1.5px dashed #94a3b8;
+    }
+    .stars-tracker {
+      font-size: 8.5pt;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .star-outline { font-size: 12pt; color: #d97706; letter-spacing: 1px; }
+
+    /* Aufgaben-Karten auf A4 */
+    .p-card {
+      border-radius: 13px;
+      border: 2px solid var(--c1-border);
+      background: var(--c1-bg);
+      padding: 2.8mm 3.6mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2.4mm;
+    }
+    .p-card.c2 { border-color: var(--c2-border); background: var(--c2-bg); }
+    .p-card.c3 { border-color: var(--c3-border); background: var(--c3-bg); }
+    .p-card.c4 { border-color: var(--c4-border); background: var(--c4-bg); }
+    .p-card.c5 { border-color: var(--c5-border); background: var(--c5-bg); }
+    .p-card.grow { flex: 1; }
+
+    .p-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: space-between;
+    }
+    .p-card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .num-badge {
+      width: 6.5mm;
+      height: 6.5mm;
+      border-radius: 8px;
+      background: var(--c1-accent);
+      color: #ffffff;
+      font-size: 10.5pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .p-card.c2 .num-badge { background: var(--c2-accent); }
+    .p-card.c3 .num-badge { background: var(--c3-accent); }
+    .p-card.c4 .num-badge { background: var(--c4-accent); }
+    .p-card.c5 .num-badge { background: var(--c5-accent); }
+
+    .p-card-label { font-size: 10.5pt; font-weight: 700; color: #0f172a; }
+    .p-card-hint  { font-size: 8.5pt; font-weight: 700; color: #475569; background: rgba(255,255,255,0.85); padding: 1.5px 7px; border-radius: 999px; border: 1px solid #cbd5e1; }
+
+    /* Druck-Raster für Laut-Hören */
+    .hear-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.6mm;
+    }
+    .hear-item {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2mm 2.2mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.6mm;
+      position: relative;
+    }
+    .hear-letter-tag {
+      position: absolute;
+      top: 1.5mm;
+      left: 2mm;
+      font-size: 8.5pt;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 0.5px 5px;
+      border-radius: 6px;
+      border: 1px solid #7dd3fc;
+    }
+    .hear-emoji {
+      font-size: 27pt;
+      line-height: 1.05;
+    }
+    .hear-caption {
+      font-size: 7.5pt;
+      color: #64748b;
+      min-height: 9pt;
+    }
+    .hear-boxes {
+      display: inline-flex;
+      border: 1.8px solid #334155;
+      border-radius: 5px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .hear-box {
+      width: 9.5mm;
+      height: 7.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12pt;
+      font-weight: 700;
+      color: transparent;
+    }
+    .hear-box + .hear-box { border-left: 1.5px solid #334155; }
+
+    .swing-box {
+      width: 30mm;
+      height: 8.5mm;
+      border: 1.5px solid #94a3b8;
+      border-radius: 5px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .swing-sol {
+      display: none;
+    }
+    body.show-solutions .hear-box.is-sol { color: var(--sol-color); }
+    body.show-solutions .swing-sol { display: block; }
+    body.show-solutions .sol-text { color: var(--sol-color) !important; opacity: 1 !important; }
+    .sol-only { opacity: 0; }
+    body.show-solutions .sol-only { opacity: 1; color: var(--sol-color); }
+
+    /* Druck-Raster für Lesen */
+    .syl-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.2mm 3mm;
+      justify-content: center;
+    }
+    .syl-pill {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 1.6mm 3.8mm;
+      font-size: 14.5pt;
+      font-weight: 700;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.1;
+    }
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2.2mm;
+    }
+    .word-pill {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 2mm 2.5mm;
+      font-size: 13pt;
+      font-weight: 700;
+      text-align: center;
+    }
+    .sentence-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.4mm;
+    }
+    .sentence-row {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2.2mm 3.6mm;
+      font-size: 12.5pt;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .check-circle {
+      width: 6mm;
+      height: 6mm;
+      border: 1.6px solid #94a3b8;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Silben verbinden & Wortschlange (Blatt 8) */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm 6mm;
+    }
+    .connect-row {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 2mm 3mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .connect-pill {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 7px;
+      padding: 1mm 3mm;
+      font-size: 12.5pt;
+      font-weight: 700;
+    }
+    .write-line {
+      flex: 1;
+      border-bottom: 1.5px dashed #64748b;
+      height: 7mm;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      font-size: 11.5pt;
+      font-weight: 700;
+    }
+
+    .snake-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.2mm;
+    }
+    .snake-row {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 1.8mm 3.2mm;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .snake-emoji { font-size: 20pt; width: 10mm; text-align: center; }
+    .snake-letters {
+      font-family: 'Andika', monospace;
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #1e293b;
+    }
+    .snake-hit {
+      border-radius: 4px;
+      padding: 0 2px;
+    }
+    body.show-solutions .snake-hit {
+      background: #bbf7d0;
+      color: #14532d;
+      outline: 1.5px solid #16a34a;
+    }
+
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5mm;
+    }
+    .match-card {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 2mm 2.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5pt;
+      font-weight: 700;
+    }
+
+    .sheet-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: #64748b;
+      padding-top: 1mm;
+      border-top: 1px dashed #cbd5e1;
+      flex-shrink: 0;
+    }
+    .encouragement { font-weight: 700; color: #0284c7; }
+
+    /* Farbsparend (B&W) */
+    body.bw-mode .sheet-header,
+    body.bw-mode .p-card,
+    body.bw-mode .hear-letter-tag,
+    body.bw-mode .connect-pill {
+      background: #ffffff !important;
+      border-color: #64748b !important;
+      color: #0f172a !important;
+    }
+    body.bw-mode .header-badge,
+    body.bw-mode .num-badge {
+      background: #334155 !important;
+      box-shadow: none !important;
+    }
+    body.bw-mode .encouragement { color: #334155 !important; }
+
+    /* ================= DRUCK ================= */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .interactive-view { display: none !important; }
+      .print-view { display: block !important; }
+      .pages-container { margin: 0; padding: 0; gap: 0; max-width: none; }
+      .a4-page {
+        box-shadow: none;
+        border-radius: 0;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+      .a4-page:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .pos-choices { grid-template-columns: 1fr; }
+      .read-big-text { font-size: 36px; }
+      .read-sentence-text { font-size: 22px; }
+    }
+  </style>
+</head>
+<body class="mode-interactive">
+
+  <!-- ================= TOOLBAR ================= -->
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="home-link" href="index.html">🏠 Startseite</a>
+      <div class="toolbar-title">
+        <h1>📖 Deutsch-Übungsset – 1. Klasse</h1>
+        <p>Laute hören, Silben schwingen &amp; Lesen (A E I O U · L M S T R N D F)</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Modus:</label>
+        <button class="chip active" data-set-mode="interactive">🎮 Interaktiv</button>
+        <button class="chip" data-set-mode="print">🖨️ Druckvorlagen (8)</button>
+      </div>
+
+      <button class="btn-action secondary active" id="btn-syl-colors" title="Silben in Blau und Rot einfärben">
+        🔵🔴 Silbenfarben
+      </button>
+
+      <button class="btn-action secondary active" id="btn-sound" title="Vorlesen und Töne an/aus">
+        🔊 Ton
+      </button>
+
+      <div class="print-only-controls">
+        <div class="control-group">
+          <label>Blätter:</label>
+          <button class="chip active" data-sheet-group="all">Alle (8)</button>
+          <button class="chip" data-sheet-group="hear">Hören (1–4)</button>
+          <button class="chip" data-sheet-group="read">Lesen (5–8)</button>
+          <select id="single-page-select" class="page-select" aria-label="Einzelnes Blatt wählen">
+            <option value="">Einzelblatt …</option>
+            <option value="1">Blatt 1 – Laute hören: A, E, I, U</option>
+            <option value="2">Blatt 2 – Laute hören: S, R, N</option>
+            <option value="3">Blatt 3 – Laute hören: D &amp; F</option>
+            <option value="4">Blatt 4 – Schwingen &amp; hören</option>
+            <option value="5">Blatt 5 – Lesen: A E I O L M S</option>
+            <option value="6">Blatt 6 – Lesen: T, R, U &amp; N</option>
+            <option value="7">Blatt 7 – Lesen: D &amp; F</option>
+            <option value="8">Blatt 8 – Silben &amp; Wortschlange</option>
+          </select>
+        </div>
+
+        <button class="btn-action" id="btn-shuffle">🎲 Neue Aufgaben</button>
+        <button class="btn-action secondary" id="btn-solutions">✓ Lösungen</button>
+        <button class="btn-action secondary" id="btn-bw">🖨️ Farbsparend</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERAKTIVER BEREICH ================= -->
+  <main class="interactive-view">
+    <div class="mode-tabs" id="game-tabs">
+      <button class="mode-tab active" data-game="hear">👂 Laute hören (Anfang · Mitte · Ende)</button>
+      <button class="mode-tab" data-game="swing">👏 Silben schwingen &amp; hören</button>
+      <button class="mode-tab" data-game="read">📖 Wörter &amp; Sätze lesen</button>
+      <button class="mode-tab" data-game="build">🧩 Silben verbinden</button>
+    </div>
+
+    <div class="subfilter-bar" id="subfilter-bar"></div>
+
+    <section class="play-card">
+      <div class="play-top">
+        <div class="score-pill">⭐ Punkte: <span id="score-count">0</span> &nbsp;|&nbsp; 🔥 Serie: <span id="streak-count">0</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action secondary" id="btn-skip">⏭️ Neue Aufgabe</button>
+        </div>
+      </div>
+
+      <div class="stage-center" id="game-stage"></div>
+
+      <div class="feedback-banner info" id="feedback-banner">
+        Wähle die passende Antwort aus!
+      </div>
+
+      <div class="play-actions">
+        <button class="btn-next" id="btn-next" style="display:none;">Nächste Aufgabe →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DRUCKVORLAGEN (8 A4-BLÄTTER) ================= -->
+  <div class="print-view">
+    <div class="pages-container">
+
+      <!-- BLATT 1: LAUTE HÖREN – VOKALE (A, E, I, U) -->
+      <section class="a4-page" data-page="1">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">1</div>
+            <div class="header-titles">
+              <h2>Wo hörst du den Laut? (A, E, I, U)</h2>
+              <p>Kreuze an: am Anfang, in der Mitte oder am Ende!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line"><span>Name:</span><span class="line"></span></div>
+            <div class="stars-tracker"><span>Geübt:</span><span class="star-outline">☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-card c1">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">1</div>
+              <div class="p-card-label">👂 Wo hörst du <strong>A, a</strong>?</div>
+            </div>
+            <div class="p-card-hint">[ X |   |   ] Anfang · Mitte · Ende</div>
+          </div>
+          <div class="hear-grid" id="p1-a"></div>
+        </div>
+
+        <div class="p-card c2">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">2</div>
+              <div class="p-card-label">👂 Wo hörst du <strong>E, e</strong>?</div>
+            </div>
+          </div>
+          <div class="hear-grid" id="p1-e"></div>
+        </div>
+
+        <div class="p-card c3 grow">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">3</div>
+              <div class="p-card-label">👂 Wo hörst du <strong>I, i</strong> oder <strong>U, u</strong>? (Achte auf den Buchstaben!)</div>
+            </div>
+          </div>
+          <div class="hear-grid" id="p1-iu"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Deutsch 1. Klasse · Laute hören · Blatt 1 von 8</span>
+          <span class="encouragement">Super gehört! ★</span>
+        </footer>
+      </section>
+
+      <!-- BLATT 2: LAUTE HÖREN – S, R, N -->
+      <section class="a4-page" data-page="2">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge badge-green">2</div>
+            <div class="header-titles">
+              <h2>Wo hörst du den Laut? (S, R, N)</h2>
+              <p>Sprich jedes Wort langsam vor und kreuze das richtige Kästchen an!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line"><span>Name:</span><span class="line"></span></div>
+            <div class="stars-tracker"><span>Geübt:</span><span class="star-outline">☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-card c2">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">1</div>
+              <div class="p-card-label">👂 Wo hörst du <strong>S, s</strong>?</div>
+            </div>
+          </div>
+          <div class="hear-grid" id="p2-s"></div>
+        </div>
+
+        <div class="p-card c3">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">2</div>
+              <div class="p-card-label">👂 Wo hörst du <strong>R, r</strong>?</div>
+            </div>
+          </div>
+          <div class="hear-grid" id="p2-r"></div>
+        </div>
+
+        <div class="p-card c4 grow">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">3</div>
+              <div class="p-card-label">👂 Wo hörst du <strong>N, n</strong>?</div>
+            </div>
+          </div>
+          <div class="hear-grid" id="p2-n"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Deutsch 1. Klasse · Laute hören · Blatt 2 von 8</span>
+          <span class="encouragement">Klasse zugehört! ★</span>
+        </footer>
+      </section>
+
+      <!-- BLATT 3: LAUTE HÖREN – D & F -->
+      <section class="a4-page" data-page="3">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge badge-purple">3</div>
+            <div class="header-titles">
+              <h2>Wo hörst du D, d und F, f?</h2>
+              <p>Kreuze die Lautposition an und schwinge die Silbenbögen!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line"><span>Name:</span><span class="line"></span></div>
+            <div class="stars-tracker"><span>Geübt:</span><span class="star-outline">☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-card c4">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">1</div>
+              <div class="p-card-label">👂 Wo hörst du <strong>D, d</strong>? + Silben schwingen</div>
+            </div>
+            <div class="p-card-hint">👏 Silbenbögen ins untere Feld</div>
+          </div>
+          <div class="hear-grid" id="p3-d"></div>
+        </div>
+
+        <div class="p-card c5 grow">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">2</div>
+              <div class="p-card-label">👂 Wo hörst du <strong>F, f</strong>? + Silben schwingen</div>
+            </div>
+            <div class="p-card-hint">👏 Silbenbögen ins untere Feld</div>
+          </div>
+          <div class="hear-grid" id="p3-f"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Deutsch 1. Klasse · D/d &amp; F/f · Blatt 3 von 8</span>
+          <span class="encouragement">Spitze gemacht! ★</span>
+        </footer>
+      </section>
+
+      <!-- BLATT 4: SCHWINGEN UND HÖREN (MIX) -->
+      <section class="a4-page" data-page="4">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge badge-teal">4</div>
+            <div class="header-titles">
+              <h2>Schwingen und hören – Großer Mix</h2>
+              <p>Klatsche die Silben, male die Bögen und kreuze den gesuchten Laut an!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line"><span>Name:</span><span class="line"></span></div>
+            <div class="stars-tracker"><span>Geübt:</span><span class="star-outline">☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-card c1 grow">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">1</div>
+              <div class="p-card-label">👏 Silben schwingen &amp; 👂 Laut finden (A, E, I, U, S, R, N, D, F)</div>
+            </div>
+            <div class="p-card-hint">Oben links steht der gesuchte Laut</div>
+          </div>
+          <div class="hear-grid" id="p4-mix"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Deutsch 1. Klasse · Schwingen &amp; hören · Blatt 4 von 8</span>
+          <span class="encouragement">Du bist ein Laut-Profi! ★</span>
+        </footer>
+      </section>
+
+      <!-- BLATT 5: LESEÜBUNG 1 (A, E, I, O, L, M, S) -->
+      <section class="a4-page" data-page="5">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge badge-amber">5</div>
+            <div class="header-titles">
+              <h2>Leseübung 1 – Erste Silben &amp; Wörter</h2>
+              <p>Buchstaben: A, E, I, O, L, M, S (Lies mindestens 3-mal laut vor!)</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line"><span>Name:</span><span class="line"></span></div>
+            <div class="stars-tracker"><span>Gelesen:</span><span class="star-outline">☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-card c1">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">1</div>
+              <div class="p-card-label">Silben zusammenschleifen</div>
+            </div>
+          </div>
+          <div class="syl-grid" id="p5-syls"></div>
+        </div>
+
+        <div class="p-card c2">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">2</div>
+              <div class="p-card-label">Erste Wörter sicher lesen</div>
+            </div>
+          </div>
+          <div class="word-grid" id="p5-words"></div>
+        </div>
+
+        <div class="p-card c3 grow">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">★</div>
+              <div class="p-card-label">Sätze lesen – Hake jeden gelesenen Satz ab!</div>
+            </div>
+          </div>
+          <div class="sentence-list" id="p5-sentences"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Deutsch 1. Klasse · Leseübung 1 · Blatt 5 von 8</span>
+          <span class="encouragement">Toll gelesen! ★</span>
+        </footer>
+      </section>
+
+      <!-- BLATT 6: LESEÜBUNG 2 (T, R, U, N) -->
+      <section class="a4-page" data-page="6">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge badge-rose">6</div>
+            <div class="header-titles">
+              <h2>Leseübung 2 – Mit T, R, U und N</h2>
+              <p>Neue Laute: T/t, R/r, U/u, N/n (Lies langsam und deutlich!)</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line"><span>Name:</span><span class="line"></span></div>
+            <div class="stars-tracker"><span>Gelesen:</span><span class="star-outline">☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-card c1">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">1</div>
+              <div class="p-card-label">Silben &amp; Kurzwörter</div>
+            </div>
+          </div>
+          <div class="syl-grid" id="p6-syls"></div>
+        </div>
+
+        <div class="p-card c2">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">2</div>
+              <div class="p-card-label">Wörter-Training</div>
+            </div>
+          </div>
+          <div class="word-grid" id="p6-words"></div>
+        </div>
+
+        <div class="p-card c3 grow">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">★</div>
+              <div class="p-card-label">Sätze lesen – Hake jeden gelesenen Satz ab!</div>
+            </div>
+          </div>
+          <div class="sentence-list" id="p6-sentences"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Deutsch 1. Klasse · Leseübung 2 · Blatt 6 von 8</span>
+          <span class="encouragement">Prima gelesen! ★</span>
+        </footer>
+      </section>
+
+      <!-- BLATT 7: LESEÜBUNG 3 (D & F) -->
+      <section class="a4-page" data-page="7">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">7</div>
+            <div class="header-titles">
+              <h2>Leseübung 3 – Mit D, d und F, f</h2>
+              <p>Alle gelernten Laute im Einsatz (Dino, Limonade, Sofa &amp; Safari)</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line"><span>Name:</span><span class="line"></span></div>
+            <div class="stars-tracker"><span>Gelesen:</span><span class="star-outline">☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-card c1">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">1</div>
+              <div class="p-card-label">Silben &amp; wichtige kleine Wörter</div>
+            </div>
+          </div>
+          <div class="syl-grid" id="p7-syls"></div>
+        </div>
+
+        <div class="p-card c2">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">2</div>
+              <div class="p-card-label">Wörter mit D, d und F, f</div>
+            </div>
+          </div>
+          <div class="word-grid" id="p7-words"></div>
+        </div>
+
+        <div class="p-card c4 grow">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">★</div>
+              <div class="p-card-label">Kleine Lese-Geschichten</div>
+            </div>
+          </div>
+          <div class="sentence-list" id="p7-sentences"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Deutsch 1. Klasse · Leseübung 3 · Blatt 7 von 8</span>
+          <span class="encouragement">Du bist ein Lese-Champion! ★</span>
+        </footer>
+      </section>
+
+      <!-- BLATT 8: SILBEN-WERKSTATT & WORTSCHLANGE -->
+      <section class="a4-page" data-page="8">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge badge-green">8</div>
+            <div class="header-titles">
+              <h2>Silben-Werkstatt &amp; Wörter-Detektiv</h2>
+              <p>Silben zusammensetzen, Wörter in der Schlange finden &amp; lesen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line"><span>Name:</span><span class="line"></span></div>
+            <div class="stars-tracker"><span>Geübt:</span><span class="star-outline">☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-card c1">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">1</div>
+              <div class="p-card-label">🧩 Setze die Silben zusammen und schreibe das Wort auf die Linie!</div>
+            </div>
+          </div>
+          <div class="connect-grid" id="p8-connect"></div>
+        </div>
+
+        <div class="p-card c3">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">2</div>
+              <div class="p-card-label">🔎 Wortschlange – Finde das gesuchte Wort und kreise es ein!</div>
+            </div>
+          </div>
+          <div class="snake-list" id="p8-snakes"></div>
+        </div>
+
+        <div class="p-card c2 grow">
+          <div class="p-card-head">
+            <div class="p-card-head-left">
+              <div class="num-badge">3</div>
+              <div class="p-card-label">📖 Lies das Wort und male ein passendes kleines Bild (oder zeige es)!</div>
+            </div>
+          </div>
+          <div class="match-grid" id="p8-match"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Deutsch 1. Klasse · Silben-Werkstatt · Blatt 8 von 8</span>
+          <span class="encouragement">Super entdeckt! ★</span>
+        </footer>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATENBASIS (exakt abgestimmt auf die 1.-Klasse-Arbeitsblätter im PDF)
+    // =========================================================================
+    // pos: 0 = Anfang, 1 = Mitte, 2 = Ende
+    const PHONEME_DATA = {
+      A: [
+        { word: 'Affe',       syl: ['Af', 'fe'],             emoji: '🐵', pos: 0 },
+        { word: 'Apfel',      syl: ['Ap', 'fel'],            emoji: '🍎', pos: 0 },
+        { word: 'Anker',      syl: ['An', 'ker'],            emoji: '⚓', pos: 0 },
+        { word: 'Ameise',     syl: ['A', 'mei', 'se'],       emoji: '🐜', pos: 0 },
+        { word: 'Ampel',      syl: ['Am', 'pel'],            emoji: '🚦', pos: 0 },
+        { word: 'Adler',      syl: ['Ad', 'ler'],            emoji: '🦅', pos: 0 },
+        { word: 'Ball',       syl: ['Ball'],                 emoji: '⚽', pos: 1 },
+        { word: 'Tasse',      syl: ['Tas', 'se'],            emoji: '☕', pos: 1 },
+        { word: 'Schlange',   syl: ['Schlan', 'ge'],         emoji: '🐍', pos: 1 },
+        { word: 'Pfanne',     syl: ['Pfan', 'ne'],           emoji: '🍳', pos: 1 },
+        { word: 'Wald',       syl: ['Wald'],                 emoji: '🌲', pos: 1 },
+        { word: 'Wal',        syl: ['Wal'],                  emoji: '🐋', pos: 1 },
+        { word: 'Hahn',       syl: ['Hahn'],                 emoji: '🐓', pos: 1 },
+        { word: 'Nase',       syl: ['Na', 'se'],             emoji: '👃', pos: 1 },
+        { word: 'Hand',       syl: ['Hand'],                 emoji: '✋', pos: 1 },
+        { word: 'Elefant',    syl: ['E', 'le', 'fant'],      emoji: '🐘', pos: 1 },
+        { word: 'Sofa',       syl: ['So', 'fa'],             emoji: '🛋️', pos: 2 },
+        { word: 'Oma',        syl: ['O', 'ma'],              emoji: '👵', pos: 2 },
+        { word: 'Lama',       syl: ['La', 'ma'],             emoji: '🦙', pos: 2 },
+        { word: 'Zebra',      syl: ['Ze', 'bra'],            emoji: '🦓', pos: 2 },
+        { word: 'Pizza',      syl: ['Piz', 'za'],            emoji: '🍕', pos: 2 }
+      ],
+      E: [
+        { word: 'Elch',       syl: ['Elch'],                 emoji: '🫎', pos: 0 },
+        { word: 'Elf',        syl: ['Elf'],                  emoji: '1️⃣1️⃣', pos: 0 },
+        { word: 'Erdnuss',    syl: ['Erd', 'nuss'],          emoji: '🥜', pos: 0 },
+        { word: 'Elefant',    syl: ['E', 'le', 'fant'],      emoji: '🐘', pos: 0 },
+        { word: 'Esel',       syl: ['E', 'sel'],             emoji: '🫏', pos: 0 },
+        { word: 'Ente',       syl: ['En', 'te'],             emoji: '🦆', pos: 0 },
+        { word: 'Engel',      syl: ['En', 'gel'],            emoji: '👼', pos: 0 },
+        { word: 'Stern',      syl: ['Stern'],                emoji: '⭐', pos: 1 },
+        { word: 'Igel',       syl: ['I', 'gel'],             emoji: '🦔', pos: 1 },
+        { word: 'Insel',      syl: ['In', 'sel'],            emoji: '🏝️', pos: 1 },
+        { word: 'Zelt',       syl: ['Zelt'],                 emoji: '⛺', pos: 1 },
+        { word: 'Keks',       syl: ['Keks'],                 emoji: '🍪', pos: 1 },
+        { word: 'Pferd',      syl: ['Pferd'],                emoji: '🐴', pos: 1 },
+        { word: 'Kamel',      syl: ['Ka', 'mel'],            emoji: '🐪', pos: 1 },
+        { word: 'Krebs',      syl: ['Krebs'],                emoji: '🦞', pos: 1 },
+        { word: 'Magnet',     syl: ['Mag', 'net'],           emoji: '🧲', pos: 1 },
+        { word: 'Klee',       syl: ['Klee'],                 emoji: '🍀', pos: 2 },
+        { word: 'Tee',        syl: ['Tee'],                  emoji: '🍵', pos: 2 },
+        { word: 'Sonne',      syl: ['Son', 'ne'],            emoji: '☀️', pos: 2 },
+        { word: 'Torte',      syl: ['Tor', 'te'],            emoji: '🎂', pos: 2 },
+        { word: 'Rose',       syl: ['Ro', 'se'],             emoji: '🌹', pos: 2 },
+        { word: 'Dose',       syl: ['Do', 'se'],             emoji: '🥫', pos: 2 }
+      ],
+      I: [
+        { word: 'Igel',       syl: ['I', 'gel'],             emoji: '🦔', pos: 0 },
+        { word: 'Insel',      syl: ['In', 'sel'],            emoji: '🏝️', pos: 0 },
+        { word: 'Iglu',       syl: ['Ig', 'lu'],             emoji: '🧊', pos: 0 },
+        { word: 'Delfin',     syl: ['Del', 'fin'],           emoji: '🐬', pos: 1 },
+        { word: 'Biene',      syl: ['Bie', 'ne'],            emoji: '🐝', pos: 1 },
+        { word: 'Pilz',       syl: ['Pilz'],                 emoji: '🍄', pos: 1 },
+        { word: 'Krokodil',   syl: ['Kro', 'ko', 'dil'],     emoji: '🐊', pos: 1 },
+        { word: 'Kürbis',     syl: ['Kür', 'bis'],           emoji: '🎃', pos: 1 },
+        { word: 'Fisch',      syl: ['Fisch'],                emoji: '🐟', pos: 1 },
+        { word: 'Dino',       syl: ['Di', 'no'],             emoji: '🦕', pos: 1 },
+        { word: 'Ring',       syl: ['Ring'],                 emoji: '💍', pos: 1 },
+        { word: 'Kiwi',       syl: ['Ki', 'wi'],             emoji: '🥝', pos: 2 },
+        { word: 'Taxi',       syl: ['Ta', 'xi'],             emoji: '🚕', pos: 2 },
+        { word: 'Lolli',      syl: ['Lol', 'li'],            emoji: '🍭', pos: 2 },
+        { word: 'Brokkoli',   syl: ['Brok', 'ko', 'li'],     emoji: '🥦', pos: 2 }
+      ],
+      U: [
+        { word: 'Uhr',        syl: ['Uhr'],                  emoji: '🕐', pos: 0 },
+        { word: 'Ufo',        syl: ['U', 'fo'],              emoji: '🛸', pos: 0 },
+        { word: 'Unterhemd',  syl: ['Un', 'ter', 'hemd'],    emoji: '🎽', pos: 0 },
+        { word: 'Umhang',     syl: ['Um', 'hang'],           emoji: '🦸', pos: 0 },
+        { word: 'Bus',        syl: ['Bus'],                  emoji: '🚌', pos: 1 },
+        { word: 'Buch',       syl: ['Buch'],                 emoji: '📖', pos: 1 },
+        { word: 'Hund',       syl: ['Hund'],                 emoji: '🐶', pos: 1 },
+        { word: 'Zug',        syl: ['Zug'],                  emoji: '🚂', pos: 1 },
+        { word: 'Mund',       syl: ['Mund'],                 emoji: '👄', pos: 1 },
+        { word: 'Fußball',    syl: ['Fuß', 'ball'],          emoji: '⚽', pos: 1 },
+        { word: 'Fuchs',      syl: ['Fuchs'],                emoji: '🦊', pos: 1 },
+        { word: 'Blume',      syl: ['Blu', 'me'],            emoji: '🌸', pos: 1 },
+        { word: 'Turm',       syl: ['Turm'],                 emoji: '🗼', pos: 1 },
+        { word: 'Kuh',        syl: ['Kuh'],                  emoji: '🐄', pos: 2 },
+        { word: 'Schuh',      syl: ['Schuh'],                emoji: '👞', pos: 2 },
+        { word: 'Iglu',       syl: ['Ig', 'lu'],             emoji: '🧊', pos: 2 },
+        { word: 'Kanu',       syl: ['Ka', 'nu'],             emoji: '🛶', pos: 2 }
+      ],
+      S: [
+        { word: 'Sonne',      syl: ['Son', 'ne'],            emoji: '☀️', pos: 0 },
+        { word: 'Sofa',       syl: ['So', 'fa'],             emoji: '🛋️', pos: 0 },
+        { word: 'Salat',      syl: ['Sa', 'lat'],            emoji: '🥗', pos: 0 },
+        { word: 'Socken',     syl: ['So', 'cken'],           emoji: '🧦', pos: 0 },
+        { word: 'Säge',       syl: ['Sä', 'ge'],             emoji: '🪚', pos: 0 },
+        { word: 'Sand',       syl: ['Sand'],                 emoji: '🏖️', pos: 0 },
+        { word: 'Hose',       syl: ['Ho', 'se'],             emoji: '👖', pos: 1 },
+        { word: 'Dose',       syl: ['Do', 'se'],             emoji: '🥫', pos: 1 },
+        { word: 'Nase',       syl: ['Na', 'se'],             emoji: '👃', pos: 1 },
+        { word: 'Rose',       syl: ['Ro', 'se'],             emoji: '🌹', pos: 1 },
+        { word: 'Insel',      syl: ['In', 'sel'],            emoji: '🏝️', pos: 1 },
+        { word: 'Esel',       syl: ['E', 'sel'],             emoji: '🫏', pos: 1 },
+        { word: 'Besen',      syl: ['Be', 'sen'],            emoji: '🧹', pos: 1 },
+        { word: 'Tasse',      syl: ['Tas', 'se'],            emoji: '☕', pos: 1 },
+        { word: 'Bus',        syl: ['Bus'],                  emoji: '🚌', pos: 2 },
+        { word: 'Eis',        syl: ['Eis'],                  emoji: '🍦', pos: 2 },
+        { word: 'Maus',       syl: ['Maus'],                 emoji: '🐭', pos: 2 },
+        { word: 'Haus',       syl: ['Haus'],                 emoji: '🏠', pos: 2 },
+        { word: 'Keks',       syl: ['Keks'],                 emoji: '🍪', pos: 2 },
+        { word: 'Mais',       syl: ['Mais'],                 emoji: '🌽', pos: 2 }
+      ],
+      R: [
+        { word: 'Rose',       syl: ['Ro', 'se'],             emoji: '🌹', pos: 0 },
+        { word: 'Radio',      syl: ['Ra', 'di', 'o'],        emoji: '📻', pos: 0 },
+        { word: 'Rakete',     syl: ['Ra', 'ke', 'te'],       emoji: '🚀', pos: 0 },
+        { word: 'Rabe',       syl: ['Ra', 'be'],             emoji: '🐦‍⬛', pos: 0 },
+        { word: 'Ratte',      syl: ['Rat', 'te'],            emoji: '🐀', pos: 0 },
+        { word: 'Regenbogen', syl: ['Re', 'gen', 'bo', 'gen'], emoji: '🌈', pos: 0 },
+        { word: 'Ring',       syl: ['Ring'],                 emoji: '💍', pos: 0 },
+        { word: 'Krone',      syl: ['Kro', 'ne'],            emoji: '👑', pos: 1 },
+        { word: 'Torte',      syl: ['Tor', 'te'],            emoji: '🎂', pos: 1 },
+        { word: 'Zitrone',    syl: ['Zi', 'tro', 'ne'],      emoji: '🍋', pos: 1 },
+        { word: 'Giraffe',    syl: ['Gi', 'raf', 'fe'],      emoji: '🦒', pos: 1 },
+        { word: 'Kerze',      syl: ['Ker', 'ze'],            emoji: '🕯️', pos: 1 },
+        { word: 'Schere',     syl: ['Sche', 're'],           emoji: '✂️', pos: 1 },
+        { word: 'Stern',      syl: ['Stern'],                emoji: '⭐', pos: 1 },
+        { word: 'Birne',      syl: ['Bir', 'ne'],            emoji: '🍐', pos: 1 },
+        { word: 'Ohr',        syl: ['Ohr'],                  emoji: '👂', pos: 2 },
+        { word: 'Tor',        syl: ['Tor'],                  emoji: '🥅', pos: 2 },
+        { word: 'Bär',        syl: ['Bär'],                  emoji: '🐻', pos: 2 },
+        { word: 'Uhr',        syl: ['Uhr'],                  emoji: '🕐', pos: 2 },
+        { word: 'Feder',      syl: ['Fe', 'der'],            emoji: '🪶', pos: 2 },
+        { word: 'Koffer',     syl: ['Kof', 'fer'],           emoji: '🧳', pos: 2 },
+        { word: 'Tiger',      syl: ['Ti', 'ger'],            emoji: '🐯', pos: 2 }
+      ],
+      N: [
+        { word: 'Nase',       syl: ['Na', 'se'],             emoji: '👃', pos: 0 },
+        { word: 'Nest',       syl: ['Nest'],                 emoji: '🪺', pos: 0 },
+        { word: 'Nudel',      syl: ['Nu', 'del'],            emoji: '🍝', pos: 0 },
+        { word: 'Nadel',      syl: ['Na', 'del'],            emoji: '🪡', pos: 0 },
+        { word: 'Nuss',       syl: ['Nuss'],                 emoji: '🥜', pos: 0 },
+        { word: 'Nilpferd',   syl: ['Nil', 'pferd'],         emoji: '🦛', pos: 0 },
+        { word: 'Mond',       syl: ['Mond'],                 emoji: '🌙', pos: 1 },
+        { word: 'Hand',       syl: ['Hand'],                 emoji: '✋', pos: 1 },
+        { word: 'Dino',       syl: ['Di', 'no'],             emoji: '🦕', pos: 1 },
+        { word: 'Hund',       syl: ['Hund'],                 emoji: '🐶', pos: 1 },
+        { word: 'Ente',       syl: ['En', 'te'],             emoji: '🦆', pos: 1 },
+        { word: 'Biene',      syl: ['Bie', 'ne'],            emoji: '🐝', pos: 1 },
+        { word: 'Sonne',      syl: ['Son', 'ne'],            emoji: '☀️', pos: 1 },
+        { word: 'Fenster',    syl: ['Fens', 'ter'],          emoji: '🪟', pos: 1 },
+        { word: 'Delfin',     syl: ['Del', 'fin'],           emoji: '🐬', pos: 2 },
+        { word: 'Hahn',       syl: ['Hahn'],                 emoji: '🐓', pos: 2 },
+        { word: 'Telefon',    syl: ['Te', 'le', 'fon'],      emoji: '☎️', pos: 2 },
+        { word: 'Kran',       syl: ['Kran'],                 emoji: '🏗️', pos: 2 },
+        { word: 'Stern',      syl: ['Stern'],                emoji: '⭐', pos: 2 },
+        { word: 'Schwan',     syl: ['Schwan'],               emoji: '🦢', pos: 2 },
+        { word: 'Pinguin',    syl: ['Pin', 'gu', 'in'],      emoji: '🐧', pos: 2 }
+      ],
+      D: [
+        { word: 'Dino',       syl: ['Di', 'no'],             emoji: '🦕', pos: 0 },
+        { word: 'Dose',       syl: ['Do', 'se'],             emoji: '🥫', pos: 0 },
+        { word: 'Delfin',     syl: ['Del', 'fin'],           emoji: '🐬', pos: 0 },
+        { word: 'Daumen',     syl: ['Dau', 'men'],           emoji: '👍', pos: 0 },
+        { word: 'Drachen',    syl: ['Dra', 'chen'],          emoji: '🪁', pos: 0 },
+        { word: 'Dreieck',    syl: ['Drei', 'eck'],          emoji: '🔺', pos: 0 },
+        { word: 'Domino',     syl: ['Do', 'mi', 'no'],       emoji: '🁣', pos: 0 },
+        { word: 'Feder',      syl: ['Fe', 'der'],            emoji: '🪶', pos: 1 },
+        { word: 'Krokodil',   syl: ['Kro', 'ko', 'dil'],     emoji: '🐊', pos: 1 },
+        { word: 'Erdbeere',   syl: ['Erd', 'bee', 're'],     emoji: '🍓', pos: 1 },
+        { word: 'Nadel',      syl: ['Na', 'del'],            emoji: '🪡', pos: 1 },
+        { word: 'Nudel',      syl: ['Nu', 'del'],            emoji: '🍝', pos: 1 },
+        { word: 'Radio',      syl: ['Ra', 'di', 'o'],        emoji: '📻', pos: 1 },
+        { word: 'Fledermaus', syl: ['Fle', 'der', 'maus'],   emoji: '🦇', pos: 1 },
+        { word: 'Hund',       syl: ['Hund'],                 emoji: '🐶', pos: 2 },
+        { word: 'Mond',       syl: ['Mond'],                 emoji: '🌙', pos: 2 },
+        { word: 'Mund',       syl: ['Mund'],                 emoji: '👄', pos: 2 },
+        { word: 'Hand',       syl: ['Hand'],                 emoji: '✋', pos: 2 },
+        { word: 'Bild',       syl: ['Bild'],                 emoji: '🖼️', pos: 2 },
+        { word: 'Hemd',       syl: ['Hemd'],                 emoji: '👔', pos: 2 },
+        { word: 'Wald',       syl: ['Wald'],                 emoji: '🌲', pos: 2 },
+        { word: 'Pferd',      syl: ['Pferd'],                emoji: '🐴', pos: 2 }
+      ],
+      F: [
+        { word: 'Fisch',      syl: ['Fisch'],                emoji: '🐟', pos: 0 },
+        { word: 'Fuchs',      syl: ['Fuchs'],                emoji: '🦊', pos: 0 },
+        { word: 'Frosch',     syl: ['Frosch'],               emoji: '🐸', pos: 0 },
+        { word: 'Feder',      syl: ['Fe', 'der'],            emoji: '🪶', pos: 0 },
+        { word: 'Finger',     syl: ['Fin', 'ger'],           emoji: '☝️', pos: 0 },
+        { word: 'Fußball',    syl: ['Fuß', 'ball'],          emoji: '⚽', pos: 0 },
+        { word: 'Fenster',    syl: ['Fens', 'ter'],          emoji: '🪟', pos: 0 },
+        { word: 'Fahrrad',    syl: ['Fahr', 'rad'],          emoji: '🚲', pos: 0 },
+        { word: 'Fledermaus', syl: ['Fle', 'der', 'maus'],   emoji: '🦇', pos: 0 },
+        { word: 'Flugzeug',   syl: ['Flug', 'zeug'],         emoji: '✈️', pos: 0 },
+        { word: 'Sofa',       syl: ['So', 'fa'],             emoji: '🛋️', pos: 1 },
+        { word: 'Ufo',        syl: ['U', 'fo'],              emoji: '🛸', pos: 1 },
+        { word: 'Affe',       syl: ['Af', 'fe'],             emoji: '🐵', pos: 1 },
+        { word: 'Elefant',    syl: ['E', 'le', 'fant'],      emoji: '🐘', pos: 1 },
+        { word: 'Delfin',     syl: ['Del', 'fin'],           emoji: '🐬', pos: 1 },
+        { word: 'Kartoffel',  syl: ['Kar', 'tof', 'fel'],    emoji: '🥔', pos: 1 },
+        { word: 'Käfer',      syl: ['Kä', 'fer'],            emoji: '🐞', pos: 1 },
+        { word: 'Waffel',     syl: ['Waf', 'fel'],           emoji: '🧇', pos: 1 },
+        { word: 'Koffer',     syl: ['Kof', 'fer'],           emoji: '🧳', pos: 1 },
+        { word: 'Giraffe',    syl: ['Gi', 'raf', 'fe'],      emoji: '🦒', pos: 1 },
+        { word: 'Seife',      syl: ['Sei', 'fe'],            emoji: '🧼', pos: 1 },
+        { word: 'Schaf',      syl: ['Schaf'],                emoji: '🐑', pos: 2 },
+        { word: 'Schiff',     syl: ['Schiff'],               emoji: '🚢', pos: 2 },
+        { word: 'Brief',      syl: ['Brief'],                emoji: '✉️', pos: 2 },
+        { word: 'Wolf',       syl: ['Wolf'],                 emoji: '🐺', pos: 2 }
+      ]
+    };
+
+    const ALL_LETTERS = ['A', 'E', 'I', 'U', 'S', 'R', 'N', 'D', 'F'];
+
+    // Lese-Wörter mit Bild (für interaktives Wort-Bild-Lesen)
+    const READ_WORDS = [
+      // Stufe 1: A, E, I, O, L, M, S
+      { level: 1, syl: ['Ma', 'ma'], emoji: '👩' },
+      { level: 1, syl: ['O', 'ma'], emoji: '👵' },
+      { level: 1, syl: ['La', 'ma'], emoji: '🦙' },
+      { level: 1, syl: ['E', 'sel'], emoji: '🫏' },
+      { level: 1, syl: ['See'], emoji: '🏞️' },
+      { level: 1, syl: ['Sa', 'la', 'mi'], emoji: '🍕' },
+      { level: 1, syl: ['Am', 'sel'], emoji: '🐦‍⬛' },
+      { level: 1, syl: ['Li', 'mo'], emoji: '🥤' },
+      // Stufe 2: + T, R, U, N
+      { level: 2, syl: ['To', 'ma', 'te'], emoji: '🍅' },
+      { level: 2, syl: ['Sa', 'lat'], emoji: '🥗' },
+      { level: 2, syl: ['Tas', 'se'], emoji: '☕' },
+      { level: 2, syl: ['Tee'], emoji: '🍵' },
+      { level: 2, syl: ['Ses', 'sel'], emoji: '🪑' },
+      { level: 2, syl: ['Meer'], emoji: '🌊' },
+      { level: 2, syl: ['Rol', 'ler'], emoji: '🛴' },
+      { level: 2, syl: ['Turm'], emoji: '🗼' },
+      { level: 2, syl: ['Tor'], emoji: '🥅' },
+      { level: 2, syl: ['Na', 'se'], emoji: '👃' },
+      { level: 2, syl: ['Tor', 'te'], emoji: '🎂' },
+      { level: 2, syl: ['Me', 'lo', 'ne'], emoji: '🍈' },
+      { level: 2, syl: ['La', 'ter', 'ne'], emoji: '🏮' },
+      { level: 2, syl: ['In', 'sel'], emoji: '🏝️' },
+      { level: 2, syl: ['Rat', 'te'], emoji: '🐀' },
+      { level: 2, syl: ['Tel', 'ler'], emoji: '🍽️' },
+      { level: 2, syl: ['Ro', 'se'], emoji: '🌹' },
+      // Stufe 3: + D, F
+      { level: 3, syl: ['Di', 'no'], emoji: '🦕' },
+      { level: 3, syl: ['Do', 'se'], emoji: '🥫' },
+      { level: 3, syl: ['Na', 'del'], emoji: '🪡' },
+      { level: 3, syl: ['Nu', 'del'], emoji: '🍝' },
+      { level: 3, syl: ['Ra', 'di', 'o'], emoji: '📻' },
+      { level: 3, syl: ['Do', 'mi', 'no'], emoji: '🁣' },
+      { level: 3, syl: ['Sand'], emoji: '🏖️' },
+      { level: 3, syl: ['So', 'fa'], emoji: '🛋️' },
+      { level: 3, syl: ['U', 'fo'], emoji: '🛸' },
+      { level: 3, syl: ['Fe', 'der'], emoji: '🪶' },
+      { level: 3, syl: ['Af', 'fe'], emoji: '🐵' },
+      { level: 3, syl: ['Fass'], emoji: '🛢️' },
+      { level: 3, syl: ['Mond'], emoji: '🌙' }
+    ];
+
+    // Sätze (direkt inspiriert von Lesen 5, 6, 7, 8, 10, 11 & F-Blatt)
+    const READ_SENTENCES = [
+      { level: 1, text: 'Mama malt Oma am See.', emoji: '🎨' },
+      { level: 1, text: 'Oma malt ein Lama.', emoji: '🦙' },
+      { level: 1, text: 'Lea und Lasse essen Salami.', emoji: '🍕' },
+      { level: 1, text: 'Alle lesen am See.', emoji: '📖' },
+      { level: 2, text: 'Mami ist am See mit Tee.', emoji: '🍵' },
+      { level: 2, text: 'Ella ist mit Limo am See.', emoji: '🥤' },
+      { level: 2, text: 'Emil isst Tomate und Salat.', emoji: '🥗' },
+      { level: 2, text: 'Oma rollt eine Murmel ins Tor.', emoji: '🥅' },
+      { level: 2, text: 'Matteo rast mit dem Roller los.', emoji: '🛴' },
+      { level: 2, text: 'Alle essen Torte mit Ananas.', emoji: '🎂' },
+      { level: 2, text: 'Alle malen eine Insel im Meer.', emoji: '🏝️' },
+      { level: 2, text: 'Ist der Turm im Meer rot?', emoji: '🗼' },
+      { level: 3, text: 'Der Dino ist am Meer mit einer Dose Limonade.', emoji: '🦕' },
+      { level: 3, text: 'Die Dinos reden im Radio mit dem Mann.', emoji: '📻' },
+      { level: 3, text: 'Oma isst im Sand Salat mit Tomaten.', emoji: '🏖️' },
+      { level: 3, text: 'Tante Doris malt drei runde Murmeln.', emoji: '🎨' },
+      { level: 3, text: 'Fifi ruft am Sofa laut.', emoji: '🛋️' },
+      { level: 3, text: 'Ein Ufo fliegt über die Insel.', emoji: '🛸' }
+    ];
+
+    // Silben-Baukasten Wörter (wie S. 43 & S. 46)
+    const BUILDER_WORDS = [
+      { syl: ['Di', 'no'], emoji: '🦕' },
+      { syl: ['Do', 'se'], emoji: '🥫' },
+      { syl: ['So', 'fa'], emoji: '🛋️' },
+      { syl: ['Fe', 'der'], emoji: '🪶' },
+      { syl: ['Na', 'del'], emoji: '🪡' },
+      { syl: ['Nu', 'del'], emoji: '🍝' },
+      { syl: ['Kof', 'fer'], emoji: '🧳' },
+      { syl: ['Af', 'fe'], emoji: '🐵' },
+      { syl: ['Ta', 'fel'], emoji: '🏫' },
+      { syl: ['To', 'ma', 'te'], emoji: '🍅' },
+      { syl: ['Sa', 'la', 'mi'], emoji: '🍕' },
+      { syl: ['Me', 'lo', 'ne'], emoji: '🍈' },
+      { syl: ['La', 'ter', 'ne'], emoji: '🏮' },
+      { syl: ['E', 'le', 'fant'], emoji: '🐘' },
+      { syl: ['Te', 'le', 'fon'], emoji: '☎️' },
+      { syl: ['Do', 'mi', 'no'], emoji: '🁣' },
+      { syl: ['Ro', 'se'], emoji: '🌹' },
+      { syl: ['Na', 'se'], emoji: '👃' }
+    ];
+
+    // =========================================================================
+    // HILFSFUNKTIONEN
+    // =========================================================================
+    const shuffle = (arr) => {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    };
+
+    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
+    function renderSyllableWord(syls) {
+      return syls.map((s, i) => `<span class="${i % 2 === 0 ? 'syl-a' : 'syl-b'}">${s}</span>`).join('');
+    }
+
+    function renderArcsSVG(count, width = 92, height = 24, color = '#2563eb') {
+      const step = width / count;
+      let paths = '';
+      for (let i = 0; i < count; i++) {
+        const x1 = i * step + 3;
+        const x2 = (i + 1) * step - 3;
+        const mx = (x1 + x2) / 2;
+        paths += `<path d="M ${x1} 5 Q ${mx} ${height + 6} ${x2} 5" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round"/>`;
+      }
+      return `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" aria-hidden="true">${paths}</svg>`;
+    }
+
+    // Audio & Sprachausgabe
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.09);
+          osc.frequency.setValueAtTime(783.99, now + 0.18);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.38);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.setValueAtTime(190, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.28);
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text, rate = 0.85) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'de-DE';
+        u.rate = rate;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // INTERAKTIVE SPIELE
+    // =========================================================================
+    const state = {
+      game: 'hear',       // hear | swing | read | build
+      letterFilter: 'ALL',
+      readFilter: 'words-all', // words-all | words-1 | words-2 | words-3 | sentences
+      score: 0,
+      streak: 0,
+      locked: false,
+      current: null,
+      swingChoiceSyl: null,
+      swingChoicePos: null,
+      builderChosen: []
+    };
+
+    const stageEl = document.getElementById('game-stage');
+    const subfilterEl = document.getElementById('subfilter-bar');
+    const fbEl = document.getElementById('feedback-banner');
+    const btnNext = document.getElementById('btn-next');
+
+    function setFeedback(kind, html) {
+      fbEl.className = `feedback-banner ${kind}`;
+      fbEl.innerHTML = html;
+    }
+
+    function addScore(ok) {
+      if (ok) {
+        state.score += 10;
+        state.streak += 1;
+        playTone('ok');
+      } else {
+        state.streak = 0;
+        playTone('err');
+      }
+      document.getElementById('score-count').textContent = state.score;
+      document.getElementById('streak-count').textContent = state.streak;
+    }
+
+    function renderSubfilters() {
+      if (state.game === 'hear' || state.game === 'swing') {
+        const chips = [
+          { val: 'ALL', label: 'Alle Laute' },
+          ...ALL_LETTERS.map(l => ({ val: l, label: `${l} ${l.toLowerCase()}` }))
+        ];
+        subfilterEl.innerHTML = chips.map(c =>
+          `<button class="chip ${state.letterFilter === c.val ? 'active' : ''}" data-lf="${c.val}">${c.label}</button>`
+        ).join('');
+        subfilterEl.querySelectorAll('[data-lf]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.letterFilter = btn.dataset.lf;
+            renderSubfilters();
+            nextQuestion();
+          });
+        });
+      } else if (state.game === 'read') {
+        const chips = [
+          { val: 'words-all', label: 'Alle Wörter' },
+          { val: 'words-1',   label: 'Stufe 1 (A E I O L M S)' },
+          { val: 'words-2',   label: 'Stufe 2 (+ T R U N)' },
+          { val: 'words-3',   label: 'Stufe 3 (+ D F)' },
+          { val: 'sentences', label: '★ Sätze lesen' }
+        ];
+        subfilterEl.innerHTML = chips.map(c =>
+          `<button class="chip ${state.readFilter === c.val ? 'active' : ''}" data-rf="${c.val}">${c.label}</button>`
+        ).join('');
+        subfilterEl.querySelectorAll('[data-rf]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.readFilter = btn.dataset.rf;
+            renderSubfilters();
+            nextQuestion();
+          });
+        });
+      } else {
+        subfilterEl.innerHTML = '';
+      }
+    }
+
+    function pickPhonemeItem() {
+      const letter = state.letterFilter === 'ALL' ? pick(ALL_LETTERS) : state.letterFilter;
+      const item = pick(PHONEME_DATA[letter]);
+      return { letter, ...item };
+    }
+
+    function nextQuestion() {
+      state.locked = false;
+      btnNext.style.display = 'none';
+
+      if (state.game === 'hear') renderHearGame();
+      else if (state.game === 'swing') renderSwingGame();
+      else if (state.game === 'read') renderReadGame();
+      else if (state.game === 'build') renderBuildGame();
+    }
+
+    // --- SPIEL 1: LAUTE HÖREN ---
+    function renderHearGame() {
+      const q = pickPhonemeItem();
+      state.current = q;
+      const lbl = `${q.letter} ${q.letter.toLowerCase()}`;
+
+      stageEl.innerHTML = `
+        <p class="prompt-headline">Wo hörst du <span class="letter-pill">${lbl}</span>?</p>
+        <div class="picture-stage">
+          <div class="big-emoji" role="img" aria-label="${q.word}">${q.emoji}</div>
+          <button class="speak-btn" id="btn-speak-word">🔊 Wort anhören</button>
+          <div class="word-reveal" id="word-reveal"></div>
+        </div>
+        <div class="pos-choices">
+          ${[
+            { pos: 0, label: 'Am Anfang', boxes: ['X', '', ''] },
+            { pos: 1, label: 'In der Mitte', boxes: ['', 'X', ''] },
+            { pos: 2, label: 'Am Ende', boxes: ['', '', 'X'] }
+          ].map(o => `
+            <button class="pos-btn" data-pos="${o.pos}">
+              <div class="mini-boxes">
+                <div class="mini-box">${o.boxes[0]}</div>
+                <div class="mini-box">${o.boxes[1]}</div>
+                <div class="mini-box">${o.boxes[2]}</div>
+              </div>
+              <span class="pos-label">${o.label}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('btn-speak-word').addEventListener('click', () => speakText(q.word, 0.8));
+      speakText(q.word, 0.8);
+
+      setFeedback('info', `Höre genau hin: Wo ist das <strong>${lbl}</strong>?`);
+
+      stageEl.querySelectorAll('.pos-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.locked) return;
+          const chosen = Number(btn.dataset.pos);
+          if (chosen === q.pos) {
+            state.locked = true;
+            btn.classList.add('correct');
+            document.getElementById('word-reveal').innerHTML = renderSyllableWord(q.syl);
+            addScore(true);
+            setFeedback('ok', `🎉 Richtig! In <strong>${q.word}</strong> hörst du <strong>${lbl}</strong> ${['am Anfang', 'in der Mitte', 'am Ende'][q.pos]}!`);
+            btnNext.style.display = 'inline-block';
+          } else {
+            btn.classList.add('wrong');
+            addScore(false);
+            setFeedback('err', `Noch nicht ganz – hör dir das Wort noch einmal an und probiere es erneut!`);
+            speakText(q.word, 0.72);
+          }
+        });
+      });
+    }
+
+    // --- SPIEL 2: SILBEN SCHWINGEN & HÖREN ---
+    function renderSwingGame() {
+      const q = pickPhonemeItem();
+      state.current = q;
+      state.swingChoiceSyl = null;
+      state.swingChoicePos = null;
+      const lbl = `${q.letter} ${q.letter.toLowerCase()}`;
+
+      stageEl.innerHTML = `
+        <p class="prompt-headline">👏 Wie viele Silben? &amp; 👂 Wo hörst du <span class="letter-pill">${lbl}</span>?</p>
+        <div class="picture-stage">
+          <div class="big-emoji" role="img" aria-label="${q.word}">${q.emoji}</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+            <button class="speak-btn" id="btn-speak-word">🔊 Anhören</button>
+            <button class="speak-btn" id="btn-speak-slow" style="background:#7c3aed; box-shadow:0 3px 0 #5b21b6;">🐢 Langsam</button>
+          </div>
+          <div class="word-reveal" id="word-reveal"></div>
+        </div>
+
+        <div class="swing-section">
+          <div class="swing-title">1. Wie viele Silben hat das Wort?</div>
+          <div class="arc-choices">
+            ${[1, 2, 3, 4].map(n => `
+              <button class="arc-btn" data-syl="${n}">
+                ${renderArcsSVG(n, 74, 20, '#2563eb')}
+                <span>${n} ${n === 1 ? 'Silbe' : 'Silben'}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="swing-section">
+          <div class="swing-title">2. Wo hörst du <strong>${lbl}</strong>?</div>
+          <div class="pos-choices">
+            ${[
+              { pos: 0, label: 'Am Anfang', boxes: ['X', '', ''] },
+              { pos: 1, label: 'In der Mitte', boxes: ['', 'X', ''] },
+              { pos: 2, label: 'Am Ende', boxes: ['', '', 'X'] }
+            ].map(o => `
+              <button class="pos-btn" data-pos="${o.pos}">
+                <div class="mini-boxes">
+                  <div class="mini-box">${o.boxes[0]}</div>
+                  <div class="mini-box">${o.boxes[1]}</div>
+                  <div class="mini-box">${o.boxes[2]}</div>
+                </div>
+                <span class="pos-label">${o.label}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('btn-speak-word').addEventListener('click', () => speakText(q.word, 0.82));
+      document.getElementById('btn-speak-slow').addEventListener('click', () => speakText(q.syl.join(' - '), 0.65));
+      speakText(q.word, 0.82);
+
+      setFeedback('info', 'Klatsche erst die Silben und wähle dann aus, wo du den Laut hörst!');
+
+      function checkSwingDone() {
+        if (state.swingChoiceSyl === q.syl.length && state.swingChoicePos === q.pos) {
+          state.locked = true;
+          document.getElementById('word-reveal').innerHTML = `${renderSyllableWord(q.syl)} &nbsp;<small style="color:#64748b;font-size:18px;">(${q.syl.join(' · ')})</small>`;
+          addScore(true);
+          setFeedback('ok', `🌟 Fantastisch! <strong>${q.syl.join(' · ')}</strong> hat <strong>${q.syl.length}</strong> ${q.syl.length === 1 ? 'Silbe' : 'Silben'} und das <strong>${lbl}</strong> ist ${['am Anfang', 'in der Mitte', 'am Ende'][q.pos]}!`);
+          btnNext.style.display = 'inline-block';
+        }
+      }
+
+      stageEl.querySelectorAll('.arc-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.locked) return;
+          const n = Number(btn.dataset.syl);
+          if (n === q.syl.length) {
+            stageEl.querySelectorAll('.arc-btn').forEach(b => b.classList.remove('wrong'));
+            btn.classList.add('correct');
+            state.swingChoiceSyl = n;
+            setFeedback('info', `✅ Genau, ${n} ${n === 1 ? 'Silbe' : 'Silben'}! Jetzt noch den Laut auswählen.`);
+            checkSwingDone();
+          } else {
+            btn.classList.add('wrong');
+            addScore(false);
+            setFeedback('err', 'Klatsche das Wort noch einmal langsam mit!');
+            speakText(q.syl.join(' - '), 0.65);
+          }
+        });
+      });
+
+      stageEl.querySelectorAll('.pos-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.locked) return;
+          const p = Number(btn.dataset.pos);
+          if (p === q.pos) {
+            stageEl.querySelectorAll('.pos-btn').forEach(b => b.classList.remove('wrong'));
+            btn.classList.add('correct');
+            state.swingChoicePos = p;
+            setFeedback('info', `✅ Super gehört! Jetzt noch die Silbenanzahl wählen.`);
+            checkSwingDone();
+          } else {
+            btn.classList.add('wrong');
+            addScore(false);
+            setFeedback('err', `Höre noch einmal genau auf das ${lbl}!`);
+            speakText(q.word, 0.72);
+          }
+        });
+      });
+    }
+
+    // --- SPIEL 3: WÖRTER & SÄTZE LESEN ---
+    function renderReadGame() {
+      if (state.readFilter === 'sentences') {
+        const s = pick(READ_SENTENCES);
+        state.current = s;
+        stageEl.innerHTML = `
+          <p class="prompt-headline">📖 Lies den Satz laut vor!</p>
+          <div class="read-word-card">
+            <div class="big-emoji" style="font-size:62px;">${s.emoji}</div>
+            <div class="read-sentence-text">${s.text}</div>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+            <button class="speak-btn" id="btn-read-aloud">🔊 Vorlesen &amp; prüfen</button>
+            <button class="btn-next" id="btn-read-done">⭐ Ich habe es gelesen!</button>
+          </div>
+        `;
+        document.getElementById('btn-read-aloud').addEventListener('click', () => speakText(s.text, 0.8));
+        document.getElementById('btn-read-done').addEventListener('click', () => {
+          if (state.locked) return;
+          state.locked = true;
+          addScore(true);
+          setFeedback('ok', '🌟 Toll gelesen! Weiter zum nächsten Satz!');
+          btnNext.style.display = 'inline-block';
+        });
+        setFeedback('info', 'Lies erst selbst laut vor – danach kannst du auf „Vorlesen & prüfen“ tippen!');
+        return;
+      }
+
+      let pool = READ_WORDS;
+      if (state.readFilter === 'words-1') pool = READ_WORDS.filter(w => w.level === 1);
+      else if (state.readFilter === 'words-2') pool = READ_WORDS.filter(w => w.level <= 2);
+      else if (state.readFilter === 'words-3') pool = READ_WORDS.filter(w => w.level === 3);
+
+      const target = pick(pool);
+      const distractors = shuffle(READ_WORDS.filter(w => w.syl.join('') !== target.syl.join(''))).slice(0, 3);
+      const options = shuffle([target, ...distractors]);
+      state.current = target;
+
+      stageEl.innerHTML = `
+        <p class="prompt-headline">📖 Lies das Wort und tippe auf das passende Bild!</p>
+        <div class="read-word-card">
+          <div class="read-big-text">${renderSyllableWord(target.syl)}</div>
+          <div style="opacity:0.75;">${renderArcsSVG(target.syl.length, Math.max(70, target.syl.length * 46), 18, '#d97706')}</div>
+          <button class="speak-btn" id="btn-read-help" style="background:#f59e0b; box-shadow:0 3px 0 #b45309; font-size:13.5px; padding:6px 14px;">🔊 Hilfe (Vorlesen)</button>
+        </div>
+        <div class="pic-options">
+          ${options.map((o, idx) => `
+            <button class="pic-opt-btn" data-idx="${idx}">
+              <span class="opt-emoji">${o.emoji}</span>
+              <span class="opt-cap"></span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      document.getElementById('btn-read-help').addEventListener('click', () => speakText(target.syl.join(''), 0.78));
+      setFeedback('info', 'Lies Silbe für Silbe und finde das richtige Bild!');
+
+      stageEl.querySelectorAll('.pic-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (state.locked) return;
+          const opt = options[Number(btn.dataset.idx)];
+          if (opt.syl.join('') === target.syl.join('')) {
+            state.locked = true;
+            btn.classList.add('correct');
+            btn.querySelector('.opt-cap').textContent = opt.syl.join('');
+            addScore(true);
+            speakText(target.syl.join(''), 0.85);
+            setFeedback('ok', `🎉 Richtig gelesen: <strong>${target.syl.join('')}</strong>!`);
+            btnNext.style.display = 'inline-block';
+          } else {
+            btn.classList.add('wrong');
+            btn.querySelector('.opt-cap').textContent = opt.syl.join('');
+            addScore(false);
+            setFeedback('err', `Das war „${opt.syl.join('')}“. Lies das Wort noch einmal genau!`);
+          }
+        });
+      });
+    }
+
+    // --- SPIEL 4: SILBEN VERBINDEN ---
+    function renderBuildGame() {
+      const target = pick(BUILDER_WORDS);
+      const extraSyls = shuffle(
+        BUILDER_WORDS.filter(w => w.syl.join('') !== target.syl.join('')).flatMap(w => w.syl)
+      ).filter(s => !target.syl.includes(s)).slice(0, 3);
+      const tiles = shuffle([...target.syl, ...extraSyls]).map((text, idx) => ({ text, idx }));
+
+      state.current = { target, tiles };
+      state.builderChosen = [];
+
+      function drawBuilder() {
+        const chosenSet = new Set(state.builderChosen.map(c => c.idx));
+        stageEl.innerHTML = `
+          <p class="prompt-headline">🧩 Setze die richtigen Silben zusammen!</p>
+          <div class="picture-stage">
+            <div class="big-emoji">${target.emoji}</div>
+            <button class="speak-btn" id="btn-speak-build">🔊 Wort anhören</button>
+          </div>
+          <div class="builder-slots">
+            ${target.syl.map((_, i) => {
+              const item = state.builderChosen[i];
+              return `<div class="builder-slot ${item ? 'filled' : ''}" data-slot="${i}">
+                ${item ? `<span class="${i % 2 === 0 ? 'syl-a' : 'syl-b'}">${item.text}</span>` : ''}
+              </div>`;
+            }).join('')}
+          </div>
+          <div class="builder-pool">
+            ${tiles.map(t => `
+              <button class="syl-tile ${chosenSet.has(t.idx) ? 'used' : ''}" data-tile="${t.idx}">${t.text}</button>
+            `).join('')}
+          </div>
+        `;
+
+        document.getElementById('btn-speak-build').addEventListener('click', () => speakText(target.syl.join(''), 0.8));
+
+        stageEl.querySelectorAll('.builder-slot.filled').forEach(slot => {
+          slot.addEventListener('click', () => {
+            if (state.locked) return;
+            const i = Number(slot.dataset.slot);
+            state.builderChosen.splice(i, 1);
+            drawBuilder();
+          });
+        });
+
+        stageEl.querySelectorAll('.syl-tile').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (state.locked) return;
+            if (state.builderChosen.length >= target.syl.length) return;
+            const idx = Number(btn.dataset.tile);
+            const tile = tiles.find(t => t.idx === idx);
+            state.builderChosen.push(tile);
+            drawBuilder();
+
+            if (state.builderChosen.length === target.syl.length) {
+              const built = state.builderChosen.map(c => c.text).join('');
+              const expected = target.syl.join('');
+              if (built === expected) {
+                state.locked = true;
+                addScore(true);
+                speakText(expected, 0.85);
+                setFeedback('ok', `🎉 Perfekt zusammengebaut: <strong>${target.syl.join(' · ')}</strong> = <strong>${expected}</strong>!`);
+                btnNext.style.display = 'inline-block';
+              } else {
+                addScore(false);
+                setFeedback('err', `„${built}“ passt noch nicht ganz – tippe auf eine Silbe oben, um sie zurückzulegen!`);
+              }
+            }
+          });
+        });
+      }
+
+      drawBuilder();
+      speakText(target.syl.join(''), 0.8);
+      setFeedback('info', 'Tippe die Silben in der richtigen Reihenfolge an!');
+    }
+
+    // =========================================================================
+    // A4 DRUCKVORLAGEN ERZEUGEN
+    // =========================================================================
+    function pickBalanced(letter, count = 6) {
+      const list = PHONEME_DATA[letter];
+      const byPos = [
+        shuffle(list.filter(x => x.pos === 0)),
+        shuffle(list.filter(x => x.pos === 1)),
+        shuffle(list.filter(x => x.pos === 2))
+      ];
+      const out = [];
+      for (let p = 0; p < 3; p++) {
+        if (byPos[p].length) out.push({ letter, ...byPos[p].shift() });
+      }
+      const rest = shuffle([...byPos[0], ...byPos[1], ...byPos[2]]);
+      while (out.length < count && rest.length) {
+        out.push({ letter, ...rest.shift() });
+      }
+      return shuffle(out);
+    }
+
+    function renderHearCard(item, { showLetterTag = false, withSwing = false } = {}) {
+      const tag = showLetterTag ? `<span class="hear-letter-tag">${item.letter} ${item.letter.toLowerCase()}</span>` : '';
+      const boxes = [0, 1, 2].map(p =>
+        `<div class="hear-box ${item.pos === p ? 'is-sol' : ''}">X</div>`
+      ).join('');
+      const swingHTML = withSwing ? `
+        <div class="swing-box">
+          <div class="swing-sol">${renderArcsSVG(item.syl.length, 82, 20, '#15803d')}</div>
+        </div>
+      ` : '';
+      return `
+        <div class="hear-item">
+          ${tag}
+          <div class="hear-emoji">${item.emoji}</div>
+          <div class="hear-caption sol-only">${item.syl.join('·')}</div>
+          <div class="hear-boxes">${boxes}</div>
+          ${swingHTML}
+        </div>
+      `;
+    }
+
+    function buildPrintSheets() {
+      // Blatt 1: A, E, I/U
+      document.getElementById('p1-a').innerHTML = pickBalanced('A', 6).map(x => renderHearCard(x)).join('');
+      document.getElementById('p1-e').innerHTML = pickBalanced('E', 6).map(x => renderHearCard(x)).join('');
+      const p1iu = shuffle([...pickBalanced('I', 3), ...pickBalanced('U', 3)]);
+      document.getElementById('p1-iu').innerHTML = p1iu.map(x => renderHearCard(x, { showLetterTag: true })).join('');
+
+      // Blatt 2: S, R, N
+      document.getElementById('p2-s').innerHTML = pickBalanced('S', 6).map(x => renderHearCard(x)).join('');
+      document.getElementById('p2-r').innerHTML = pickBalanced('R', 6).map(x => renderHearCard(x)).join('');
+      document.getElementById('p2-n').innerHTML = pickBalanced('N', 6).map(x => renderHearCard(x)).join('');
+
+      // Blatt 3: D & F mit Silbenbögen
+      document.getElementById('p3-d').innerHTML = pickBalanced('D', 6).map(x => renderHearCard(x, { withSwing: true })).join('');
+      document.getElementById('p3-f').innerHTML = pickBalanced('F', 6).map(x => renderHearCard(x, { withSwing: true })).join('');
+
+      // Blatt 4: Schwingen & hören Mix (9 Karten, 1 pro Laut)
+      const mix9 = shuffle(ALL_LETTERS).map(l => ({ letter: l, ...pick(PHONEME_DATA[l]) }));
+      document.getElementById('p4-mix').innerHTML = mix9.map(x => renderHearCard(x, { showLetterTag: true, withSwing: true })).join('');
+
+      // Blatt 5: Leseübung 1 (A, E, I, O, L, M, S)
+      const p5Syls = ['Ma', 'Me', 'Mo', 'Mi', 'La', 'Le', 'Lo', 'Li', 'Sa', 'Se', 'So', 'Si', 'Al', 'El', 'Ol', 'Il', 'As', 'Es', 'Os', 'Is'];
+      document.getElementById('p5-syls').innerHTML = p5Syls.map(s => `
+        <div class="syl-pill">
+          <span>${s}</span>
+          ${renderArcsSVG(1, 30, 10, '#0284c7')}
+        </div>
+      `).join('');
+
+      const p5Words = [
+        ['Ma', 'ma'], ['O', 'ma'], ['La', 'ma'], ['E', 'sel'],
+        ['Am', 'sel'], ['Sa', 'la', 'mi'], ['ma', 'len'], ['le', 'sen'],
+        ['al', 'les'], ['al', 'le'], ['See'], ['los'],
+        ['Las', 'se'], ['Lo', 'la'], ['Le', 'a'], ['Li', 'mo']
+      ];
+      document.getElementById('p5-words').innerHTML = p5Words.map(w => `
+        <div class="word-pill">${renderSyllableWord(w)}</div>
+      `).join('');
+
+      const p5Sentences = [
+        'Alle lesen.',
+        'Mama malt Oma am See.',
+        'Oma malt ein Lama.',
+        'Lea und Lasse essen Salami.',
+        'Soll Oma Amsel am See malen?',
+        'Los Ali, male Salami!'
+      ];
+      document.getElementById('p5-sentences').innerHTML = p5Sentences.map(s => `
+        <div class="sentence-row"><span>${s}</span><span class="check-circle"></span></div>
+      `).join('');
+
+      // Blatt 6: Leseübung 2 (T, R, U, N)
+      const p6Syls = ['Te', 'Ta', 'To', 'Ti', 'Ra', 'Ro', 'Ri', 'Ru', 'Na', 'Ne', 'Ni', 'No', 'Nu', 'mit', 'ist', 'satt', 'toll', 'rot', 'Meer', 'Tor'];
+      document.getElementById('p6-syls').innerHTML = p6Syls.map(s => `<div class="syl-pill">${s}</div>`).join('');
+
+      const p6Words = [
+        ['To', 'ma', 'te'], ['Sa', 'lat'], ['Tas', 'se'], ['Ses', 'sel'],
+        ['Rol', 'ler'], ['Mur', 'mel'], ['Som', 'mer'], ['Tel', 'ler'],
+        ['Me', 'lo', 'ne'], ['Tor', 'te'], ['La', 'ter', 'ne'], ['Na', 'se'],
+        ['In', 'sel'], ['Tan', 'te'], ['Rat', 'te'], ['Turm']
+      ];
+      document.getElementById('p6-words').innerHTML = p6Words.map(w => `
+        <div class="word-pill">${renderSyllableWord(w)}</div>
+      `).join('');
+
+      const p6Sentences = [
+        'Mami ist am See mit Tee.',
+        'Emil isst Tomate und Salat.',
+        'Matteo rast mit dem Roller los.',
+        'Oma rollt eine Murmel ins leere Tor.',
+        'Alle essen Torte mit Ananas.',
+        'Alle malen eine Insel im Meer.'
+      ];
+      document.getElementById('p6-sentences').innerHTML = p6Sentences.map(s => `
+        <div class="sentence-row"><span>${s}</span><span class="check-circle"></span></div>
+      `).join('');
+
+      // Blatt 7: Leseübung 3 (D & F)
+      const p7Syls = ['da', 'de', 'di', 'do', 'du', 'fa', 'fe', 'fi', 'fo', 'fu', 'der', 'das', 'die', 'dem', 'den', 'und', 'drei', 'dort'];
+      document.getElementById('p7-syls').innerHTML = p7Syls.map(s => `<div class="syl-pill">${s}</div>`).join('');
+
+      const p7Words = [
+        ['Di', 'no'], ['Do', 'se'], ['Na', 'del'], ['Nu', 'del'],
+        ['Do', 'mi', 'no'], ['Li', 'mo', 'na', 'de'], ['Ra', 'di', 'o'], ['Sand'],
+        ['So', 'fa'], ['U', 'fo'], ['Sa', 'fa', 'ri'], ['Fi', 'fi'],
+        ['ru', 'fe'], ['Fass'], ['fal', 'len'], ['run', 'de']
+      ];
+      document.getElementById('p7-words').innerHTML = p7Words.map(w => `
+        <div class="word-pill">${renderSyllableWord(w)}</div>
+      `).join('');
+
+      const p7Sentences = [
+        'Der Dino ist am Meer und turnt mit einer Dose Limonade.',
+        'Die Dinos sind im Radio. Dort reden sie mit dem Mann.',
+        'Oma isst im Sand Salat mit Tomaten.',
+        'Malt Tante Doris Rosen? Tante Doris malt drei runde Murmeln.',
+        'Fifi ruft am Sofa. Ein Ufo fliegt über die Insel.'
+      ];
+      document.getElementById('p7-sentences').innerHTML = p7Sentences.map(s => `
+        <div class="sentence-row"><span>${s}</span><span class="check-circle"></span></div>
+      `).join('');
+
+      // Blatt 8: Silben-Werkstatt & Wortschlange
+      const connectItems = shuffle(BUILDER_WORDS).slice(0, 8);
+      document.getElementById('p8-connect').innerHTML = connectItems.map(item => `
+        <div class="connect-row">
+          <span style="font-size:19pt;">${item.emoji}</span>
+          <span class="connect-pill">${item.syl.join(' + ')}</span>
+          <span class="write-line sol-only">${item.syl.join('')}</span>
+        </div>
+      `).join('');
+
+      const snakeWords = [
+        { word: 'DOSE',  emoji: '🥫' },
+        { word: 'DINO',  emoji: '🦕' },
+        { word: 'MOND',  emoji: '🌙' },
+        { word: 'NADEL', emoji: '🪡' },
+        { word: 'SOFA',  emoji: '🛋️' },
+        { word: 'SAND',  emoji: '🏖️' }
+      ];
+      const filler = 'AEIOULMSTRNDF';
+      document.getElementById('p8-snakes').innerHTML = snakeWords.map(sw => {
+        const preLen = 3 + Math.floor(Math.random() * 5);
+        const postLen = 18 - preLen - sw.word.length;
+        const randStr = (n) => Array.from({ length: Math.max(2, n) }, () => filler[Math.floor(Math.random() * filler.length)]).join('');
+        return `
+          <div class="snake-row">
+            <span class="snake-emoji">${sw.emoji}</span>
+            <span class="snake-letters">${randStr(preLen)}<span class="snake-hit">${sw.word}</span>${randStr(postLen)}</span>
+          </div>
+        `;
+      }).join('');
+
+      const matchItems = shuffle([
+        { syl: ['Af', 'fe'], emoji: '🐵' },
+        { syl: ['So', 'fa'], emoji: '🛋️' },
+        { syl: ['Di', 'no'], emoji: '🦕' },
+        { syl: ['Do', 'se'], emoji: '🥫' },
+        { syl: ['Ro', 'se'], emoji: '🌹' },
+        { syl: ['Tor', 'te'], emoji: '🎂' }
+      ]);
+      document.getElementById('p8-match').innerHTML = matchItems.map(m => `
+        <div class="match-card">
+          <span>${renderSyllableWord(m.syl)}</span>
+          <span class="sol-only" style="font-size:18pt;">${m.emoji}</span>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // EVENTS
+    // =========================================================================
+    document.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.setMode;
+        document.body.classList.toggle('mode-interactive', mode === 'interactive');
+        document.body.classList.toggle('mode-print', mode === 'print');
+      });
+    });
+
+    document.querySelectorAll('#game-tabs .mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#game-tabs .mode-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.game = btn.dataset.game;
+        renderSubfilters();
+        nextQuestion();
+      });
+    });
+
+    document.getElementById('btn-syl-colors').addEventListener('click', (e) => {
+      document.body.classList.toggle('no-syl-colors');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundEnabled = !soundEnabled;
+      e.currentTarget.classList.toggle('active', soundEnabled);
+      e.currentTarget.textContent = soundEnabled ? '🔊 Ton' : '🔇 Ton aus';
+    });
+
+    document.getElementById('btn-skip').addEventListener('click', nextQuestion);
+    btnNext.addEventListener('click', nextQuestion);
+
+    // Druck-Steuerung
+    document.getElementById('btn-shuffle').addEventListener('click', buildPrintSheets);
+    document.getElementById('btn-solutions').addEventListener('click', (e) => {
+      document.body.classList.toggle('show-solutions');
+      e.currentTarget.classList.toggle('active');
+    });
+    document.getElementById('btn-bw').addEventListener('click', (e) => {
+      document.body.classList.toggle('bw-mode');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    const singleSelect = document.getElementById('single-page-select');
+    document.querySelectorAll('[data-sheet-group]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-sheet-group]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        singleSelect.value = '';
+        const grp = btn.dataset.sheetGroup;
+        document.querySelectorAll('.a4-page').forEach(page => {
+          const num = Number(page.dataset.page);
+          let show = true;
+          if (grp === 'hear') show = num >= 1 && num <= 4;
+          else if (grp === 'read') show = num >= 5 && num <= 8;
+          page.classList.toggle('hidden-sheet', !show);
+        });
+      });
+    });
+
+    singleSelect.addEventListener('change', () => {
+      const val = singleSelect.value;
+      if (!val) {
+        document.querySelector('[data-sheet-group="all"]').click();
+        return;
+      }
+      document.querySelectorAll('[data-sheet-group]').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.a4-page').forEach(page => {
+        page.classList.toggle('hidden-sheet', page.dataset.page !== val);
+      });
+    });
+
+    // Init
+    renderSubfilters();
+    nextQuestion();
+    buildPrintSheets();
+  </script>
+</body>
+</html>
