@@ -1,0 +1,1893 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch: Lesen, Artikel &amp; Sätze – Interaktiv &amp; 6 A4-Arbeitsblätter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #eef2f7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --accent: #be185d;
+      --accent-dark: #9d174d;
+      --accent-soft: #fdf2f8;
+      --accent-border: #f9a8d4;
+      --syl-a: #1d4ed8;
+      --syl-b: #dc2626;
+      --der-col: #2563eb;
+      --die-col: #dc2626;
+      --das-col: #16a34a;
+      --sol-color: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* Silbenfarben */
+    body.syl-colors .s0 { color: var(--syl-a); }
+    body.syl-colors .s1 { color: var(--syl-b); }
+
+    /* ================= TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 10px 18px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-link:hover { background: #1e293b; }
+
+    .toolbar-title h1 { font-size: 17px; margin: 0; color: #0f172a; line-height: 1.2; }
+    .toolbar-title p { margin: 1px 0 0; font-size: 12px; color: #64748b; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+    .control-group > label { font-weight: 700; color: #334155; margin-right: 2px; }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
+
+    .btn-action {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-action:hover { background: #0369a1; }
+    .btn-action.secondary { background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; }
+    .btn-action.secondary:hover { background: #e2e8f0; }
+    .btn-action.secondary.active { background: #dcfce7; color: #166534; border-color: #4ade80; }
+
+    .btn-print {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+    .btn-print:hover { background: #15803d; }
+
+    .print-only-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    body[data-mode="interactive"] .print-only-controls { display: none; }
+    body[data-mode="interactive"] .print-view { display: none; }
+    body[data-mode="print"] .interactive-view { display: none; }
+
+    /* ================= INTERACTIVE VIEW ================= */
+    .interactive-view {
+      max-width: 960px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      cursor: pointer;
+      padding: 9px 14px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      transition: all 0.15s;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .mode-tab:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .mode-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+
+    .play-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 24px 26px;
+      border: 3px solid var(--accent-border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .play-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .stage-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .big-pic {
+      width: 124px;
+      height: 124px;
+      border-radius: 24px;
+      background: #fdf2f8;
+      border: 3px solid #fbcfe8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 68px;
+      box-shadow: 0 6px 16px rgba(190, 24, 93, 0.1);
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .word-btn {
+      cursor: pointer;
+      min-width: 145px;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: all 0.12s;
+    }
+    .word-btn:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .word-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+    .word-btn.ok { background: #dcfce7; border-color: #16a34a; color: #166534; box-shadow: 0 4px 0 #16a34a; }
+    .word-btn.err { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+
+    /* Artikel buttons */
+    .art-word {
+      font-size: 36px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .art-slot {
+      min-width: 96px;
+      height: 54px;
+      border-radius: 14px;
+      border: 3px dashed #94a3b8;
+      background: #f8fafc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      font-size: 30px;
+    }
+    .art-slot.der { border-style: solid; border-color: var(--der-col); background: #eff6ff; color: var(--der-col); }
+    .art-slot.die { border-style: solid; border-color: var(--die-col); background: #fef2f2; color: var(--die-col); }
+    .art-slot.das { border-style: solid; border-color: var(--das-col); background: #f0fdf4; color: var(--das-col); }
+
+    .art-btn {
+      cursor: pointer;
+      min-width: 110px;
+      padding: 13px 22px;
+      border-radius: 15px;
+      border: 2.5px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 25px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 #cbd5e1;
+    }
+    .art-btn.der { color: var(--der-col); border-color: #93c5fd; background: #eff6ff; }
+    .art-btn.die { color: var(--die-col); border-color: #fca5a5; background: #fef2f2; }
+    .art-btn.das { color: var(--das-col); border-color: #86efac; background: #f0fdf4; }
+    .art-btn:hover { transform: translateY(-2px); }
+
+    /* Suchbild (Ist alles da?) */
+    .suchbild-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      width: 100%;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .suchbild-grid { grid-template-columns: 1fr; }
+    }
+    .suchbild-svg-wrap {
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #f8fafc;
+    }
+    .suchbild-svg-wrap svg { width: 100%; height: auto; display: block; }
+
+    .checklist {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .check-item {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 18px;
+      font-weight: 700;
+      user-select: none;
+      transition: all 0.12s;
+    }
+    .check-item:hover { border-color: var(--accent); background: var(--accent-soft); }
+    .check-item.checked { border-color: #2563eb; background: #eff6ff; }
+    .check-item.ok { border-color: #16a34a; background: #dcfce7; color: #166534; }
+    .check-item.err { border-color: #dc2626; background: #fee2e2; color: #991b1b; }
+    .check-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid #64748b;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Sätze ordnen */
+    .sent-slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      min-height: 62px;
+      padding: 10px 16px;
+      border-radius: 16px;
+      border: 2.5px dashed #94a3b8;
+      background: #f8fafc;
+      width: 100%;
+      max-width: 660px;
+      align-items: center;
+    }
+    .sent-chip {
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: 13px;
+      border: 2.5px solid #2563eb;
+      background: #eff6ff;
+      color: #1e3a8a;
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #93c5fd;
+    }
+    .sent-chip.used { opacity: 0.35; pointer-events: none; }
+    .sent-chip.placed { background: #ffffff; border-color: var(--accent); color: #0f172a; box-shadow: none; }
+
+    /* Lauttreu schreiben (Vokal-Detektiv) */
+    .spell-display {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .spell-slot {
+      width: 44px;
+      height: 54px;
+      border-radius: 12px;
+      border: 2.5px dashed #94a3b8;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .spell-slot.vowel-slot {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+    .spell-slot.filled {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #166534;
+    }
+    .spell-slot.active {
+      border-style: solid;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3.5px rgba(190, 24, 93, 0.2);
+    }
+
+    .syl-arcs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #475569;
+    }
+    .syl-arc-badge {
+      padding: 3px 12px;
+      border-radius: 0 0 14px 14px;
+      border-bottom: 3.5px solid #2563eb;
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+    .syl-arc-badge:nth-child(even) {
+      border-bottom-color: #dc2626;
+      background: #fef2f2;
+      color: #dc2626;
+    }
+
+    .letter-kb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      max-width: 660px;
+    }
+    .kb-btn {
+      cursor: pointer;
+      min-width: 46px;
+      height: 48px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #cbd5e1;
+    }
+    .kb-btn.vowel {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #92400e;
+      box-shadow: 0 3px 0 #fcd34d;
+    }
+    .kb-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+    .feedback-banner {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .feedback-banner.ok { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+    .feedback-banner.err { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+    .feedback-banner.info { background: #f0f9ff; color: #0369a1; border: 2px solid #bae6fd; font-size: 14.5px; }
+
+    .play-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-next {
+      cursor: pointer;
+      padding: 10px 24px;
+      border-radius: 13px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+    .btn-next:hover { background: var(--accent-dark); }
+
+    /* ================= A4 PRINT VIEW ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      padding: 8.5mm 11mm 8.5mm 17mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3.4mm;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet-header {
+      background: linear-gradient(135deg, #fce7f3 0%, #e0f2fe 55%, #fef3c7 100%);
+      border: 2px solid #f9a8d4;
+      border-radius: 13px;
+      padding: 2.4mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5pt;
+      width: 10mm;
+      height: 10mm;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--accent-dark);
+      flex-shrink: 0;
+    }
+    .header-titles h2 { margin: 0; font-size: 13.8pt; line-height: 1.15; color: #0f172a; }
+    .header-titles p { margin: 1px 0 0; font-size: 8.8pt; color: #334155; font-weight: 700; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .name-line { font-size: 9pt; color: #475569; display: flex; align-items: baseline; gap: 5px; }
+    .name-line .line { display: inline-block; width: 34mm; border-bottom: 1.5px dashed #94a3b8; }
+    .stars-tracker { display: flex; align-items: center; gap: 3px; font-size: 8.5pt; color: #64748b; }
+    .star-outline { font-size: 12pt; color: #f59e0b; line-height: 1; }
+
+    .sheet-card {
+      border-radius: 12px;
+      padding: 2.8mm 3.6mm 3mm;
+      border: 1.8px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 2.4mm;
+    }
+    .sheet-card.grow { flex: 1; }
+    .sheet-card.c-rose { background: #fdf2f8; border-color: #f9a8d4; }
+    .sheet-card.c-blue { background: #f0f9ff; border-color: #7dd3fc; }
+    .sheet-card.c-amber { background: #fffbeb; border-color: #fcd34d; }
+    .sheet-card.c-green { background: #f0fdf4; border-color: #86efac; }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 10pt;
+      color: #0f172a;
+    }
+    .task-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 5.8mm;
+      height: 5.8mm;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 9.2pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .c-blue .task-num { background: #0284c7; }
+    .c-amber .task-num { background: #d97706; }
+    .c-green .task-num { background: #16a34a; }
+
+    /* Grundschul-Schreibzeile (Linienhaus: Dach - Wohnzimmer - Keller) */
+    .line-house {
+      position: relative;
+      height: 11.5mm;
+      flex: 1;
+      border-left: 1.5px solid #94a3b8;
+      border-right: 1.5px solid #94a3b8;
+      background: linear-gradient(
+        to bottom,
+        #ffffff 0%, #ffffff 33%,
+        #e2e8f0 33%, #e2e8f0 67%,
+        #ffffff 67%, #ffffff 100%
+      );
+      display: flex;
+      align-items: center;
+      padding: 0 3mm;
+    }
+    .line-house::before,
+    .line-house::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      border-top: 1px solid #94a3b8;
+    }
+    .line-house::before { top: 0; }
+    .line-house::after { bottom: 0; }
+    .line-house .mid-top,
+    .line-house .mid-bot {
+      position: absolute;
+      left: 0; right: 0;
+      border-top: 1px solid #64748b;
+    }
+    .line-house .mid-top { top: 33.3%; }
+    .line-house .mid-bot { top: 66.6%; }
+
+    .line-sol {
+      position: relative;
+      z-index: 2;
+      font-size: 13pt;
+      font-weight: 700;
+      color: transparent;
+      letter-spacing: 0.4px;
+    }
+    .line-sol.example { color: #475569; }
+
+    /* Print Task 1: Minimal pairs */
+    .mp-list { display: flex; flex-direction: column; gap: 2.2mm; }
+    .mp-row {
+      background: #ffffff;
+      border: 1.3px solid #e2e8f0;
+      border-radius: 9px;
+      padding: 1.8mm 3mm;
+      display: grid;
+      grid-template-columns: 16mm 1fr 1fr 1fr;
+      align-items: center;
+      gap: 2mm;
+    }
+    .mp-emoji { font-size: 21pt; text-align: center; line-height: 1; }
+    .mp-opt {
+      display: flex;
+      align-items: center;
+      gap: 2.2mm;
+      font-size: 12.5pt;
+      font-weight: 700;
+    }
+    .p-chk {
+      width: 5.5mm;
+      height: 5.5mm;
+      border: 1.6px solid #475569;
+      border-radius: 3px;
+      background: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11pt;
+      font-weight: 700;
+      color: transparent;
+      flex-shrink: 0;
+    }
+
+    /* Print Task 2: der die das */
+    .art-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3mm 6mm;
+    }
+    .art-item {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+      font-size: 13.5pt;
+      font-weight: 700;
+    }
+    .art-item .line-house { max-width: 34mm; }
+
+    /* Print Task 3: Draw boxes */
+    .draw-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4mm;
+      flex: 1;
+    }
+    .draw-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+      align-items: center;
+    }
+    .draw-frame {
+      width: 100%;
+      height: 36mm;
+      background: #ffffff;
+      border: 1.8px solid #64748b;
+      border-radius: 8px;
+    }
+    .draw-label { font-size: 12pt; font-weight: 700; }
+
+    /* Print Copy lines (Foto 2 #1) */
+    .copy-list { display: flex; flex-direction: column; gap: 3mm; }
+    .copy-row {
+      display: grid;
+      grid-template-columns: 56mm 1fr;
+      gap: 3.5mm;
+      align-items: center;
+    }
+    .copy-prompt {
+      background: #ffffff;
+      border: 1.6px solid #94a3b8;
+      border-radius: 8px;
+      padding: 2.2mm 3mm;
+      font-size: 12.5pt;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Print Laute hören (Foto 2 #2) */
+    .sound-rows { display: flex; flex-direction: column; gap: 3mm; }
+    .sound-row {
+      background: #ffffff;
+      border: 1.4px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2mm 3mm;
+      display: grid;
+      grid-template-columns: 16mm 1fr 1fr 1fr;
+      align-items: center;
+      gap: 3mm;
+    }
+    .sound-letter {
+      font-size: 18pt;
+      font-weight: 700;
+      text-align: center;
+      color: var(--accent);
+      border-right: 2px dashed #cbd5e1;
+      padding-right: 2mm;
+      line-height: 1.1;
+    }
+    .sound-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5mm;
+    }
+    .sound-emoji { font-size: 20pt; line-height: 1; }
+    .sound-boxes { display: flex; }
+    .sound-box {
+      width: 8mm;
+      height: 6.5mm;
+      border: 1.5px solid #475569;
+      margin-left: -1.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11pt;
+      font-weight: 700;
+      color: transparent;
+    }
+
+    /* Print Silben & Lauttreu (Foto 2 #3) */
+    .spell-print-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5mm;
+    }
+    .spell-print-card {
+      background: #ffffff;
+      border: 1.4px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 2.2mm 2.5mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.8mm;
+    }
+    .spell-print-card .line-house { width: 100%; flex: none; }
+    .syl-arc-area {
+      width: 100%;
+      height: 7mm;
+      border: 1.2px dashed #cbd5e1;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9pt;
+      color: transparent;
+      font-weight: 700;
+    }
+
+    /* Print Suchbild (Foto 3 #1) */
+    .p-such-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 4mm;
+      align-items: center;
+    }
+    .p-such-svg {
+      border: 1.6px solid #94a3b8;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .p-such-svg svg { width: 100%; height: auto; display: block; }
+    .p-such-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5mm;
+    }
+    .p-such-row {
+      display: flex;
+      align-items: center;
+      gap: 2.4mm;
+      font-size: 11.2pt;
+      font-weight: 700;
+    }
+
+    /* Print Sätze ordnen (Foto 3 #2) */
+    .p-sent-list { display: flex; flex-direction: column; gap: 3.2mm; }
+    .p-sent-block {
+      background: #ffffff;
+      border: 1.4px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 2mm 3mm;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+    .p-sent-cards {
+      display: flex;
+      justify-content: space-between;
+      gap: 3mm;
+    }
+    .p-sent-card {
+      flex: 1;
+      text-align: center;
+      border: 1.5px solid #0284c7;
+      background: #f0f9ff;
+      border-radius: 6px;
+      padding: 1.2mm 2mm;
+      font-size: 11.5pt;
+      font-weight: 700;
+    }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 1.3mm;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Solutions */
+    body.show-solutions .p-chk.sol-x,
+    body.show-solutions .sound-box.sol-x {
+      color: var(--sol-color);
+      background: #f0fdf4;
+      border-color: #16a34a;
+    }
+    body.show-solutions .line-sol {
+      color: var(--sol-color);
+    }
+    body.show-solutions .syl-arc-area {
+      color: var(--sol-color);
+    }
+
+    /* BW Mode */
+    body.bw-mode .sheet-header,
+    body.bw-mode .sheet-card,
+    body.bw-mode .p-sent-card {
+      background: #ffffff !important;
+      border-color: #94a3b8 !important;
+    }
+    body.bw-mode .header-badge,
+    body.bw-mode .task-num {
+      background: #334155 !important;
+      box-shadow: none !important;
+    }
+    body.bw-mode .p-such-svg svg {
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .interactive-view { display: none !important; }
+      .print-view { display: block !important; }
+      .pages-container { margin: 0; gap: 0; max-width: none; }
+      .a4-page { margin: 0; box-shadow: none; border-radius: 0; width: 210mm; height: 297mm; }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body data-mode="interactive" class="syl-colors">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="home-link" href="index.html">🏠 Startseite</a>
+      <div class="toolbar-title">
+        <h1>📖✏️ Deutsch: Lesen, Artikel &amp; Sätze</h1>
+        <p>Genau lesen, der/die/das, Suchbild, Sätze ordnen &amp; Silbenkönige – Interaktiv + 6 A4-Blätter</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Modus:</label>
+        <button class="chip active" data-set-mode="interactive">🎮 Interaktiv</button>
+        <button class="chip" data-set-mode="print">🖨️ Druckvorlagen (6)</button>
+      </div>
+
+      <button class="btn-action secondary active" id="btn-syl">🔵🔴 Silbenfarben</button>
+      <button class="btn-action secondary active" id="btn-sound">🔊 Ton</button>
+
+      <div class="print-only-controls">
+        <button class="btn-action" id="btn-shuffle">🎲 Neue Aufgaben</button>
+        <button class="btn-action secondary" id="btn-solutions">✓ Lösungen</button>
+        <button class="btn-action secondary" id="btn-bw">🖨️ Farbsparend</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERAKTIVER BEREICH ================= -->
+  <main class="interactive-view">
+    <div class="mode-tabs" id="game-tabs">
+      <button class="mode-tab active" data-game="minimal">🔍 Genau lesen</button>
+      <button class="mode-tab" data-game="artikel">🏷️ der · die · das</button>
+      <button class="mode-tab" data-game="suchbild">🖼️ Ist alles da?</button>
+      <button class="mode-tab" data-game="saetze">🧩 Sätze ordnen</button>
+      <button class="mode-tab" data-game="schreiben">✏️ Lauttreu schreiben</button>
+    </div>
+
+    <section class="play-card">
+      <div class="play-top">
+        <div class="score-pill">⭐ Punkte: <span id="score-count">0</span> &nbsp;|&nbsp; 🔥 Serie: <span id="streak-count">0</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action secondary" id="btn-speak-cur">🔊 Vorlesen</button>
+          <button class="btn-action secondary" id="btn-skip">🎲 Nächste Aufgabe</button>
+        </div>
+      </div>
+
+      <div class="stage-box" id="stage-box"></div>
+
+      <div class="feedback-banner info" id="feedback-banner">
+        Lies genau und wähle die richtige Antwort!
+      </div>
+
+      <div class="play-actions">
+        <button class="btn-next" id="btn-next" style="display:none;">Weiter →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DRUCKVORLAGEN (6 A4-BLÄTTER) ================= -->
+  <div class="print-view">
+    <div class="pages-container" id="print-pages"></div>
+  </div>
+
+  <script>
+    // ============== DATA POOLS ==============
+    const MINIMAL_PAIRS = [
+      { emoji: '🪡', word: 'Nadel', syl: ['Na','del'], opts: ['Nadel', 'Nudel', 'Noten'] },
+      { emoji: '🌙', word: 'Mond', syl: ['Mond'], opts: ['Mond', 'Mund', 'Mandel'] },
+      { emoji: '🛞', word: 'Rad', syl: ['Rad'], opts: ['Rasen', 'Rad', 'Rose'] },
+      { emoji: '📻', word: 'Radio', syl: ['Ra','di','o'], opts: ['Radio', 'Rassel', 'Rosine'] },
+      { emoji: '🌹', word: 'Rose', syl: ['Ro','se'], opts: ['Riese', 'Rose', 'Rasen'] },
+      { emoji: '👖', word: 'Hose', syl: ['Ho','se'], opts: ['Hase', 'Hose', 'Haus'] },
+      { emoji: '🐰', word: 'Hase', syl: ['Ha','se'], opts: ['Hase', 'Hose', 'Nase'] },
+      { emoji: '🐭', word: 'Maus', syl: ['Maus'], opts: ['Mais', 'Maus', 'Mund'] },
+      { emoji: '🐟', word: 'Fisch', syl: ['Fisch'], opts: ['Tisch', 'Fisch', 'Fuchs'] },
+      { emoji: '☕', word: 'Tasse', syl: ['Tas','se'], opts: ['Tasse', 'Tasche', 'Tafel'] },
+      { emoji: '👃', word: 'Nase', syl: ['Na','se'], opts: ['Nase', 'Name', 'Nuss'] },
+      { emoji: '🍉', word: 'Melone', syl: ['Me','lo','ne'], opts: ['Melone', 'Malen', 'Mütze'] },
+      { emoji: '🌞', word: 'Sonne', syl: ['Son','ne'], opts: ['Tonne', 'Sonne', 'Socken'] },
+      { emoji: '🦆', word: 'Ente', syl: ['En','te'], opts: ['Ende', 'Ente', 'Erde'] }
+    ];
+
+    const ARTIKEL_ITEMS = [
+      { emoji: '🌹', art: 'die', word: 'Rose', syl: ['Ro','se'] },
+      { emoji: '🪺', art: 'das', word: 'Nest', syl: ['Nest'] },
+      { emoji: '🦕', art: 'der', word: 'Dino', syl: ['Di','no'] },
+      { emoji: '☀️', art: 'die', word: 'Sonne', syl: ['Son','ne'] },
+      { emoji: '🌙', art: 'der', word: 'Mond', syl: ['Mond'] },
+      { emoji: '📻', art: 'das', word: 'Radio', syl: ['Ra','di','o'] },
+      { emoji: '🐒', art: 'der', word: 'Affe', syl: ['Af','fe'] },
+      { emoji: '🍉', art: 'die', word: 'Melone', syl: ['Me','lo','ne'] },
+      { emoji: '🐘', art: 'der', word: 'Elefant', syl: ['E','le','fant'] },
+      { emoji: '📷', art: 'das', word: 'Foto', syl: ['Fo','to'] },
+      { emoji: '🧚', art: 'die', word: 'Fee', syl: ['Fee'] },
+      { emoji: '🛸', art: 'das', word: 'Ufo', syl: ['U','fo'] },
+      { emoji: '🛵', art: 'der', word: 'Roller', syl: ['Rol','ler'] },
+      { emoji: '☎️', art: 'das', word: 'Telefon', syl: ['Te','le','fon'] },
+      { emoji: '🦆', art: 'die', word: 'Ente', syl: ['En','te'] },
+      { emoji: '🐸', art: 'der', word: 'Frosch', syl: ['Frosch'] },
+      { emoji: '🪡', art: 'die', word: 'Nadel', syl: ['Na','del'] },
+      { emoji: '🛞', art: 'das', word: 'Rad', syl: ['Rad'] }
+    ];
+
+    const DRAW_PROMPTS = [
+      { text: 'der Mund', syl: [['der'], ['Mund']] },
+      { text: 'rote Rosen', syl: [['ro','te'], ['Ro','sen']] },
+      { text: 'ein Radio', syl: [['ein'], ['Ra','di','o']] },
+      { text: 'ein lila Dino', syl: [['ein'], ['li','la'], ['Di','no']] },
+      { text: 'die gelbe Sonne', syl: [['die'], ['gel','be'], ['Son','ne']] },
+      { text: 'eine Melone', syl: [['ei','ne'], ['Me','lo','ne']] }
+    ];
+
+    const COPY_PHRASES = [
+      'Lea mit Roller',
+      'Ali im Museum',
+      'Mila am Fluss',
+      'Oma ruft Timo'
+    ];
+
+    const SOUND_GROUPS = [
+      {
+        letter: 'U\nu',
+        items: [
+          { emoji: '🏔️', name: 'Iglu', pos: 2 },
+          { emoji: '📖', name: 'Buch', pos: 1 },
+          { emoji: '💥', name: 'Unfall', pos: 0 }
+        ]
+      },
+      {
+        letter: 'R\nr',
+        items: [
+          { emoji: '🐛', name: 'Raupe', pos: 0 },
+          { emoji: '✂️', name: 'Schere', pos: 1 },
+          { emoji: '🐸', name: 'Frosch', pos: 1 }
+        ]
+      },
+      {
+        letter: 'F\nf',
+        items: [
+          { emoji: '🐟', name: 'Fisch', pos: 0 },
+          { emoji: '🐒', name: 'Affe', pos: 1 },
+          { emoji: '⛵', name: 'Schiff', pos: 2 }
+        ]
+      },
+      {
+        letter: 'M\nm',
+        items: [
+          { emoji: '🌙', name: 'Mond', pos: 0 },
+          { emoji: '🐪', name: 'Kamel', pos: 1 },
+          { emoji: '🌳', name: 'Baum', pos: 2 }
+        ]
+      },
+      {
+        letter: 'S\ns',
+        items: [
+          { emoji: '☀️', name: 'Sonne', pos: 0 },
+          { emoji: '🌹', name: 'Rose', pos: 1 },
+          { emoji: '🏠', name: 'Haus', pos: 2 }
+        ]
+      }
+    ];
+
+    const SPELL_WORDS = [
+      { emoji: '🦆', word: 'Ente', syl: ['En','te'] },
+      { emoji: '🁣', word: 'Domino', syl: ['Do','mi','no'] },
+      { emoji: '🍉', word: 'Melone', syl: ['Me','lo','ne'] },
+      { emoji: '🌹', word: 'Rose', syl: ['Ro','se'] },
+      { emoji: '🦕', word: 'Dino', syl: ['Di','no'] },
+      { emoji: '📷', word: 'Foto', syl: ['Fo','to'] },
+      { emoji: '🛋️', word: 'Sofa', syl: ['So','fa'] },
+      { emoji: '🦙', word: 'Lama', syl: ['La','ma'] },
+      { emoji: '👃', word: 'Nase', syl: ['Na','se'] },
+      { emoji: '🍌', word: 'Banane', syl: ['Ba','na','ne'] },
+      { emoji: '🍅', word: 'Tomate', syl: ['To','ma','te'] },
+      { emoji: '🍋', word: 'Limone', syl: ['Li','mo','ne'] }
+    ];
+
+    const SENTENCES = [
+      { emoji: '🐒', parts: ['Affe Filo', 'findet', 'Finn.'] },
+      { emoji: '🍉', parts: ['Finn', 'futtert', 'Melonen.'] },
+      { emoji: '🐘', parts: ['Finn', 'ruft', 'elf Elefanten.'] },
+      { emoji: '🧚', parts: ['Die Fee', 'malt', 'ein Foto.'] },
+      { emoji: '🦕', parts: ['Der Dino', 'fährt', 'Roller.'] },
+      { emoji: '🦆', parts: ['Eine Ente', 'badet', 'im Fluss.'] },
+      { emoji: '🌹', parts: ['Mila', 'pflückt', 'rote Rosen.'] },
+      { emoji: '📻', parts: ['Oma', 'hört', 'gern Radio.'] }
+    ];
+
+    // ============== SVG SUCHBILDER ("Ist alles da?") ==============
+    const SUCHBILDER = [
+      {
+        id: 'fluss',
+        title: 'Am Fluss',
+        svg: `
+          <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="90" fill="#dbeafe"/>
+            <rect y="90" width="380" height="170" fill="#bbf7d0"/>
+            <!-- mountains -->
+            <polygon points="0,90 60,48 130,90" fill="#cbd5e1"/>
+            <polygon points="90,90 175,42 260,90" fill="#94a3b8" opacity="0.5"/>
+            <!-- trees -->
+            <rect x="200" y="65" width="8" height="32" fill="#78350f"/>
+            <circle cx="204" cy="58" r="20" fill="#4ade80"/>
+            <rect x="255" y="60" width="10" height="38" fill="#78350f"/>
+            <circle cx="260" cy="52" r="25" fill="#22c55e"/>
+            <!-- winding river -->
+            <path d="M90,90 C130,120 40,140 120,175 C195,205 60,225 140,260 L225,260 C165,220 280,195 165,162 C95,142 175,115 125,90 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+            <!-- fish in river -->
+            <ellipse cx="140" cy="182" rx="10" ry="5" fill="#1d4ed8"/>
+            <polygon points="150,182 158,177 158,187" fill="#1d4ed8"/>
+            <ellipse cx="185" cy="230" rx="11" ry="5.5" fill="#1d4ed8"/>
+            <polygon points="196,230 204,225 204,235" fill="#1d4ed8"/>
+            <!-- monkey (Affe mit Fell) sitting by river -->
+            <g transform="translate(192,168)">
+              <ellipse cx="0" cy="14" rx="12" ry="15" fill="#b45309" stroke="#78350f" stroke-width="1.4"/>
+              <ellipse cx="0" cy="16" rx="7" ry="10" fill="#fed7aa"/>
+              <circle cx="0" cy="-6" r="11" fill="#b45309" stroke="#78350f" stroke-width="1.4"/>
+              <circle cx="-11" cy="-6" r="4" fill="#fed7aa" stroke="#78350f" stroke-width="1.2"/>
+              <circle cx="11" cy="-6" r="4" fill="#fed7aa" stroke="#78350f" stroke-width="1.2"/>
+              <circle cx="0" cy="-4" r="7" fill="#fed7aa"/>
+              <circle cx="-3" cy="-6" r="1.4" fill="#0f172a"/>
+              <circle cx="3" cy="-6" r="1.4" fill="#0f172a"/>
+              <path d="M-3,-1 Q0,2 3,-1" fill="none" stroke="#0f172a" stroke-width="1.3"/>
+              <path d="M-11,22 Q-26,18 -20,4" fill="none" stroke="#b45309" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+            <!-- fairy (Fee) holding a photo (Foto) -->
+            <g transform="translate(292,152)">
+              <!-- dress -->
+              <polygon points="0,-10 -24,42 24,42" fill="#f472b6" stroke="#be185d" stroke-width="1.6"/>
+              <!-- head -->
+              <circle cx="0" cy="-22" r="11" fill="#fed7aa" stroke="#92400e" stroke-width="1.3"/>
+              <!-- pointed hat -->
+              <polygon points="-13,-28 4,-66 14,-28" fill="#ec4899" stroke="#9d174d" stroke-width="1.5"/>
+              <circle cx="-3.5" cy="-23" r="1.3" fill="#0f172a"/>
+              <circle cx="3.5" cy="-23" r="1.3" fill="#0f172a"/>
+              <path d="M-3,-18 Q0,-15 3,-18" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+              <!-- photo held in left hand -->
+              <g transform="translate(-34,-8)">
+                <rect x="-13" y="-10" width="26" height="20" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+                <rect x="-10" y="-7" width="20" height="14" fill="#bae6fd"/>
+                <circle cx="0" cy="0" r="4" fill="#facc15"/>
+              </g>
+              <line x1="-10" y1="-2" x2="-22" y2="-4" stroke="#fed7aa" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        `,
+        items: [
+          { label: 'die Fee', syl: [['die'],['Fee']], present: true },
+          { label: 'der Fluss', syl: [['der'],['Fluss']], present: true },
+          { label: 'das Ufo', syl: [['das'],['U','fo']], present: false },
+          { label: 'der Film', syl: [['der'],['Film']], present: false },
+          { label: 'das Fell', syl: [['das'],['Fell']], present: true },
+          { label: 'das Ufer', syl: [['das'],['U','fer']], present: true },
+          { label: 'das Foto', syl: [['das'],['Fo','to']], present: true },
+          { label: 'das Telefon', syl: [['das'],['Te','le','fon']], present: false },
+          { label: 'der Affe', syl: [['der'],['Af','fe']], present: true },
+          { label: 'der Elefant', syl: [['der'],['E','le','fant']], present: false }
+        ]
+      },
+      {
+        id: 'park',
+        title: 'Im Park',
+        svg: `
+          <svg viewBox="0 0 380 260" xmlns="http://www.w3.org/2000/svg">
+            <rect width="380" height="95" fill="#e0f2fe"/>
+            <rect y="95" width="380" height="165" fill="#bef264"/>
+            <!-- sun -->
+            <circle cx="325" cy="42" r="22" fill="#facc15" stroke="#eab308" stroke-width="2"/>
+            <!-- path -->
+            <path d="M0,185 Q180,155 380,195 L380,235 Q180,195 0,225 Z" fill="#fde68a"/>
+            <!-- roses on left -->
+            <g transform="translate(56,162)">
+              <line x1="-12" y1="0" x2="-12" y2="24" stroke="#15803d" stroke-width="2.5"/>
+              <circle cx="-12" cy="-2" r="8" fill="#e11d48"/>
+              <line x1="8" y1="4" x2="8" y2="26" stroke="#15803d" stroke-width="2.5"/>
+              <circle cx="8" cy="2" r="8" fill="#e11d48"/>
+            </g>
+            <!-- Dino -->
+            <g transform="translate(150,152)">
+              <ellipse cx="0" cy="10" rx="26" ry="18" fill="#22c55e" stroke="#15803d" stroke-width="2"/>
+              <path d="M18,2 Q32,-26 42,-28" fill="none" stroke="#22c55e" stroke-width="14" stroke-linecap="round"/>
+              <ellipse cx="46" cy="-30" rx="13" ry="9" fill="#22c55e" stroke="#15803d" stroke-width="1.8"/>
+              <circle cx="50" cy="-32" r="2" fill="#0f172a"/>
+              <path d="M-24,14 Q-44,18 -50,8" fill="none" stroke="#22c55e" stroke-width="9" stroke-linecap="round"/>
+              <rect x="-14" y="22" width="9" height="18" rx="3" fill="#16a34a"/>
+              <rect x="6" y="22" width="9" height="18" rx="3" fill="#16a34a"/>
+            </g>
+            <!-- Scooter (Roller) -->
+            <g transform="translate(278,194)">
+              <line x1="-22" y1="12" x2="22" y2="12" stroke="#2563eb" stroke-width="5" stroke-linecap="round"/>
+              <line x1="18" y1="12" x2="24" y2="-28" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+              <line x1="16" y1="-28" x2="32" y2="-28" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="-22" cy="14" r="8" fill="#334155"/>
+              <circle cx="22" cy="14" r="8" fill="#334155"/>
+            </g>
+            <!-- Radio on grass -->
+            <g transform="translate(95,216)">
+              <rect x="-18" y="-12" width="36" height="22" rx="4" fill="#64748b" stroke="#1e293b" stroke-width="1.6"/>
+              <circle cx="-8" cy="0" r="6" fill="#1e293b"/>
+              <circle cx="8" cy="0" r="6" fill="#1e293b"/>
+              <line x1="10" y1="-12" x2="22" y2="-28" stroke="#1e293b" stroke-width="2"/>
+            </g>
+          </svg>
+        `,
+        items: [
+          { label: 'der Dino', syl: [['der'],['Di','no']], present: true },
+          { label: 'die Sonne', syl: [['die'],['Son','ne']], present: true },
+          { label: 'der Mond', syl: [['der'],['Mond']], present: false },
+          { label: 'der Roller', syl: [['der'],['Rol','ler']], present: true },
+          { label: 'die Rose', syl: [['die'],['Ro','se']], present: true },
+          { label: 'das Radio', syl: [['das'],['Ra','di','o']], present: true },
+          { label: 'die Ente', syl: [['die'],['En','te']], present: false },
+          { label: 'die Melone', syl: [['die'],['Me','lo','ne']], present: false },
+          { label: 'das Nest', syl: [['das'],['Nest']], present: false },
+          { label: 'der Weg', syl: [['der'],['Weg']], present: true }
+        ]
+      }
+    ];
+
+    // ============== STATE & HELPERS ==============
+    let currentGame = 'minimal';
+    let soundOn = true;
+    let score = 0;
+    let streak = 0;
+    let curTask = null;
+    let audioCtx = null;
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function sylHtml(syllables) {
+      return syllables.map((s, i) => `<span class="s${i % 2}">${s}</span>`).join('');
+    }
+
+    function phraseSylHtml(wordsSyl) {
+      return wordsSyl.map(w => sylHtml(w)).join(' ');
+    }
+
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'ok' || type === 'win') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.13, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+          osc.start(now); osc.stop(now + 0.35);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.16);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.21);
+        }
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!soundOn || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'de-DE';
+        u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function addPoint(msg) {
+      score++;
+      streak++;
+      document.getElementById('score-count').textContent = score;
+      document.getElementById('streak-count').textContent = streak;
+      playTone('win');
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner ok';
+      fb.textContent = msg;
+      document.getElementById('btn-next').style.display = 'inline-block';
+    }
+
+    function setErr(msg) {
+      streak = 0;
+      document.getElementById('streak-count').textContent = streak;
+      playTone('err');
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner err';
+      fb.textContent = msg;
+    }
+
+    // ============== INTERACTIVE GAMES ==============
+    function startTask() {
+      document.getElementById('btn-next').style.display = 'none';
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner info';
+
+      if (currentGame === 'minimal') {
+        const item = pick(MINIMAL_PAIRS);
+        curTask = { type: 'minimal', item, opts: shuffle(item.opts), done: false, speak: item.word };
+        fb.textContent = 'Lies alle drei Wörter genau und klicke das passende Wort zum Bild an!';
+        renderMinimal();
+      } else if (currentGame === 'artikel') {
+        const item = pick(ARTIKEL_ITEMS);
+        curTask = { type: 'artikel', item, done: false, speak: item.word };
+        fb.textContent = 'Welcher Artikel passt? der, die oder das?';
+        renderArtikel();
+      } else if (currentGame === 'suchbild') {
+        const scene = pick(SUCHBILDER);
+        curTask = { type: 'suchbild', scene, checked: new Set(), done: false, speak: scene.title };
+        fb.textContent = 'Kreuze alles an, was du auf dem Bild siehst, und klicke dann auf Prüfen!';
+        renderSuchbild();
+      } else if (currentGame === 'saetze') {
+        const sent = pick(SENTENCES);
+        let scrambled = shuffle(sent.parts.map((text, idx) => ({ text, idx })));
+        if (scrambled.every((p, i) => p.idx === i)) scrambled.reverse();
+        curTask = { type: 'saetze', sent, scrambled, chosen: [], done: false, speak: sent.parts.join(' ') };
+        fb.textContent = 'Tipp: Achte auf den Großbuchstaben am Satzanfang und den Punkt am Satzende!';
+        renderSaetze();
+      } else if (currentGame === 'schreiben') {
+        const item = pick(SPELL_WORDS);
+        const target = item.word;
+        const vowels = 'AEIOUaeiouÄÖÜäöü';
+        const uniqueLetters = Array.from(new Set(target.toUpperCase().split('')));
+        const extras = shuffle('AEIOULMNRSDFTB'.split('').filter(c => !uniqueLetters.includes(c))).slice(0, 4);
+        const kb = shuffle([...uniqueLetters, ...extras]);
+        curTask = { type: 'schreiben', item, target, typed: '', kb, vowels, done: false, speak: item.word };
+        fb.textContent = 'Schreibe das Wort! Die gelben Felder sind die Silbenkönige (A, E, I, O, U) – vergiss sie nicht!';
+        renderSchreiben();
+      }
+    }
+
+    function renderMinimal() {
+      const t = curTask;
+      const stage = document.getElementById('stage-box');
+      stage.innerHTML = `
+        <div class="big-pic">${t.item.emoji}</div>
+        <div class="choice-row">
+          ${t.opts.map(w => `<button class="word-btn" data-w="${w}">${w}</button>`).join('')}
+        </div>
+      `;
+      stage.querySelectorAll('.word-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (t.done) return;
+          if (btn.dataset.w === t.item.word) {
+            t.done = true;
+            btn.classList.add('ok');
+            speakText(t.item.word);
+            addPoint(`✅ Genau! Das ist: ${t.item.word}!`);
+          } else {
+            btn.classList.add('err');
+            setErr(`Schau genau hin: „${btn.dataset.w}“ passt nicht zum Bild. Lies noch einmal!`);
+          }
+        });
+      });
+    }
+
+    function renderArtikel() {
+      const t = curTask;
+      const stage = document.getElementById('stage-box');
+      stage.innerHTML = `
+        <div class="big-pic">${t.item.emoji}</div>
+        <div class="art-word">
+          <span class="art-slot ${t.done ? t.item.art : ''}">${t.done ? t.item.art : '?'}</span>
+          <span>${sylHtml(t.item.syl)}</span>
+        </div>
+        <div class="choice-row">
+          <button class="art-btn der" data-a="der">der</button>
+          <button class="art-btn die" data-a="die">die</button>
+          <button class="art-btn das" data-a="das">das</button>
+        </div>
+      `;
+      stage.querySelectorAll('.art-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (t.done) return;
+          if (btn.dataset.a === t.item.art) {
+            t.done = true;
+            renderArtikel();
+            speakText(`${t.item.art} ${t.item.word}`);
+            addPoint(`✅ Richtig! Es heißt: ${t.item.art} ${t.item.word}!`);
+          } else {
+            setErr(`Nicht ganz – sprich es laut vor: passt „${btn.dataset.a} ${t.item.word}“ wirklich?`);
+          }
+        });
+      });
+    }
+
+    function renderSuchbild() {
+      const t = curTask;
+      const stage = document.getElementById('stage-box');
+      stage.innerHTML = `
+        <div class="suchbild-grid">
+          <div class="suchbild-svg-wrap">${t.scene.svg}</div>
+          <div>
+            <div class="checklist">
+              ${t.scene.items.map((it, idx) => {
+                const isChk = t.checked.has(idx);
+                let cls = 'check-item';
+                if (t.done) {
+                  if (it.present && isChk) cls += ' ok';
+                  else if (it.present !== isChk) cls += ' err';
+                } else if (isChk) {
+                  cls += ' checked';
+                }
+                return `
+                  <div class="${cls}" data-idx="${idx}">
+                    <span class="check-box">${isChk ? '✕' : ''}</span>
+                    <span>${phraseSylHtml(it.syl)}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            ${!t.done ? `<div style="margin-top:12px; text-align:center;"><button class="btn-next" id="btn-check-such">✓ Prüfen</button></div>` : ''}
+          </div>
+        </div>
+      `;
+
+      if (!t.done) {
+        stage.querySelectorAll('.check-item').forEach(el => {
+          el.addEventListener('click', () => {
+            const idx = Number(el.dataset.idx);
+            if (t.checked.has(idx)) t.checked.delete(idx);
+            else t.checked.add(idx);
+            renderSuchbild();
+          });
+        });
+        document.getElementById('btn-check-such').addEventListener('click', () => {
+          const allGood = t.scene.items.every((it, idx) => it.present === t.checked.has(idx));
+          if (allGood) {
+            t.done = true;
+            renderSuchbild();
+            addPoint('🎉 Klasse! Du hast genau hingeschaut und alles richtig angekreuzt!');
+          } else {
+            const wrongCount = t.scene.items.filter((it, idx) => it.present !== t.checked.has(idx)).length;
+            setErr(`Fast! Bei ${wrongCount} ${wrongCount === 1 ? 'Wort' : 'Wörtern'} stimmt das Kreuz noch nicht. Schau noch mal ins Bild!`);
+          }
+        });
+      }
+    }
+
+    function renderSaetze() {
+      const t = curTask;
+      const stage = document.getElementById('stage-box');
+      stage.innerHTML = `
+        <div class="big-pic" style="width:96px; height:96px; font-size:52px;">${t.sent.emoji}</div>
+        <div class="sent-slots">
+          ${t.chosen.length === 0
+            ? '<span style="color:#94a3b8; font-weight:700;">Tippe die Wortkarten in der richtigen Reihenfolge an…</span>'
+            : t.chosen.map((p, i) => `<button class="sent-chip placed" data-rem="${i}">${p.text}</button>`).join('')}
+        </div>
+        <div class="choice-row">
+          ${t.scrambled.map((p, i) => {
+            const used = t.chosen.some(c => c.idx === p.idx);
+            return `<button class="sent-chip ${used ? 'used' : ''}" data-add="${i}">${p.text}</button>`;
+          }).join('')}
+        </div>
+      `;
+
+      stage.querySelectorAll('[data-add]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (t.done) return;
+          const p = t.scrambled[Number(btn.dataset.add)];
+          t.chosen.push(p);
+          if (t.chosen.length === t.sent.parts.length) {
+            const ok = t.chosen.every((c, i) => c.idx === i);
+            if (ok) {
+              t.done = true;
+              const full = t.sent.parts.join(' ');
+              speakText(full);
+              addPoint(`✅ Super Satz: „${full}“`);
+            } else {
+              setErr('Die Reihenfolge stimmt noch nicht ganz. Tippe auf eine Karte oben, um sie zurückzulegen!');
+            }
+          }
+          renderSaetze();
+        });
+      });
+
+      stage.querySelectorAll('[data-rem]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (t.done) return;
+          t.chosen.splice(Number(btn.dataset.rem), 1);
+          renderSaetze();
+        });
+      });
+    }
+
+    function renderSchreiben() {
+      const t = curTask;
+      const stage = document.getElementById('stage-box');
+      const letters = t.target.split('');
+
+      stage.innerHTML = `
+        <div class="big-pic">${t.item.emoji}</div>
+        <div class="syl-arcs">
+          <span>Silben:</span>
+          ${t.item.syl.map((_, i) => `<span class="syl-arc-badge">${i + 1}. Silbe</span>`).join('')}
+        </div>
+        <div class="spell-display">
+          ${letters.map((ch, idx) => {
+            const isVowel = t.vowels.includes(ch);
+            const filled = idx < t.typed.length;
+            const active = idx === t.typed.length && !t.done;
+            return `<div class="spell-slot ${isVowel ? 'vowel-slot' : ''} ${filled ? 'filled' : ''} ${active ? 'active' : ''}">${filled ? t.typed[idx] : ''}</div>`;
+          }).join('')}
+        </div>
+        <div class="letter-kb">
+          ${t.kb.map(ch => {
+            const isV = t.vowels.includes(ch);
+            return `<button class="kb-btn ${isV ? 'vowel' : ''}" data-ch="${ch}">${t.typed.length === 0 ? ch : ch.toLowerCase()}</button>`;
+          }).join('')}
+          <button class="kb-btn" id="btn-bksp" title="Löschen">⌫</button>
+        </div>
+      `;
+
+      stage.querySelectorAll('[data-ch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (t.done) return;
+          const expected = t.target[t.typed.length];
+          const chosen = btn.dataset.ch;
+          if (chosen.toUpperCase() === expected.toUpperCase()) {
+            t.typed += expected;
+            playTone('ok');
+            if (t.typed.length === t.target.length) {
+              t.done = true;
+              speakText(t.target);
+              addPoint(`🎉 Perfekt geschrieben: ${t.target}! Alle Silbenkönige sind dabei!`);
+            }
+          } else {
+            const isV = t.vowels.includes(expected);
+            setErr(isV
+              ? 'Hör genau hin – hier fehlt ein Silbenkönig (gelber Buchstabe: A, E, I, O, U)!'
+              : `„${chosen}“ passt an dieser Stelle noch nicht. Sprich das Wort langsam in Silben!`);
+          }
+          renderSchreiben();
+        });
+      });
+
+      const bk = document.getElementById('btn-bksp');
+      if (bk) bk.addEventListener('click', () => {
+        if (t.done || t.typed.length === 0) return;
+        t.typed = t.typed.slice(0, -1);
+        renderSchreiben();
+      });
+    }
+
+    // ============== PRINT WORKSHEETS (6 A4 SHEETS) ==============
+    function lineHouseHtml(solText, isExample = false) {
+      return `
+        <div class="line-house">
+          <span class="mid-top"></span>
+          <span class="mid-bot"></span>
+          <span class="line-sol ${isExample ? 'example' : ''}">${solText}</span>
+        </div>
+      `;
+    }
+
+    function headerHtml(num, title, subtitle) {
+      return `
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">${num}</div>
+            <div class="header-titles">
+              <h2>${title}</h2>
+              <p>${subtitle}</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+      `;
+    }
+
+    function buildMinimalAndArtikelSheet(num, title, mpItems, artItems, drawItems) {
+      return `
+        <section class="a4-page">
+          ${headerHtml(num, title, 'Genau lesen, Artikel einsetzen und zu kurzen Wörtern malen')}
+
+          <div class="sheet-card c-rose">
+            <div class="card-title-row"><span class="task-num">1</span> Lies genau und kreuze das richtige Wort zum Bild an!</div>
+            <div class="mp-list">
+              ${mpItems.map(it => `
+                <div class="mp-row">
+                  <div class="mp-emoji">${it.emoji}</div>
+                  ${shuffle(it.opts).map(w => `
+                    <div class="mp-opt">
+                      <span class="p-chk ${w === it.word ? 'sol-x' : ''}">✕</span>
+                      <span>${w}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="sheet-card c-blue">
+            <div class="card-title-row"><span class="task-num">2</span> der, die oder das? Schreibe den passenden Artikel in die Linie!</div>
+            <div class="art-grid">
+              ${artItems.map((it, idx) => `
+                <div class="art-item">
+                  ${lineHouseHtml(it.art, num === 1 && idx === 0)}
+                  <span>${sylHtml(it.syl)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="sheet-card c-amber grow">
+            <div class="card-title-row"><span class="task-num">3</span> Lies genau und male ein passendes Bild dazu!</div>
+            <div class="draw-grid">
+              ${drawItems.map(d => `
+                <div class="draw-card">
+                  <div class="draw-frame"></div>
+                  <div class="draw-label">${phraseSylHtml(d.syl)}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <footer class="sheet-footer">
+            <span>Deutsch-Set: Lesen, Artikel &amp; Sätze · Blatt ${num}</span>
+            <span>1. Klasse</span>
+          </footer>
+        </section>
+      `;
+    }
+
+    function buildDasKannIchSheet(num, copyItems, soundItems, spellItems) {
+      return `
+        <section class="a4-page">
+          ${headerHtml(num, 'Das kann ich! – Linien, Laute &amp; Silben', 'Wortgruppen abschreiben, Laute hören &amp; Wörter lauttreu schreiben')}
+
+          <div class="sheet-card c-rose">
+            <div class="card-title-row"><span class="task-num">1</span> Schreibe die Wortgruppen sauber in die Linien!</div>
+            <div class="copy-list">
+              ${copyItems.map(txt => `
+                <div class="copy-row">
+                  <div class="copy-prompt">${txt}</div>
+                  ${lineHouseHtml(txt, false)}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="sheet-card c-blue">
+            <div class="card-title-row"><span class="task-num">2</span> Wo hörst du den Laut? Kreuze an: Anfang · Mitte · Ende!</div>
+            <div class="sound-rows">
+              ${soundItems.map(g => `
+                <div class="sound-row">
+                  <div class="sound-letter">${g.letter.replace('\n', '<br>')}</div>
+                  ${g.items.map(it => `
+                    <div class="sound-item">
+                      <div class="sound-emoji" title="${it.name}">${it.emoji}</div>
+                      <div class="sound-boxes">
+                        ${[0,1,2].map(p => `<div class="sound-box ${p === it.pos ? 'sol-x' : ''}">✕</div>`).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="sheet-card c-green grow">
+            <div class="card-title-row"><span class="task-num">3</span> Schwinge die Silben und schreibe die Wörter! (Tipp: Silbenkönige A E I O U!)</div>
+            <div class="spell-print-grid">
+              ${spellItems.map(it => `
+                <div class="spell-print-card">
+                  <div class="mp-emoji">${it.emoji}</div>
+                  ${lineHouseHtml(it.word, false)}
+                  <div class="syl-arc-area">${it.syl.join(' · ')}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <footer class="sheet-footer">
+            <span>Deutsch-Set: Lesen, Artikel &amp; Sätze · Blatt ${num}</span>
+            <span>1. Klasse</span>
+          </footer>
+        </section>
+      `;
+    }
+
+    function buildSuchbildAndSaetzeSheet(num, scene, sentList, withExample) {
+      return `
+        <section class="a4-page">
+          ${headerHtml(num, `Ist alles da? &amp; Sätze ordnen – ${scene.title}`, 'Wörter auf dem Bild erkennen &amp; Wörter zu Sätzen ordnen')}
+
+          <div class="sheet-card c-blue">
+            <div class="card-title-row"><span class="task-num">1</span> Ist alles da? Lies die Wörter und kreuze an, was du im Bild siehst!</div>
+            <div class="p-such-grid">
+              <div class="p-such-svg">${scene.svg}</div>
+              <div class="p-such-list">
+                ${scene.items.map(it => `
+                  <div class="p-such-row">
+                    <span class="p-chk ${it.present ? 'sol-x' : ''}">✕</span>
+                    <span>${phraseSylHtml(it.syl)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div class="sheet-card c-rose grow">
+            <div class="card-title-row"><span class="task-num">2</span> Ordne die Wörter zu einem Satz (1, 2, 3) und schreibe ihn in die Linie!</div>
+            <div class="p-sent-list">
+              ${sentList.map((s, idx) => {
+                const scr = shuffle(s.parts);
+                const full = s.parts.join(' ');
+                return `
+                  <div class="p-sent-block">
+                    <div class="p-sent-cards">
+                      ${scr.map(p => `<div class="p-sent-card">${p}</div>`).join('')}
+                    </div>
+                    ${lineHouseHtml(full, withExample && idx === 0)}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <footer class="sheet-footer">
+            <span>Deutsch-Set: Lesen, Artikel &amp; Sätze · Blatt ${num}</span>
+            <span>1. Klasse</span>
+          </footer>
+        </section>
+      `;
+    }
+
+    function buildSilbenExtraSheet(num, soundItems, spellItems) {
+      return `
+        <section class="a4-page">
+          ${headerHtml(num, 'Extra-Training: Laute hören &amp; Silbenkönige', 'Anfang · Mitte · Ende sicher hören &amp; Wörter mit A E I O U schreiben')}
+
+          <div class="sheet-card c-amber">
+            <div class="card-title-row"><span class="task-num">1</span> Wo hörst du den Laut? Kreuze an: Anfang · Mitte · Ende!</div>
+            <div class="sound-rows">
+              ${soundItems.map(g => `
+                <div class="sound-row">
+                  <div class="sound-letter">${g.letter.replace('\n', '<br>')}</div>
+                  ${g.items.map(it => `
+                    <div class="sound-item">
+                      <div class="sound-emoji" title="${it.name}">${it.emoji}</div>
+                      <div class="sound-boxes">
+                        ${[0,1,2].map(p => `<div class="sound-box ${p === it.pos ? 'sol-x' : ''}">✕</div>`).join('')}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="sheet-card c-green grow">
+            <div class="card-title-row"><span class="task-num">2</span> Silben schwingen &amp; schreiben – vergiss keinen Silbenkönig (A, E, I, O, U)!</div>
+            <div class="spell-print-grid">
+              ${spellItems.map(it => `
+                <div class="spell-print-card">
+                  <div class="mp-emoji">${it.emoji}</div>
+                  ${lineHouseHtml(it.word, false)}
+                  <div class="syl-arc-area">${it.syl.join(' · ')}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <footer class="sheet-footer">
+            <span>Deutsch-Set: Lesen, Artikel &amp; Sätze · Blatt ${num}</span>
+            <span>1. Klasse</span>
+          </footer>
+        </section>
+      `;
+    }
+
+    function buildPrintSheets() {
+      const mpPool = shuffle(MINIMAL_PAIRS.slice(4));
+      const artPool = shuffle(ARTIKEL_ITEMS.slice(4));
+      const sentPool = shuffle(SENTENCES.slice(3));
+      const spellPool = shuffle(SPELL_WORDS.slice(3));
+
+      const html = [
+        // Blatt 1: Directly analogous to Photo 1 (p. 62)
+        buildMinimalAndArtikelSheet(1, 'Genau lesen, Artikel &amp; Malen', MINIMAL_PAIRS.slice(0, 4), ARTIKEL_ITEMS.slice(0, 4), DRAW_PROMPTS.slice(0, 3)),
+        // Blatt 2: Directly analogous to Photo 2 (p. 65)
+        buildDasKannIchSheet(2, COPY_PHRASES.slice(0, 2), SOUND_GROUPS.slice(0, 2), SPELL_WORDS.slice(0, 3)),
+        // Blatt 3: Directly analogous to Photo 3 (p. 70)
+        buildSuchbildAndSaetzeSheet(3, SUCHBILDER[0], SENTENCES.slice(0, 3), true),
+        // Blatt 4: Round 2 Minimal pairs + Artikel + Draw
+        buildMinimalAndArtikelSheet(4, 'Genau lesen &amp; Artikel – Runde 2', mpPool.slice(0, 4), artPool.slice(0, 6), DRAW_PROMPTS.slice(3, 6)),
+        // Blatt 5: Round 2 Suchbild (Im Park) + Sätze ordnen
+        buildSuchbildAndSaetzeSheet(5, SUCHBILDER[1], sentPool.slice(0, 3), false),
+        // Blatt 6: Extra Laute hören + Silbenkönige
+        buildSilbenExtraSheet(6, SOUND_GROUPS.slice(2, 5), spellPool.slice(0, 6))
+      ].join('');
+
+      document.getElementById('print-pages').innerHTML = html;
+    }
+
+    // ============== EVENTS ==============
+    document.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.dataset.mode = btn.dataset.setMode;
+      });
+    });
+
+    document.querySelectorAll('#game-tabs .mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#game-tabs .mode-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGame = btn.dataset.game;
+        startTask();
+      });
+    });
+
+    document.getElementById('btn-next').addEventListener('click', startTask);
+    document.getElementById('btn-skip').addEventListener('click', startTask);
+    document.getElementById('btn-shuffle').addEventListener('click', buildPrintSheets);
+    document.getElementById('btn-speak-cur').addEventListener('click', () => {
+      if (curTask && curTask.speak) speakText(curTask.speak);
+    });
+
+    document.getElementById('btn-syl').addEventListener('click', (e) => {
+      document.body.classList.toggle('syl-colors');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.classList.toggle('active', soundOn);
+      e.currentTarget.textContent = soundOn ? '🔊 Ton' : '🔇 Ton aus';
+    });
+
+    document.getElementById('btn-solutions').addEventListener('click', (e) => {
+      document.body.classList.toggle('show-solutions');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    document.getElementById('btn-bw').addEventListener('click', (e) => {
+      document.body.classList.toggle('bw-mode');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    // Init
+    startTask();
+    buildPrintSheets();
+  </script>
+</body>
+</html>

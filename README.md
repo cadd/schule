@@ -13,6 +13,7 @@ Eine Sammlung interaktiver Lern-Apps (mit Ton / Sprachausgabe) und druckfertiger
 - **[Silben-Rutsche & Kärtchen](druckvorlagen.html)** *(A4-Druckvorlagen)* – Druckvorlagen mit Silben-Rutsche und Zwei-Buchstaben-Kärtchen (farbig oder farbsparend).
 - **[Leseübung 11](leseuebung_11.html)** *(A4-Arbeitsblatt)* – Luftige Leseübung mit optionalen Silbenfarben (Blau/Rot) und wählbarem 1- oder 2-Seiten-Layout.
 - **[Deutsch-Übungsset](deutsch_klasse1_hj1.html)** *(Interaktiv + 8 A4-Blätter)* – Laute hören (Anfang · Mitte · Ende), Silben schwingen, Wörter & Sätze lesen sowie Silben verbinden (`A E I O U · L M S T R N D F`) mit Vorlesefunktion, Lösungsansicht und Aufgabengenerator.
+- **[Deutsch: Lesen, Artikel & Sätze](deutsch_lesen_schreiben.html)** *(Interaktiv + 6 A4-Blätter)* – Genau lesen (Minimalpaare), `der / die / das`, Suchbild („Ist alles da?“), Wörter zu Sätzen ordnen, Laute hören & lauttreu schreiben mit Silbenkönigen (`A E I O U`).
 
 ### 🔢 Mathematik
 - **[Mathe-Übungsset](mathe_klasse1_hj1.html)** *(15 A4-Arbeitsblätter)* – Komplettes Übungsset für das 1. Halbjahr im Zahlenraum bis 10 (Mengen, Zerlegen, Plus/Minus, Formen, Zahlenhäuser & Zahlenstrahl).
