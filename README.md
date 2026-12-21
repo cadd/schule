@@ -21,6 +21,8 @@ Eine Sammlung interaktiver Lern-Apps (mit Ton / Sprachausgabe) und druckfertiger
 - **[Zahlenhäuser mit Rechenstäben](mathe_rechenstaebe.html)** *(Animiert + 4 A4-Blätter · bis 10 & 20)* – Animierte farbige Rechenstäbe zeigen Schritt für Schritt, welcher Stab passt.
 - **[Mathe: Plus-Rechenaufgaben](mathe_plus.html)** *(Interaktiv + 4 A4-Blätter · bis 10 & 20)* – Plus-Training mit Punktefeld, Lückenaufgaben, Tauschaufgaben & Blitz-Runde.
 - **[Plus mit Rechenstäbchen](mathe_plus_rechenstaebe.html)** *(Animiert + 4 A4-Blätter · bis 10 & 20)* – Animierter Rechenweg mit farbigen Rechenstäbchen (inkl. Zehnerübergang „Erst bis zur 10!“).
+- **[Rechengeschichten (Addieren)](mathe_rechengeschichten.html)** *(Interaktiv + 4 A4-Blätter · bis 10 & 20)* – Bildgeschichten erzählen und Plus-Aufgaben finden (Parkbank, Teich, Ast, Parkplatz u. v. m.) mit Vorlesefunktion.
+- **[Zahlenhäuser mit Mengen & Grenze](mathe_zahlenhaeuser_mengen.html)** *(Interaktiv + 4 A4-Blätter · bis 10 & 20)* – Gesamtmenge auf jeder Etage visuell erfassen mit klarer Grenze zwischen gegebener und gesuchter Menge (inkl. Grenze selbst setzen).
 
 ---
 

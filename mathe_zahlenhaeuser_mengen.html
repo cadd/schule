@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathe: Zahlenhäuser mit Mengen &amp; Grenze – Interaktiv &amp; Druckvorlagen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #eef2f7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --accent: #7c3aed;
+      --accent-dark: #6d28d9;
+      --accent-soft: #faf5ff;
+      --accent-border: #d8b4fe;
+      --given-col: #2563eb;
+      --given-bg: #eff6ff;
+      --given-border: #93c5fd;
+      --seek-col: #ea580c;
+      --seek-bg: #fff7ed;
+      --seek-border: #fdba74;
+      --fence-col: #dc2626;
+      --green: #16a34a;
+      --sol-color: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* ================= TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 10px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-link:hover { background: #1e293b; }
+
+    .toolbar-title h1 { font-size: 17px; margin: 0; color: #0f172a; line-height: 1.2; }
+    .toolbar-title p { margin: 1px 0 0; font-size: 12px; color: #64748b; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+    .control-group > label { font-weight: 700; color: #334155; margin-right: 2px; }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
+
+    .btn-action {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-action:hover { background: #0369a1; }
+    .btn-action.secondary { background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; }
+    .btn-action.secondary:hover { background: #e2e8f0; }
+    .btn-action.secondary.active { background: #dcfce7; color: #166534; border-color: #4ade80; }
+
+    .btn-print {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+    .btn-print:hover { background: #15803d; }
+
+    .print-only-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    body[data-mode="interactive"] .print-only-controls { display: none; }
+    body[data-mode="interactive"] .print-view { display: none; }
+    body[data-mode="print"] .interactive-view { display: none; }
+
+    /* ================= INTERACTIVE VIEW ================= */
+    .interactive-view {
+      max-width: 1020px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .mode-tab {
+      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      transition: all 0.15s;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .mode-tab:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .mode-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+
+    .picker-bar {
+      display: none;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 14px;
+      background: #ffffff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+    }
+    .picker-bar.show { display: flex; }
+
+    .pick-num {
+      cursor: pointer;
+      min-width: 38px;
+      height: 36px;
+      border-radius: 9px;
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .pick-num.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
+
+    .play-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 24px 26px;
+      border: 3px solid var(--accent-border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .play-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 7px 14px;
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 15px; height: 15px; border-radius: 50%; display: inline-block; }
+    .legend-dot.given { background: var(--given-col); border: 2px solid #1d4ed8; }
+    .legend-dot.seek { background: var(--seek-col); border: 2px solid #c2410c; }
+    .legend-fence {
+      display: inline-block;
+      width: 5px;
+      height: 18px;
+      border-radius: 3px;
+      background: var(--fence-col);
+    }
+
+    .play-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .play-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Interactive House with integrated Mengen + Grenze */
+    .m-house {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .m-roof {
+      width: 100%;
+      height: 82px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+    .m-roof svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .m-roof-num {
+      position: relative;
+      z-index: 2;
+      min-width: 60px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 3px solid var(--hc, #7c3aed);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--hc, #7c3aed);
+      padding: 0 10px;
+    }
+
+    .m-house-body {
+      border: 3.5px solid var(--hc, #7c3aed);
+      border-top: none;
+      border-radius: 0 0 16px 16px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .m-floor {
+      display: grid;
+      grid-template-columns: 64px 1fr 64px;
+      border-top: 2px solid #e2e8f0;
+      align-items: center;
+      transition: background 0.15s;
+    }
+    .m-floor.active-floor {
+      background: #faf5ff;
+    }
+    .m-floor.solved-floor {
+      background: #f0fdf4;
+    }
+
+    .m-num-cell {
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      padding: 4px;
+    }
+    .m-num-cell.given-cell {
+      color: var(--given-col);
+    }
+    .m-num-cell:first-child { border-right: 2px solid #e2e8f0; }
+    .m-num-cell:last-child { border-left: 2px solid #e2e8f0; }
+
+    .m-visual-cell {
+      padding: 7px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .slot-btn {
+      cursor: pointer;
+      width: 50px;
+      height: 40px;
+      border-radius: 10px;
+      border: 2.5px dashed #94a3b8;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: 21px;
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .slot-btn.active {
+      border-style: solid;
+      border-color: var(--seek-col);
+      background: var(--seek-bg);
+      color: var(--seek-col);
+      box-shadow: 0 0 0 3.5px rgba(234, 88, 12, 0.22);
+    }
+    .slot-btn.solved {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .slot-btn.wrong {
+      border-style: solid;
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Mengen-Streifen mit Grenze */
+    .qty-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      align-items: center;
+    }
+    .qty-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 4px 7px;
+    }
+    .qty-row.big {
+      gap: 6px;
+      padding: 8px 12px;
+      border-width: 2px;
+    }
+
+    .q-item {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .qty-row.big .q-item {
+      width: 30px;
+      height: 30px;
+      font-size: 19px;
+    }
+
+    .q-item.dot.given {
+      background: var(--given-col);
+      border: 2px solid #1d4ed8;
+    }
+    .q-item.dot.seek {
+      background: var(--seek-col);
+      border: 2px solid #c2410c;
+    }
+    .q-item.dot.seek-outline {
+      background: #fff7ed;
+      border: 2.5px dashed var(--seek-col);
+    }
+    .q-item.dot.neutral {
+      background: #e2e8f0;
+      border: 2px solid #94a3b8;
+    }
+    .q-item.emoji-item.given {
+      background: var(--given-bg);
+      border: 2px solid var(--given-border);
+      border-radius: 8px;
+    }
+    .q-item.emoji-item.seek {
+      background: var(--seek-bg);
+      border: 2px solid var(--seek-border);
+      border-radius: 8px;
+    }
+    .q-item.emoji-item.seek-outline {
+      background: #fff7ed;
+      border: 2px dashed var(--seek-col);
+      border-radius: 8px;
+      opacity: 0.72;
+    }
+    .q-item.emoji-item.neutral {
+      background: #f1f5f9;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+    }
+
+    .q-five-gap {
+      width: 5px;
+      flex-shrink: 0;
+    }
+
+    /* Die Grenze! */
+    .grenze-bar {
+      width: 5px;
+      height: 28px;
+      background: linear-gradient(180deg, #dc2626 0%, #f59e0b 50%, #dc2626 100%);
+      border-radius: 999px;
+      margin: 0 3px;
+      position: relative;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 2px #fee2e2;
+    }
+    .qty-row.big .grenze-bar {
+      width: 7px;
+      height: 38px;
+      margin: 0 5px;
+    }
+    .grenze-bar::before,
+    .grenze-bar::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 4px;
+      border-radius: 2px;
+      background: #b91c1c;
+    }
+    .grenze-bar::before { top: -2px; }
+    .grenze-bar::after { bottom: -2px; }
+
+    .grenze-horiz {
+      width: 88%;
+      height: 5px;
+      background: linear-gradient(90deg, #dc2626 0%, #f59e0b 50%, #dc2626 100%);
+      border-radius: 999px;
+      box-shadow: 0 0 0 2px #fee2e2;
+      margin: 1px 0;
+    }
+
+    /* Interactive Fence Placer */
+    .fence-gap-btn {
+      cursor: pointer;
+      width: 12px;
+      height: 38px;
+      border-radius: 6px;
+      border: 1.5px dashed #cbd5e1;
+      background: transparent;
+      padding: 0;
+      margin: 0 1px;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+    .fence-gap-btn:hover {
+      background: #fee2e2;
+      border-color: #dc2626;
+      width: 16px;
+    }
+    .fence-gap-btn.placed {
+      width: 10px;
+      border: none;
+      background: linear-gradient(180deg, #dc2626 0%, #f59e0b 50%, #dc2626 100%);
+      box-shadow: 0 0 0 2.5px #fee2e2;
+    }
+
+    .focus-panel {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .focus-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+    .focus-eq {
+      margin-top: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pill-given {
+      background: var(--given-bg);
+      color: var(--given-col);
+      border: 1.5px solid var(--given-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .pill-seek {
+      background: var(--seek-bg);
+      color: var(--seek-col);
+      border: 1.5px solid var(--seek-border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .feedback-banner {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 15.5px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .feedback-banner.ok { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+    .feedback-banner.err { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+    .feedback-banner.info { background: #f0f9ff; color: #0369a1; border: 2px solid #bae6fd; font-size: 14px; }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .numpad.disabled {
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
+    .num-btn {
+      cursor: pointer;
+      padding: 10px 4px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.1s;
+    }
+    .num-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .num-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+
+    .play-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-next {
+      cursor: pointer;
+      padding: 10px 22px;
+      border-radius: 13px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15.5px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+    .btn-next:hover { background: var(--accent-dark); }
+
+    /* ================= A4 PRINT VIEW ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      padding: 8.5mm 11mm 8.5mm 17mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet-header {
+      background: linear-gradient(135deg, #f3e8ff 0%, #e0f2fe 52%, #ffedd5 100%);
+      border: 2px solid #d8b4fe;
+      border-radius: 13px;
+      padding: 2.5mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5pt;
+      width: 10mm;
+      height: 10mm;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--accent-dark);
+      flex-shrink: 0;
+    }
+    .header-titles h2 { margin: 0; font-size: 14pt; line-height: 1.15; color: #0f172a; }
+    .header-titles p { margin: 1px 0 0; font-size: 8.8pt; color: #334155; font-weight: 700; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .name-line { font-size: 9pt; color: #475569; display: flex; align-items: baseline; gap: 5px; }
+    .name-line .line { display: inline-block; width: 34mm; border-bottom: 1.5px dashed #94a3b8; }
+    .stars-tracker { display: flex; align-items: center; gap: 3px; font-size: 8.5pt; color: #64748b; }
+    .star-outline { font-size: 12pt; color: #f59e0b; line-height: 1; }
+
+    .sheet-card {
+      border-radius: 13px;
+      padding: 3mm 3.8mm 3.4mm;
+      border: 1.8px solid #cbd5e1;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 2.6mm;
+      flex: 1;
+    }
+    .sheet-card.c-purple { background: #faf5ff; border-color: #d8b4fe; }
+    .sheet-card.c-blue { background: #f0f9ff; border-color: #7dd3fc; }
+    .sheet-card.c-amber { background: #fffbeb; border-color: #fcd34d; }
+    .sheet-card.c-green { background: #f0fdf4; border-color: #86efac; }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 10pt;
+      color: #0f172a;
+    }
+    .task-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 6mm;
+      height: 6mm;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 9.2pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .c-blue .task-num { background: #0284c7; }
+    .c-amber .task-num { background: #d97706; }
+    .c-green .task-num { background: #16a34a; }
+
+    .p-houses-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5mm;
+      flex: 1;
+      align-items: center;
+    }
+
+    .pm-house {
+      width: 100%;
+    }
+    .pm-roof {
+      width: 100%;
+      height: 15.5mm;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 1.6mm;
+    }
+    .pm-roof svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .pm-roof-num {
+      position: relative;
+      z-index: 2;
+      min-width: 11.5mm;
+      height: 8.8mm;
+      border-radius: 6px;
+      background: #ffffff;
+      border: 2px solid var(--hc, #7c3aed);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13.5pt;
+      font-weight: 700;
+      color: var(--hc, #7c3aed);
+      padding: 0 3px;
+    }
+    .pm-roof-num.blank-roof { color: transparent; border-style: dashed; }
+
+    .pm-body {
+      border: 2px solid var(--hc, #7c3aed);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .pm-floor {
+      display: grid;
+      grid-template-columns: 11.5mm 1fr 11.5mm;
+      border-top: 1.3px solid #cbd5e1;
+      align-items: center;
+    }
+
+    .pm-cell {
+      min-height: 13.5mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12.5pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .pm-cell.given-num { color: var(--given-col); }
+    .pm-cell:first-child { border-right: 1.3px solid #cbd5e1; }
+    .pm-cell:last-child { border-left: 1.3px solid #cbd5e1; }
+    .pm-cell.blank { color: transparent; background: #fff7ed; }
+
+    .pm-vis {
+      padding: 1.2mm 1.5mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1mm;
+    }
+    .pm-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.1mm;
+    }
+    .pm-dot {
+      width: 3.9mm;
+      height: 3.9mm;
+      border-radius: 50%;
+      border: 1.2px solid #94a3b8;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+    .pm-dot.given { background: var(--given-col); border-color: #1d4ed8; }
+    .pm-dot.seek { background: #fed7aa; border-color: var(--seek-col); border-style: dashed; }
+    .pm-dot.neutral { background: #ffffff; border-color: #475569; }
+    .pm-five { width: 1.4mm; flex-shrink: 0; }
+    .pm-fence {
+      width: 1.2mm;
+      height: 5.8mm;
+      background: #dc2626;
+      border-radius: 2px;
+      margin: 0 0.7mm;
+      flex-shrink: 0;
+    }
+    .pm-fence.draw-sol {
+      opacity: 0;
+      width: 0.6mm;
+      margin: 0 0.2mm;
+    }
+    .pm-fence-horiz {
+      width: 82%;
+      height: 1mm;
+      background: #dc2626;
+      border-radius: 2px;
+    }
+    .pm-fence-horiz.draw-sol { opacity: 0; height: 0.4mm; }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 1.4mm;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Solutions */
+    body.show-solutions .pm-cell.blank {
+      color: var(--sol-color);
+      background: #f0fdf4;
+    }
+    body.show-solutions .pm-roof-num.blank-roof {
+      color: var(--sol-color);
+      border-color: #16a34a;
+      background: #f0fdf4;
+    }
+    body.show-solutions .pm-fence.draw-sol {
+      opacity: 1;
+      width: 1.2mm;
+      margin: 0 0.7mm;
+      background: #16a34a;
+    }
+    body.show-solutions .pm-fence-horiz.draw-sol {
+      opacity: 1;
+      height: 1mm;
+      background: #16a34a;
+    }
+
+    /* BW Mode */
+    body.bw-mode .sheet-header,
+    body.bw-mode .sheet-card {
+      background: #ffffff !important;
+      border-color: #94a3b8 !important;
+    }
+    body.bw-mode .header-badge,
+    body.bw-mode .task-num {
+      background: #334155 !important;
+      box-shadow: none !important;
+    }
+    body.bw-mode .pm-house { --hc: #334155 !important; }
+    body.bw-mode .pm-roof polygon { fill: #e2e8f0 !important; stroke: #334155 !important; }
+    body.bw-mode .pm-cell.blank { background: #f8fafc !important; }
+    body.bw-mode .pm-dot.given { background: #1e293b !important; border-color: #0f172a !important; }
+    body.bw-mode .pm-dot.seek { background: #ffffff !important; border-color: #475569 !important; }
+    body.bw-mode .pm-fence,
+    body.bw-mode .pm-fence-horiz { background: #0f172a !important; }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .interactive-view { display: none !important; }
+      .print-view { display: block !important; }
+      .pages-container { margin: 0; gap: 0; max-width: none; }
+      .a4-page { margin: 0; box-shadow: none; border-radius: 0; width: 210mm; height: 297mm; }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body data-mode="interactive">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="home-link" href="index.html">🏠 Startseite</a>
+      <div class="toolbar-title">
+        <h1>🏠🚧 Zahlenhäuser mit Mengen &amp; Grenze</h1>
+        <p>Gesamtmenge visuell mit Grenze aufteilen – Interaktiv &amp; 4 A4-Arbeitsblätter</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Modus:</label>
+        <button class="chip active" data-set-mode="interactive">🎮 Interaktiv</button>
+        <button class="chip" data-set-mode="print">🖨️ Druckvorlagen (4)</button>
+      </div>
+
+      <div class="control-group">
+        <label>Zahlenraum:</label>
+        <button class="chip active" data-range="10">Bis 10</button>
+        <button class="chip" data-range="20">Bis 20</button>
+      </div>
+
+      <button class="btn-action secondary active" id="btn-sound">🔊 Ton</button>
+
+      <div class="print-only-controls">
+        <button class="btn-action" id="btn-shuffle">🎲 Neue Aufgaben</button>
+        <button class="btn-action secondary" id="btn-solutions">✓ Lösungen</button>
+        <button class="btn-action secondary" id="btn-bw">🖨️ Farbsparend</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERAKTIVER BEREICH ================= -->
+  <main class="interactive-view">
+    <div class="mode-tabs" id="game-tabs">
+      <button class="mode-tab active" data-game="floors">🏠 Etagen mit Grenze</button>
+      <button class="mode-tab" data-game="place">🚧 Grenze selbst setzen</button>
+      <button class="mode-tab" data-game="pick">🎯 Wunsch-Haus wählen</button>
+    </div>
+
+    <div class="picker-bar" id="picker-bar"></div>
+
+    <section class="play-card">
+      <div class="play-top">
+        <div class="score-pill">⭐ Häuser gelöst: <span id="house-count">0</span> &nbsp;|&nbsp; 🔥 Serie: <span id="streak-count">0</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <div class="control-group" style="margin:0;">
+            <label>Menge:</label>
+            <button class="chip active" data-sym="dot">🔵 Plättchen</button>
+            <button class="chip" data-sym="star">⭐ Sterne</button>
+            <button class="chip" data-sym="apple">🍎 Äpfel</button>
+          </div>
+          <button class="btn-action secondary" id="btn-new-house">🎲 Neues Haus</button>
+        </div>
+      </div>
+
+      <div class="legend-bar">
+        <span class="legend-item"><span class="legend-dot given"></span> Gegebene Menge</span>
+        <span class="legend-item"><span class="legend-fence"></span> Grenze (teilt die Gesamtmenge)</span>
+        <span class="legend-item"><span class="legend-dot seek"></span> Gesuchte Menge</span>
+      </div>
+
+      <div class="play-layout">
+        <div id="interactive-house-wrap"></div>
+
+        <div>
+          <div class="focus-panel" id="focus-panel"></div>
+
+          <div class="feedback-banner info" id="feedback-banner">
+            Schau auf die Grenze: Sie teilt die Gesamtmenge in zwei Teile. Tippe die gesuchte Zahl ein!
+          </div>
+
+          <div class="numpad" id="numpad"></div>
+
+          <div class="play-actions">
+            <button class="btn-next" id="btn-next" style="display:none;">Nächstes Haus →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DRUCKVORLAGEN (4 A4-BLÄTTER) ================= -->
+  <div class="print-view">
+    <div class="pages-container">
+      <!-- Blatt 1 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">1</div>
+            <div class="header-titles">
+              <h2>Zahlenhäuser mit Mengen &amp; Grenze – Start <span class="range-label">(bis 10)</span></h2>
+              <p>Die rote Grenze teilt die Gesamtmenge in zwei Teile. Schreibe die fehlende Zahl auf!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-purple">
+          <div class="card-title-row"><span class="task-num">1</span> Schau auf die Grenze: Wie viele Punkte sind auf der anderen Seite?</div>
+          <div class="p-houses-2" id="p1-top"></div>
+        </div>
+
+        <div class="sheet-card c-blue">
+          <div class="card-title-row"><span class="task-num">2</span> Noch zwei Zahlenhäuser mit Grenze!</div>
+          <div class="p-houses-2" id="p1-bot"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenhäuser mit Mengen &amp; Grenze · Blatt 1</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 2 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">2</div>
+            <div class="header-titles">
+              <h2>Zahlenhäuser mit Mengen &amp; Grenze – Weiter üben <span class="range-label">(bis 10)</span></h2>
+              <p>Mal fehlt die rechte, mal die linke Zahl – die Grenze hilft dir beim Sehen!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-amber">
+          <div class="card-title-row"><span class="task-num">1</span> Ergänze die fehlenden Zahlen in jedem Zimmer!</div>
+          <div class="p-houses-2" id="p2-top"></div>
+        </div>
+
+        <div class="sheet-card c-green">
+          <div class="card-title-row"><span class="task-num">2</span> Größere Mengen sicher mit der Grenze erfassen!</div>
+          <div class="p-houses-2" id="p2-bot"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenhäuser mit Mengen &amp; Grenze · Blatt 2</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 3 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">3</div>
+            <div class="header-titles">
+              <h2>Grenze selbst einzeichnen! <span class="range-label">(bis 10)</span></h2>
+              <p>Zeichne zuerst den Trennstrich (Grenze) nach der gegebenen Zahl ein – dann schreibe die zweite Zahl auf!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-blue">
+          <div class="card-title-row"><span class="task-num">1</span> Zeichne die Grenze ein und finde die gesuchte Menge!</div>
+          <div class="p-houses-2" id="p3-top"></div>
+        </div>
+
+        <div class="sheet-card c-purple">
+          <div class="card-title-row"><span class="task-num">2</span> Noch zwei Häuser zum Grenze-Einzeichnen!</div>
+          <div class="p-houses-2" id="p3-bot"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenhäuser mit Mengen &amp; Grenze · Blatt 3</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 4 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">4</div>
+            <div class="header-titles">
+              <h2>Zahlenhäuser mit Grenze – Profi-Mix <span class="range-label">(bis 10)</span></h2>
+              <p>Dachzahl herausfinden &amp; selbst Grenzen ziehen</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="sheet-card c-amber">
+          <div class="card-title-row"><span class="task-num">1</span> Profi: Finde zuerst die Dachzahl (Gesamtmenge) und fülle alle Etagen!</div>
+          <div class="p-houses-2" id="p4-top"></div>
+        </div>
+
+        <div class="sheet-card c-green">
+          <div class="card-title-row"><span class="task-num">2</span> Abschluss-Mix: Grenze sehen oder selbst einzeichnen!</div>
+          <div class="p-houses-2" id="p4-bot"></div>
+        </div>
+
+        <footer class="sheet-footer">
+          <span>Mathe-Set: Zahlenhäuser mit Mengen &amp; Grenze · Blatt 4</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const PALETTE = ['#7c3aed', '#0284c7', '#16a34a', '#d97706', '#e11d48', '#0d9488'];
+    let maxRange = 10;
+    let currentGame = 'floors'; // 'floors' | 'place' | 'pick'
+    let symbolMode = 'dot'; // 'dot' | 'star' | 'apple'
+    let pickedTarget = 7;
+    let soundOn = true;
+    let solvedHouses = 0;
+    let streak = 0;
+    let houseState = null;
+    let activeFloorIdx = 0;
+    let audioCtx = null;
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.07);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (type === 'win') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.5, now + 0.24);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.46);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(230, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.15);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.21);
+        }
+      } catch (e) {}
+    }
+
+    function makeFloors(target, count) {
+      const allLefts = [];
+      const minL = 1;
+      const maxL = Math.max(1, target - 1);
+      for (let l = minL; l <= maxL; l++) allLefts.push(l);
+      const chosen = shuffle(allLefts).slice(0, Math.min(count, allLefts.length));
+      while (chosen.length < count) {
+        chosen.push(allLefts[randInt(0, allLefts.length - 1)]);
+      }
+      return chosen.map(l => [l, target - l]);
+    }
+
+    // ============== VISUAL QUANTITY WITH GRENZE ==============
+    function renderQtyItem(role) {
+      if (symbolMode === 'dot') {
+        return `<span class="q-item dot ${role}"></span>`;
+      }
+      const ch = symbolMode === 'star' ? '⭐' : '🍎';
+      return `<span class="q-item emoji-item ${role}">${ch}</span>`;
+    }
+
+    /**
+     * Renders total items split at splitAt (leftCount) with a clear Grenze.
+     * hideSide: 'right' -> left is given, right is seek
+     *           'left'  -> left is seek, right is given
+     * fenceVisible: if false (in 'place' mode before fence is set), show neutral items
+     */
+    function renderInteractiveQty(total, splitAt, hideSide, solved, big = false, fenceVisible = true) {
+      const rowSize = 10;
+      const numRows = total > 10 ? 2 : 1;
+      let html = '<div class="qty-strip">';
+
+      for (let r = 0; r < numRows; r++) {
+        const startIdx = r * rowSize;
+        const endIdx = Math.min(total, startIdx + rowSize);
+        if (r === 1 && fenceVisible && splitAt === 10) {
+          html += '<div class="grenze-horiz" title="Grenze"></div>';
+        }
+        html += `<div class="qty-row ${big ? 'big' : ''}">`;
+        for (let idx = startIdx; idx < endIdx; idx++) {
+          if (idx > startIdx && idx === startIdx + 5) {
+            html += '<span class="q-five-gap"></span>';
+          }
+          if (fenceVisible && idx === splitAt && splitAt > startIdx && splitAt < endIdx) {
+            html += '<span class="grenze-bar" title="Grenze"></span>';
+          }
+          let role = 'neutral';
+          if (fenceVisible) {
+            const isLeft = idx < splitAt;
+            const isGiven = (hideSide === 'right' && isLeft) || (hideSide === 'left' && !isLeft);
+            if (isGiven) role = 'given';
+            else role = solved ? 'seek' : 'seek-outline';
+          }
+          html += renderQtyItem(role);
+        }
+        // Edge cases: splitAt === 0 or splitAt === total
+        if (fenceVisible && r === 0 && splitAt === 0) {
+          html = html.replace(`<div class="qty-row ${big ? 'big' : ''}">`, `<div class="qty-row ${big ? 'big' : ''}"><span class="grenze-bar" title="Grenze"></span>`);
+        }
+        if (fenceVisible && r === numRows - 1 && splitAt === total) {
+          html += '<span class="grenze-bar" title="Grenze"></span>';
+        }
+        html += '</div>';
+      }
+      html += '</div>';
+      return html;
+    }
+
+    /**
+     * Interactive clickable fence strip for 'place' mode (Grenze selbst setzen)
+     */
+    function renderClickableFenceQty(total, currentFence) {
+      const rowSize = 10;
+      const numRows = total > 10 ? 2 : 1;
+      let html = '<div class="qty-strip">';
+
+      for (let r = 0; r < numRows; r++) {
+        const startIdx = r * rowSize;
+        const endIdx = Math.min(total, startIdx + rowSize);
+        html += '<div class="qty-row big">';
+        for (let idx = startIdx; idx < endIdx; idx++) {
+          if (idx > startIdx && idx === startIdx + 5) {
+            html += '<span class="q-five-gap"></span>';
+          }
+          if (idx > startIdx) {
+            const placed = currentFence === idx;
+            html += `<button class="fence-gap-btn ${placed ? 'placed' : ''}" data-fence="${idx}" title="Grenze nach ${idx} setzen"></button>`;
+          }
+          const role = currentFence !== null ? (idx < currentFence ? 'given' : 'seek') : 'neutral';
+          html += renderQtyItem(role);
+        }
+        html += '</div>';
+        if (r === 0 && numRows === 2) {
+          const placed10 = currentFence === 10;
+          html += `<button class="chip ${placed10 ? 'active' : ''}" data-fence="10" style="font-size:11.5px; padding:3px 10px;">🚧 Grenze nach 10 setzen</button>`;
+        }
+      }
+      html += '</div>';
+      return html;
+    }
+
+    // ============== INTERACTIVE LOGIC ==============
+    function buildPickerBar() {
+      const bar = document.getElementById('picker-bar');
+      const start = maxRange === 10 ? 3 : 11;
+      if (pickedTarget < start || pickedTarget > maxRange) {
+        pickedTarget = maxRange === 10 ? 7 : 14;
+      }
+      let html = '<span style="font-weight:700; color:#475569; align-self:center; margin-right:4px;">Dachzahl:</span>';
+      for (let n = start; n <= maxRange; n++) {
+        html += `<button class="pick-num ${n === pickedTarget ? 'active' : ''}" data-pick="${n}">${n}</button>`;
+      }
+      bar.innerHTML = html;
+      bar.querySelectorAll('.pick-num').forEach(btn => {
+        btn.addEventListener('click', () => {
+          pickedTarget = Number(btn.dataset.pick);
+          bar.querySelectorAll('.pick-num').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          startInteractiveHouse();
+        });
+      });
+    }
+
+    function buildNumpad() {
+      const pad = document.getElementById('numpad');
+      let html = '';
+      for (let n = 0; n <= maxRange; n++) {
+        html += `<button class="num-btn" data-val="${n}">${n}</button>`;
+      }
+      pad.innerHTML = html;
+      pad.querySelectorAll('.num-btn').forEach(btn => {
+        btn.addEventListener('click', () => submitNumber(Number(btn.dataset.val)));
+      });
+    }
+
+    function startInteractiveHouse() {
+      document.getElementById('btn-next').style.display = 'none';
+      const minT = maxRange === 10 ? 4 : 11;
+      const target = currentGame === 'pick' ? pickedTarget : randInt(minT, maxRange);
+      const color = PALETTE[randInt(0, PALETTE.length - 1)];
+      const pairs = makeFloors(target, 5);
+      const isPlaceMode = currentGame === 'place';
+
+      const floors = pairs.map(([l, r], idx) => {
+        const hideSide = isPlaceMode ? 'right' : (idx % 2 === 0 ? 'right' : 'left');
+        return {
+          idx,
+          left: l,
+          right: r,
+          hideSide,
+          known: hideSide === 'right' ? l : r,
+          expected: hideSide === 'right' ? r : l,
+          fencePlaced: !isPlaceMode,
+          userFence: null,
+          solved: false,
+          wrong: false
+        };
+      });
+
+      houseState = { target, color, isPlaceMode, floors, completed: false };
+      activeFloorIdx = 0;
+
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner info';
+      fb.textContent = isPlaceMode
+        ? `Klicke zuerst zwischen die Plättchen, um die Grenze nach der gegebenen Zahl zu setzen!`
+        : `Jede Etage zeigt ${target} zusammen. Die Grenze teilt sie in zwei Teile – tippe die gesuchte Zahl ein!`;
+
+      renderInteractive();
+    }
+
+    function renderInteractive() {
+      const h = houseState;
+      const floorsHtml = h.floors.map((f, idx) => {
+        const isActive = !h.completed && idx === activeFloorIdx;
+        const leftCell = f.hideSide === 'left'
+          ? `<div class="m-num-cell"><button class="slot-btn ${isActive ? 'active' : ''} ${f.solved ? 'solved' : ''} ${f.wrong ? 'wrong' : ''}" data-floor="${idx}">${f.solved ? f.expected : '?'}</button></div>`
+          : `<div class="m-num-cell given-cell">${f.left}</div>`;
+        const rightCell = f.hideSide === 'right'
+          ? `<div class="m-num-cell"><button class="slot-btn ${isActive ? 'active' : ''} ${f.solved ? 'solved' : ''} ${f.wrong ? 'wrong' : ''}" data-floor="${idx}">${f.solved ? f.expected : '?'}</button></div>`
+          : `<div class="m-num-cell given-cell">${f.right}</div>`;
+
+        const visHtml = renderInteractiveQty(h.target, f.left, f.hideSide, f.solved, false, f.fencePlaced);
+
+        return `
+          <div class="m-floor ${isActive ? 'active-floor' : ''} ${f.solved ? 'solved-floor' : ''}" data-floor-row="${idx}">
+            ${leftCell}
+            <div class="m-visual-cell" data-floor="${idx}">${visHtml}</div>
+            ${rightCell}
+          </div>
+        `;
+      }).join('');
+
+      const wrap = document.getElementById('interactive-house-wrap');
+      wrap.innerHTML = `
+        <div class="m-house" style="--hc:${h.color}">
+          <div class="m-roof">
+            <svg viewBox="0 0 360 80" preserveAspectRatio="none">
+              <polygon points="180,4 356,78 4,78" fill="${h.color}22" stroke="${h.color}" stroke-width="4" stroke-linejoin="round"/>
+            </svg>
+            <div class="m-roof-num">${h.target}</div>
+          </div>
+          <div class="m-house-body">${floorsHtml}</div>
+        </div>
+      `;
+
+      wrap.querySelectorAll('[data-floor]').forEach(el => {
+        el.addEventListener('click', () => {
+          const i = Number(el.dataset.floor);
+          if (!h.floors[i].solved) {
+            activeFloorIdx = i;
+            renderInteractive();
+          }
+        });
+      });
+
+      renderFocusPanel();
+    }
+
+    function renderFocusPanel() {
+      const panel = document.getElementById('focus-panel');
+      const pad = document.getElementById('numpad');
+      const h = houseState;
+
+      if (h.completed) {
+        pad.classList.add('disabled');
+        panel.innerHTML = `
+          <div class="focus-title">🎉 Alle Etagen im Zahlenhaus ${h.target} sind gelöst!</div>
+          <div style="font-size:14px; color:#475569;">Jede Zerlegung ergibt zusammen genau ${h.target}.</div>
+        `;
+        return;
+      }
+
+      const f = h.floors[activeFloorIdx];
+      if (h.isPlaceMode && !f.fencePlaced) {
+        pad.classList.add('disabled');
+        panel.innerHTML = `
+          <div class="focus-title">🚧 Schritt 1: Setze die Grenze so, dass links genau <strong>${f.left}</strong> sind!</div>
+          ${renderClickableFenceQty(h.target, f.userFence)}
+          <div class="focus-eq">
+            <span>Gesamtmenge: <strong>${h.target}</strong></span>
+            <span>·</span>
+            <span class="pill-given">Links gegeben: ${f.left}</span>
+          </div>
+        `;
+        panel.querySelectorAll('[data-fence]').forEach(btn => {
+          btn.addEventListener('click', () => handleFenceClick(Number(btn.dataset.fence)));
+        });
+      } else {
+        pad.classList.remove('disabled');
+        const leftLabel = f.hideSide === 'left'
+          ? `<span class="pill-seek">Links gesucht: ?</span>`
+          : `<span class="pill-given">Links gegeben: ${f.left}</span>`;
+        const rightLabel = f.hideSide === 'right'
+          ? `<span class="pill-seek">Rechts gesucht: ?</span>`
+          : `<span class="pill-given">Rechts gegeben: ${f.right}</span>`;
+
+        panel.innerHTML = `
+          <div class="focus-title">🔍 Etage ${activeFloorIdx + 1} im Blick – Gesamtmenge ${h.target} mit Grenze:</div>
+          ${renderInteractiveQty(h.target, f.left, f.hideSide, f.solved, true, true)}
+          <div class="focus-eq">
+            ${leftLabel}
+            <span style="color:#dc2626;">┃</span>
+            ${rightLabel}
+          </div>
+        `;
+      }
+    }
+
+    function handleFenceClick(pos) {
+      const h = houseState;
+      const f = h.floors[activeFloorIdx];
+      const fb = document.getElementById('feedback-banner');
+      f.userFence = pos;
+
+      if (pos === f.left) {
+        f.fencePlaced = true;
+        playTone('ok');
+        fb.className = 'feedback-banner ok';
+        fb.textContent = `🚧 Perfekt gesetzt! Links sind ${f.left}. Wie viele sind rechts von der Grenze?`;
+      } else {
+        playTone('err');
+        fb.className = 'feedback-banner err';
+        fb.textContent = `Hier sind links ${pos} statt ${f.left}. Zähle genau ${f.left} ab und setze dort die Grenze!`;
+      }
+      renderInteractive();
+    }
+
+    function submitNumber(val) {
+      if (!houseState || houseState.completed) return;
+      const f = houseState.floors[activeFloorIdx];
+      if (!f || f.solved || !f.fencePlaced) return;
+      const fb = document.getElementById('feedback-banner');
+
+      if (val === f.expected) {
+        f.solved = true;
+        f.wrong = false;
+        const nextFloor = houseState.floors.find(x => !x.solved);
+        if (nextFloor) {
+          activeFloorIdx = nextFloor.idx;
+          playTone('ok');
+          fb.className = 'feedback-banner ok';
+          fb.textContent = houseState.isPlaceMode
+            ? `✅ Super! ${f.left} + ${f.right} = ${houseState.target}. Setze jetzt die Grenze für die nächste Etage!`
+            : `✅ Klasse! ${f.left} + ${f.right} = ${houseState.target}. Weiter zur nächsten Etage!`;
+        } else {
+          houseState.completed = true;
+          solvedHouses++;
+          streak++;
+          document.getElementById('house-count').textContent = solvedHouses;
+          document.getElementById('streak-count').textContent = streak;
+          playTone('win');
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `🎉 Toll gemacht! Das Zahlenhaus ${houseState.target} ist komplett gelöst!`;
+          document.getElementById('btn-next').style.display = 'inline-block';
+        }
+      } else {
+        f.wrong = true;
+        streak = 0;
+        document.getElementById('streak-count').textContent = streak;
+        playTone('err');
+        fb.className = 'feedback-banner err';
+        fb.textContent = `Noch nicht ganz – schau genau auf die Menge auf der gesuchten Seite der Grenze!`;
+      }
+      renderInteractive();
+    }
+
+    // ============== PRINT WORKSHEETS GENERATOR ==============
+    function renderPrintQty(total, splitAt, hideSide, drawFenceMode) {
+      const numRows = total > 10 ? 2 : 1;
+      let html = '';
+
+      for (let r = 0; r < numRows; r++) {
+        const startIdx = r * 10;
+        const endIdx = Math.min(total, startIdx + 10);
+        if (r === 1 && splitAt === 10) {
+          html += `<div class="pm-fence-horiz ${drawFenceMode ? 'draw-sol' : ''}"></div>`;
+        }
+        html += '<div class="pm-row">';
+        for (let idx = startIdx; idx < endIdx; idx++) {
+          if (idx > startIdx && idx === startIdx + 5) {
+            html += '<span class="pm-five"></span>';
+          }
+          if (idx === splitAt && splitAt > startIdx && splitAt < endIdx) {
+            html += `<span class="pm-fence ${drawFenceMode ? 'draw-sol' : ''}"></span>`;
+          }
+          let cls = 'pm-dot';
+          if (drawFenceMode) {
+            cls += ' neutral';
+          } else {
+            const isLeft = idx < splitAt;
+            const isGiven = (hideSide === 'right' && isLeft) || (hideSide === 'left' && !isLeft);
+            cls += isGiven ? ' given' : ' seek';
+          }
+          html += `<span class="${cls}"></span>`;
+        }
+        html += '</div>';
+      }
+      return html;
+    }
+
+    function renderPrintHouse(target, color, opts = {}) {
+      const pairs = makeFloors(target, 5);
+      const blankRoof = !!opts.blankRoof;
+      const drawFence = !!opts.drawFence;
+      const alternate = opts.alternate !== false;
+
+      const floorsHtml = pairs.map(([l, r], idx) => {
+        if (blankRoof && idx === 0) {
+          return `
+            <div class="pm-floor">
+              <div class="pm-cell given-num">${l}</div>
+              <div class="pm-vis">${renderPrintQty(target, l, 'right', false)}</div>
+              <div class="pm-cell given-num">${r}</div>
+            </div>
+          `;
+        }
+        const hideSide = drawFence ? 'right' : (alternate && idx % 2 === 1 ? 'left' : 'right');
+        return `
+          <div class="pm-floor">
+            <div class="pm-cell ${hideSide === 'left' ? 'blank' : 'given-num'}">${l}</div>
+            <div class="pm-vis">${renderPrintQty(target, l, hideSide, drawFence)}</div>
+            <div class="pm-cell ${hideSide === 'right' ? 'blank' : 'given-num'}">${r}</div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <div class="pm-house" style="--hc:${color}">
+          <div class="pm-roof">
+            <svg viewBox="0 0 260 56" preserveAspectRatio="none">
+              <polygon points="130,3 256,54 4,54" fill="${color}22" stroke="${color}" stroke-width="3.2" stroke-linejoin="round"/>
+            </svg>
+            <div class="pm-roof-num ${blankRoof ? 'blank-roof' : ''}">${target}</div>
+          </div>
+          <div class="pm-body">${floorsHtml}</div>
+        </div>
+      `;
+    }
+
+    function buildPrintSheets() {
+      const maxN = maxRange;
+      document.querySelectorAll('.range-label').forEach(el => el.textContent = `(bis ${maxN})`);
+      document.querySelectorAll('.footer-range').forEach(el => el.textContent = `Zahlenraum bis ${maxN}`);
+
+      const sets = maxN === 10 ? {
+        p1t: [5, 6], p1b: [6, 7],
+        p2t: [7, 8], p2b: [9, 10],
+        p3t: [6, 8], p3b: [9, 10],
+        p4t: shuffle([6, 7, 8, 9, 10]).slice(0, 2),
+        p4b: shuffle([7, 8, 9, 10]).slice(0, 2)
+      } : {
+        p1t: [11, 12], p1b: [13, 14],
+        p2t: [15, 16], p2b: [18, 20],
+        p3t: [12, 15], p3b: [17, 20],
+        p4t: shuffle([12, 14, 16, 18, 20]).slice(0, 2),
+        p4b: shuffle([13, 15, 17, 19, 20]).slice(0, 2)
+      };
+
+      const fill = (id, nums, colOffset, opts = {}) => {
+        document.getElementById(id).innerHTML = nums.map((n, i) =>
+          renderPrintHouse(n, PALETTE[(i + colOffset) % PALETTE.length], opts)
+        ).join('');
+      };
+
+      fill('p1-top', sets.p1t, 0, { alternate: false });
+      fill('p1-bot', sets.p1b, 2, { alternate: false });
+      fill('p2-top', sets.p2t, 1, { alternate: true });
+      fill('p2-bot', sets.p2b, 3, { alternate: true });
+      fill('p3-top', sets.p3t, 1, { drawFence: true });
+      fill('p3-bot', sets.p3b, 4, { drawFence: true });
+      fill('p4-top', sets.p4t, 3, { blankRoof: true, alternate: true });
+      fill('p4-bot', sets.p4b, 2, { drawFence: false, alternate: true });
+    }
+
+    // ============== EVENTS ==============
+    document.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.dataset.mode = btn.dataset.setMode;
+      });
+    });
+
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        maxRange = Number(btn.dataset.range);
+        buildPickerBar();
+        buildNumpad();
+        startInteractiveHouse();
+        buildPrintSheets();
+      });
+    });
+
+    document.querySelectorAll('#game-tabs .mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#game-tabs .mode-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGame = btn.dataset.game;
+        document.getElementById('picker-bar').classList.toggle('show', currentGame === 'pick');
+        startInteractiveHouse();
+      });
+    });
+
+    document.querySelectorAll('[data-sym]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-sym]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        symbolMode = btn.dataset.sym;
+        renderInteractive();
+      });
+    });
+
+    document.getElementById('btn-next').addEventListener('click', startInteractiveHouse);
+    document.getElementById('btn-new-house').addEventListener('click', startInteractiveHouse);
+    document.getElementById('btn-shuffle').addEventListener('click', buildPrintSheets);
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.classList.toggle('active', soundOn);
+      e.currentTarget.textContent = soundOn ? '🔊 Ton' : '🔇 Ton aus';
+    });
+
+    document.getElementById('btn-solutions').addEventListener('click', (e) => {
+      document.body.classList.toggle('show-solutions');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    document.getElementById('btn-bw').addEventListener('click', (e) => {
+      document.body.classList.toggle('bw-mode');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    // Init
+    buildPickerBar();
+    buildNumpad();
+    startInteractiveHouse();
+    buildPrintSheets();
+  </script>
+</body>
+</html>

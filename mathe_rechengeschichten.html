@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathe: Rechengeschichten (Addieren) – Interaktiv &amp; Druckvorlagen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-screen: #eef2f7;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --accent: #0d9488;
+      --accent-dark: #0f766e;
+      --accent-soft: #f0fdfa;
+      --accent-border: #5eead4;
+      --blue: #2563eb;
+      --red: #dc2626;
+      --amber: #d97706;
+      --green: #16a34a;
+      --purple: #7c3aed;
+      --sol-color: #15803d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Andika', 'Century Gothic', 'Verdana', sans-serif;
+      color: var(--text-dark);
+      background: var(--bg-screen);
+    }
+
+    /* ================= TOOLBAR ================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #ffffff;
+      border-bottom: 2px solid #cbd5e1;
+      padding: 10px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toolbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #0f172a;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .home-link:hover { background: #1e293b; }
+
+    .toolbar-title h1 { font-size: 17px; margin: 0; color: #0f172a; line-height: 1.2; }
+    .toolbar-title p { margin: 1px 0 0; font-size: 12px; color: #64748b; }
+
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #f8fafc;
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+      font-size: 12.5px;
+    }
+    .control-group > label { font-weight: 700; color: #334155; margin-right: 2px; }
+
+    .chip {
+      cursor: pointer;
+      user-select: none;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #334155;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: #94a3b8; background: #f1f5f9; }
+    .chip.active { background: var(--accent); color: #fff; border-color: var(--accent-dark); }
+
+    .btn-action {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-action:hover { background: #0369a1; }
+    .btn-action.secondary { background: #f8fafc; color: #1e293b; border: 1.5px solid #cbd5e1; }
+    .btn-action.secondary:hover { background: #e2e8f0; }
+    .btn-action.secondary.active { background: #dcfce7; color: #166534; border-color: #4ade80; }
+
+    .btn-print {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.3);
+    }
+    .btn-print:hover { background: #15803d; }
+
+    .print-only-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    body[data-mode="interactive"] .print-only-controls { display: none; }
+    body[data-mode="interactive"] .print-view { display: none; }
+    body[data-mode="print"] .interactive-view { display: none; }
+
+    /* ================= INTERACTIVE VIEW ================= */
+    .interactive-view {
+      max-width: 920px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      cursor: pointer;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      transition: all 0.15s;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+    .mode-tab:hover { border-color: var(--accent-border); background: var(--accent-soft); }
+    .mode-tab.active { background: var(--accent); color: #ffffff; border-color: var(--accent-dark); }
+
+    .play-card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 20px 24px 26px;
+      border: 3px solid var(--accent-border);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .play-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .score-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fef3c7;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .scene-frame {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 10px;
+      margin: 0 auto 14px;
+      max-width: 680px;
+      overflow: hidden;
+    }
+
+    .scene-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+
+    .story-bubble {
+      background: #f0fdfa;
+      border: 2px solid #99f6e4;
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin: 0 auto 14px;
+      max-width: 680px;
+      text-align: center;
+      font-size: 16px;
+      color: #134e4a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .story-bubble.hidden { display: none; }
+
+    .btn-speak {
+      cursor: pointer;
+      border: 1.5px solid #5eead4;
+      background: #ffffff;
+      color: #0f766e;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .btn-speak:hover { background: #ccfbf1; }
+
+    .eq-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: clamp(32px, 5.5vw, 46px);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .eq-static {
+      min-width: 58px;
+      text-align: center;
+      color: #0f172a;
+    }
+    .eq-op { color: var(--accent); }
+
+    .slot-btn {
+      cursor: pointer;
+      min-width: 74px;
+      height: 60px;
+      border-radius: 15px;
+      border: 3px dashed #94a3b8;
+      background: #f8fafc;
+      font-family: inherit;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      color: #0f172a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 10px;
+      transition: all 0.15s;
+    }
+    .slot-btn.active {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.22);
+    }
+    .slot-btn.solved {
+      border-style: solid;
+      border-color: #16a34a;
+      background: #dcfce7;
+      color: #15803d;
+    }
+    .slot-btn.wrong {
+      border-style: solid;
+      border-color: #dc2626;
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .feedback-banner {
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 8px 14px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .feedback-banner.ok { background: #dcfce7; color: #166534; border: 2px solid #86efac; }
+    .feedback-banner.err { background: #fee2e2; color: #991b1b; border: 2px solid #fca5a5; }
+    .feedback-banner.info { background: #f0f9ff; color: #0369a1; border: 2px solid #bae6fd; font-size: 14.5px; }
+
+    .numpad {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(54px, 1fr));
+      gap: 8px;
+      max-width: 720px;
+      margin: 0 auto 14px;
+    }
+
+    .num-btn {
+      cursor: pointer;
+      padding: 11px 6px;
+      border-radius: 13px;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      font-family: inherit;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0f172a;
+      box-shadow: 0 3px 0 #cbd5e1;
+      transition: all 0.1s;
+    }
+    .num-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .num-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+
+    .play-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .btn-next {
+      cursor: pointer;
+      padding: 10px 24px;
+      border-radius: 13px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+    .btn-next:hover { background: var(--accent-dark); }
+
+    /* ================= A4 PRINT VIEW ================= */
+    .pages-container {
+      max-width: 210mm;
+      margin: 22px auto 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .a4-page {
+      background: #ffffff;
+      width: 210mm;
+      height: 297mm;
+      padding: 8.5mm 11mm 8.5mm 17mm;
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3.2mm;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .sheet-header {
+      background: linear-gradient(135deg, #ccfbf1 0%, #e0f2fe 55%, #fef9c3 100%);
+      border: 2px solid #5eead4;
+      border-radius: 13px;
+      padding: 2.4mm 4mm;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .header-badge {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5pt;
+      width: 10mm;
+      height: 10mm;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 0 var(--accent-dark);
+      flex-shrink: 0;
+    }
+    .header-titles h2 { margin: 0; font-size: 14pt; line-height: 1.15; color: #0f172a; }
+    .header-titles p { margin: 1px 0 0; font-size: 8.8pt; color: #334155; font-weight: 700; }
+
+    .header-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .name-line { font-size: 9pt; color: #475569; display: flex; align-items: baseline; gap: 5px; }
+    .name-line .line { display: inline-block; width: 34mm; border-bottom: 1.5px dashed #94a3b8; }
+    .stars-tracker { display: flex; align-items: center; gap: 3px; font-size: 8.5pt; color: #64748b; }
+    .star-outline { font-size: 12pt; color: #f59e0b; line-height: 1; }
+
+    .p-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    .p-row-block {
+      background: #f8fafc;
+      border: 1.7px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 2.2mm 3mm 2.4mm;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6mm;
+      flex: 1;
+    }
+    .p-row-block.c-teal { background: #f0fdfa; border-color: #99f6e4; }
+    .p-row-block.c-blue { background: #f0f9ff; border-color: #bae6fd; }
+    .p-row-block.c-amber { background: #fffbeb; border-color: #fde68a; }
+    .p-row-block.c-green { background: #f0fdf4; border-color: #bbf7d0; }
+
+    .p-row-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .p-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 5.5mm;
+      height: 5.5mm;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 9pt;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .c-blue .p-num-badge { background: #0284c7; }
+    .c-amber .p-num-badge { background: #d97706; }
+    .c-green .p-num-badge { background: #16a34a; }
+
+    .p-pair-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4mm;
+      flex: 1;
+      align-items: center;
+    }
+
+    .p-scene-card {
+      background: #ffffff;
+      border: 1.4px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 1.6mm 2mm 1.8mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.6mm;
+    }
+
+    .p-scene-svg {
+      width: 100%;
+      height: 35mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .p-scene-svg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .p-eq-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 4.5px;
+      font-size: 13.5pt;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .p-eq-line .op { color: var(--accent-dark); }
+
+    .p-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 10.5mm;
+      height: 7.4mm;
+      border-bottom: 2px solid #334155;
+      color: transparent;
+      font-size: 13.5pt;
+      font-weight: 700;
+    }
+    .p-blank.example {
+      color: #0284c7;
+      border-bottom-color: #0284c7;
+    }
+
+    .sheet-footer {
+      margin-top: auto;
+      padding-top: 1.4mm;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8pt;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Solutions */
+    body.show-solutions .p-blank {
+      color: var(--sol-color);
+      border-bottom-color: var(--sol-color);
+      background: #f0fdf4;
+      border-radius: 4px 4px 0 0;
+    }
+    body.show-solutions .p-blank.example {
+      color: #0284c7;
+      background: transparent;
+    }
+
+    /* BW Mode */
+    body.bw-mode .sheet-header,
+    body.bw-mode .p-row-block {
+      background: #ffffff !important;
+      border-color: #94a3b8 !important;
+    }
+    body.bw-mode .header-badge,
+    body.bw-mode .p-num-badge {
+      background: #334155 !important;
+      box-shadow: none !important;
+    }
+    body.bw-mode .p-scene-svg svg {
+      filter: grayscale(100%) contrast(1.08);
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+    @media print {
+      body { background: #ffffff; }
+      .toolbar, .interactive-view { display: none !important; }
+      .print-view { display: block !important; }
+      .pages-container { margin: 0; gap: 0; max-width: none; }
+      .a4-page { margin: 0; box-shadow: none; border-radius: 0; width: 210mm; height: 297mm; }
+      .a4-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body data-mode="interactive">
+
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <a class="home-link" href="index.html">🏠 Startseite</a>
+      <div class="toolbar-title">
+        <h1>📖 Mathe: Rechengeschichten (Addieren)</h1>
+        <p>Bilder erzählen &amp; Plus-Aufgaben finden – Interaktiv &amp; 4 A4-Arbeitsblätter</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Modus:</label>
+        <button class="chip active" data-set-mode="interactive">🎮 Interaktiv</button>
+        <button class="chip" data-set-mode="print">🖨️ Druckvorlagen (4)</button>
+      </div>
+
+      <div class="control-group">
+        <label>Zahlenraum:</label>
+        <button class="chip active" data-range="10">Bis 10</button>
+        <button class="chip" data-range="20">Bis 20</button>
+      </div>
+
+      <button class="btn-action secondary active" id="btn-sound">🔊 Ton</button>
+
+      <div class="print-only-controls">
+        <button class="btn-action" id="btn-shuffle">🎲 Neue Aufgaben</button>
+        <button class="btn-action secondary" id="btn-solutions">✓ Lösungen</button>
+        <button class="btn-action secondary" id="btn-bw">🖨️ Farbsparend</button>
+        <button class="btn-print" onclick="window.print()">🖨️ Drucken / PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= INTERAKTIVER BEREICH ================= -->
+  <main class="interactive-view">
+    <div class="mode-tabs" id="game-tabs">
+      <button class="mode-tab active" data-game="start">📖 Mit Starthilfe (a + ? = ?)</button>
+      <button class="mode-tab" data-game="full">✏️ Ganze Aufgabe (? + ? = ?)</button>
+      <button class="mode-tab" data-game="mix">🎲 Bunter Mix</button>
+    </div>
+
+    <section class="play-card">
+      <div class="play-top">
+        <div class="score-pill">⭐ Gelöst: <span id="score-count">0</span> &nbsp;|&nbsp; 🔥 Serie: <span id="streak-count">0</span></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-action secondary active" id="btn-story">💬 Text-Hilfe</button>
+          <button class="btn-action secondary active" id="btn-arrow">➡️ Pfeil-Hilfe</button>
+          <button class="btn-action secondary" id="btn-skip">🎲 Neues Bild</button>
+        </div>
+      </div>
+
+      <div class="scene-frame" id="scene-wrap"></div>
+
+      <div class="story-bubble" id="story-bubble">
+        <span id="story-text"></span>
+        <button class="btn-speak" id="btn-speak" title="Geschichte vorlesen">🔊 Vorlesen</button>
+      </div>
+
+      <div class="eq-row" id="eq-row"></div>
+
+      <div class="feedback-banner info" id="feedback-banner">
+        Erzähle die Rechengeschichte und tippe die fehlenden Zahlen ein!
+      </div>
+
+      <div class="numpad" id="numpad"></div>
+
+      <div class="play-actions">
+        <button class="btn-next" id="btn-next" style="display:none;">Nächste Rechengeschichte →</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= DRUCKVORLAGEN (4 A4-BLÄTTER) ================= -->
+  <div class="print-view">
+    <div class="pages-container">
+      <!-- Blatt 1 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">1</div>
+            <div class="header-titles">
+              <h2>Rechengeschichten – Addieren <span class="range-label">(bis 10)</span></h2>
+              <p>Rechengeschichten erzählen &amp; Plus-Aufgaben rechnen (mit Beispiel)</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-rows" id="sheet-1-rows"></div>
+
+        <footer class="sheet-footer">
+          <span>Rechengeschichten erzählen. Rechnen. · Blatt 1</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 2 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">2</div>
+            <div class="header-titles">
+              <h2>Rechengeschichten – Tiere &amp; Fahrzeuge <span class="range-label">(bis 10)</span></h2>
+              <p>Wie viele kommen dazu? Ergänze die Plus-Aufgaben!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-rows" id="sheet-2-rows"></div>
+
+        <footer class="sheet-footer">
+          <span>Rechengeschichten erzählen. Rechnen. · Blatt 2</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 3 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">3</div>
+            <div class="header-titles">
+              <h2>Rechengeschichten – Selbst aufschreiben <span class="range-label">(bis 10)</span></h2>
+              <p>Schreibe zu jedem Bild die ganze Plus-Aufgabe auf!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-rows" id="sheet-3-rows"></div>
+
+        <footer class="sheet-footer">
+          <span>Rechengeschichten erzählen. Rechnen. · Blatt 3</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+
+      <!-- Blatt 4 -->
+      <section class="a4-page">
+        <header class="sheet-header">
+          <div class="header-left">
+            <div class="header-badge">4</div>
+            <div class="header-titles">
+              <h2>Rechengeschichten – Profi-Mix <span class="range-label">(bis 10)</span></h2>
+              <p>Alle Geschichten gemischt – mal mit Hilfe, mal ganz allein!</p>
+            </div>
+          </div>
+          <div class="header-right">
+            <div class="name-line">Name: <span class="line"></span></div>
+            <div class="stars-tracker">Sterne: <span class="star-outline">☆☆☆☆☆</span></div>
+          </div>
+        </header>
+
+        <div class="p-rows" id="sheet-4-rows"></div>
+
+        <footer class="sheet-footer">
+          <span>Rechengeschichten erzählen. Rechnen. · Blatt 4</span>
+          <span class="footer-range">Zahlenraum bis 10</span>
+        </footer>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    // ============== STATE ==============
+    let maxRange = 10;
+    let currentGame = 'start'; // 'start' | 'full' | 'mix'
+    let soundOn = true;
+    let showStory = true;
+    let showArrow = true;
+    let score = 0;
+    let streak = 0;
+    let taskState = null;
+    let activeSlotId = null;
+    let audioCtx = null;
+
+    const SHIRTS = ['#ef4444', '#3b82f6', '#a855f7', '#f59e0b', '#22c55e', '#ec4899', '#06b6d4', '#f97316'];
+    const HAIR = ['#451a03', '#d97706', '#1e293b', '#92400e', '#78350f', '#b45309'];
+    const SKIN = ['#fde68a', '#fed7aa', '#fdba74', '#d97706', '#fcd34d'];
+
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+
+    function pick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    function playTone(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        if (type === 'ok') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(783.99, now + 0.07);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now); osc.stop(now + 0.23);
+        } else if (type === 'win') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          osc.frequency.setValueAtTime(1046.5, now + 0.24);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+          osc.start(now); osc.stop(now + 0.46);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(230, now);
+          osc.frequency.linearRampToValueAtTime(175, now + 0.15);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.start(now); osc.stop(now + 0.21);
+        }
+      } catch (e) {}
+    }
+
+    // ============== SVG FIGURE HELPERS ==============
+    function drawSittingKid(x, y, idx, scale = 1) {
+      const shirt = SHIRTS[idx % SHIRTS.length];
+      const hair = HAIR[(idx * 2) % HAIR.length];
+      const skin = SKIN[idx % SKIN.length];
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <!-- legs hanging down -->
+          <line x1="-4" y1="12" x2="-5" y2="25" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="4" y1="12" x2="5" y2="25" stroke="#334155" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="-5" cy="26.5" rx="3.2" ry="1.8" fill="#1e293b"/>
+          <ellipse cx="5" cy="26.5" rx="3.2" ry="1.8" fill="#1e293b"/>
+          <!-- torso -->
+          <rect x="-7.5" y="-2" width="15" height="16" rx="5" fill="${shirt}" stroke="#1e293b" stroke-width="1.3"/>
+          <!-- arms -->
+          <line x1="-7" y1="3" x2="-11" y2="10" stroke="${shirt}" stroke-width="3" stroke-linecap="round"/>
+          <line x1="7" y1="3" x2="11" y2="10" stroke="${shirt}" stroke-width="3" stroke-linecap="round"/>
+          <!-- head -->
+          <circle cx="0" cy="-10" r="8.2" fill="${skin}" stroke="#1e293b" stroke-width="1.3"/>
+          <!-- hair -->
+          <path d="M-8.2,-11 A8.5,8.5 0 0,1 8.2,-11 Q4,-15 0,-14 Q-4,-15 -8.2,-11 Z" fill="${hair}"/>
+          <!-- face -->
+          <circle cx="-2.6" cy="-10" r="1" fill="#0f172a"/>
+          <circle cx="2.6" cy="-10" r="1" fill="#0f172a"/>
+          <path d="M-2.5,-6.8 Q0,-4.8 2.5,-6.8" fill="none" stroke="#0f172a" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+      `;
+    }
+
+    function drawWalkingKid(x, y, idx, scale = 1) {
+      const shirt = SHIRTS[(idx + 3) % SHIRTS.length];
+      const hair = HAIR[(idx + 1) % HAIR.length];
+      const skin = SKIN[(idx + 2) % SKIN.length];
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <!-- walking legs facing left -->
+          <line x1="-1" y1="13" x2="-8" y2="27" stroke="#1e3a8a" stroke-width="3.2" stroke-linecap="round"/>
+          <line x1="2" y1="13" x2="8" y2="27" stroke="#1e3a8a" stroke-width="3.2" stroke-linecap="round"/>
+          <ellipse cx="-9.5" cy="28" rx="3.4" ry="1.8" fill="#dc2626"/>
+          <ellipse cx="7.5" cy="28" rx="3.4" ry="1.8" fill="#dc2626"/>
+          <!-- backpack -->
+          <rect x="4" y="-1" width="6" height="12" rx="2.5" fill="#0284c7" stroke="#1e293b" stroke-width="1.1"/>
+          <!-- torso -->
+          <rect x="-6.5" y="-2" width="13" height="16" rx="5" fill="${shirt}" stroke="#1e293b" stroke-width="1.3"/>
+          <!-- swinging arm pointing left -->
+          <line x1="-5" y1="2" x2="-12" y2="7" stroke="${shirt}" stroke-width="3" stroke-linecap="round"/>
+          <!-- head -->
+          <circle cx="-0.5" cy="-10.5" r="8" fill="${skin}" stroke="#1e293b" stroke-width="1.3"/>
+          <path d="M-7.5,-13 A8.2,8.2 0 0,1 7.5,-10 Q2,-15 -7.5,-13 Z" fill="${hair}"/>
+          <circle cx="-3.5" cy="-10.5" r="1" fill="#0f172a"/>
+          <path d="M-4.5,-7.2 Q-2.2,-5.5 -0.5,-7" fill="none" stroke="#0f172a" stroke-width="1.1" stroke-linecap="round"/>
+        </g>
+      `;
+    }
+
+    function drawDuck(x, y, scale = 1, facingLeft = false, flying = false) {
+      const flip = facingLeft ? -1 : 1;
+      return `
+        <g transform="translate(${x},${y}) scale(${flip * scale},${scale})">
+          <ellipse cx="0" cy="4" rx="11" ry="7" fill="#facc15" stroke="#a16207" stroke-width="1.4"/>
+          ${flying
+            ? `<path d="M-5,2 Q-12,-10 0,-4" fill="#fde047" stroke="#a16207" stroke-width="1.3"/>`
+            : `<path d="M-4,3 Q2,7 6,2" fill="none" stroke="#ca8a04" stroke-width="1.4" stroke-linecap="round"/>`}
+          <circle cx="8" cy="-4" r="5.5" fill="#facc15" stroke="#a16207" stroke-width="1.4"/>
+          <polygon points="13,-5 18,-3.5 13,-1.5" fill="#f97316" stroke="#c2410c" stroke-width="0.9"/>
+          <circle cx="9.5" cy="-5" r="1.1" fill="#0f172a"/>
+        </g>
+      `;
+    }
+
+    function drawBird(x, y, idx, scale = 1, flying = false) {
+      const col = SHIRTS[idx % SHIRTS.length];
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          ${flying ? `
+            <path d="M-2,-2 Q6,-14 14,-4" fill="${col}" stroke="#1e293b" stroke-width="1.2"/>
+            <ellipse cx="0" cy="2" rx="9" ry="5.5" fill="${col}" stroke="#1e293b" stroke-width="1.3"/>
+            <polygon points="-8,1 -14,2.5 -8,4" fill="#f59e0b"/>
+            <circle cx="-4.5" cy="0.5" r="1.1" fill="#0f172a"/>
+          ` : `
+            <line x1="-2" y1="8" x2="-3" y2="14" stroke="#92400e" stroke-width="1.6"/>
+            <line x1="2" y1="8" x2="3" y2="14" stroke="#92400e" stroke-width="1.6"/>
+            <ellipse cx="0" cy="2" rx="8.5" ry="7" fill="${col}" stroke="#1e293b" stroke-width="1.3"/>
+            <circle cx="5.5" cy="-4" r="5" fill="${col}" stroke="#1e293b" stroke-width="1.3"/>
+            <polygon points="10,-5 14.5,-3.5 10,-2" fill="#f59e0b"/>
+            <circle cx="6.8" cy="-5" r="1" fill="#0f172a"/>
+          `}
+        </g>
+      `;
+    }
+
+    function drawFrog(x, y, scale = 1, hopping = false) {
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          ${hopping ? `<path d="M8,6 Q14,12 18,9" fill="none" stroke="#15803d" stroke-width="2.6" stroke-linecap="round"/>` : ''}
+          <ellipse cx="0" cy="4" rx="10" ry="7" fill="#22c55e" stroke="#14532d" stroke-width="1.4"/>
+          <ellipse cx="0" cy="6" rx="6" ry="3.5" fill="#bbf7d0"/>
+          <circle cx="-4.5" cy="-3.5" r="3.4" fill="#22c55e" stroke="#14532d" stroke-width="1.2"/>
+          <circle cx="4.5" cy="-3.5" r="3.4" fill="#22c55e" stroke="#14532d" stroke-width="1.2"/>
+          <circle cx="-4.5" cy="-3.5" r="1.4" fill="#ffffff"/>
+          <circle cx="4.5" cy="-3.5" r="1.4" fill="#ffffff"/>
+          <circle cx="-4.8" cy="-3.5" r="0.8" fill="#0f172a"/>
+          <circle cx="4.2" cy="-3.5" r="0.8" fill="#0f172a"/>
+          <path d="M-4,2 Q0,4.5 4,2" fill="none" stroke="#14532d" stroke-width="1.2" stroke-linecap="round"/>
+        </g>
+      `;
+    }
+
+    function drawCar(x, y, idx, scale = 1) {
+      const col = SHIRTS[idx % SHIRTS.length];
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <rect x="-15" y="-2" width="30" height="11" rx="4" fill="${col}" stroke="#1e293b" stroke-width="1.3"/>
+          <path d="M-9,-2 L-5,-10 L6,-10 L10,-2 Z" fill="${col}" stroke="#1e293b" stroke-width="1.3"/>
+          <path d="M-7,-3 L-4,-8.5 L4.5,-8.5 L7.5,-3 Z" fill="#e0f2fe"/>
+          <circle cx="-9" cy="9" r="3.8" fill="#1e293b"/>
+          <circle cx="-9" cy="9" r="1.5" fill="#cbd5e1"/>
+          <circle cx="9" cy="9" r="3.8" fill="#1e293b"/>
+          <circle cx="9" cy="9" r="1.5" fill="#cbd5e1"/>
+        </g>
+      `;
+    }
+
+    function drawButterfly(x, y, idx, scale = 1) {
+      const col = SHIRTS[idx % SHIRTS.length];
+      return `
+        <g transform="translate(${x},${y}) scale(${scale})">
+          <ellipse cx="-6" cy="-3" rx="6.5" ry="5" fill="${col}" stroke="#1e293b" stroke-width="1.1"/>
+          <ellipse cx="6" cy="-3" rx="6.5" ry="5" fill="${col}" stroke="#1e293b" stroke-width="1.1"/>
+          <ellipse cx="-5" cy="4" rx="4.8" ry="3.8" fill="${col}" opacity="0.85" stroke="#1e293b" stroke-width="1.1"/>
+          <ellipse cx="5" cy="4" rx="4.8" ry="3.8" fill="${col}" opacity="0.85" stroke="#1e293b" stroke-width="1.1"/>
+          <ellipse cx="0" cy="0" rx="2" ry="7" fill="#1e293b"/>
+        </g>
+      `;
+    }
+
+    // Helper to lay out N items cleanly inside a bounding box
+    function layoutCoords(count, xMin, xMax, ySingle, twoRowOffset = 22) {
+      const coords = [];
+      if (count <= 0) return coords;
+      if (count <= 6) {
+        const span = xMax - xMin;
+        const step = count === 1 ? 0 : span / (count - 1);
+        for (let i = 0; i < count; i++) {
+          coords.push([count === 1 ? (xMin + xMax) / 2 : xMin + i * step, ySingle]);
+        }
+      } else {
+        const topN = Math.ceil(count / 2);
+        const botN = count - topN;
+        const span = xMax - xMin;
+        for (let i = 0; i < topN; i++) {
+          const x = topN === 1 ? (xMin + xMax) / 2 : xMin + (i * span) / (topN - 1);
+          coords.push([x, ySingle - twoRowOffset * 0.55]);
+        }
+        for (let i = 0; i < botN; i++) {
+          const x = botN === 1 ? (xMin + xMax) / 2 : xMin + 8 + (i * (span - 16)) / Math.max(1, botN - 1);
+          coords.push([x, ySingle + twoRowOffset * 0.55]);
+        }
+      }
+      return coords;
+    }
+
+    // ============== SCENE DEFINITIONS ==============
+    const SCENES = [
+      {
+        id: 'bench',
+        label: 'Parkbank',
+        story: (a, b) => a === 0
+          ? `Auf der Parkbank sitzt noch kein Kind. ${b} ${b === 1 ? 'Kind kommt' : 'Kinder kommen'} dazu.`
+          : `Auf der Parkbank ${a === 1 ? 'sitzt 1 Kind' : `sitzen ${a} Kinder`}. ${b} ${b === 1 ? 'Kind kommt' : 'Kinder kommen'} dazu.`,
+        render: (a, b, withArrow) => {
+          const scaleA = a > 6 ? 0.68 : 0.85;
+          const scaleB = b > 6 ? 0.68 : 0.85;
+          const posA = layoutCoords(a, 34, 174, 88, 22);
+          const posB = layoutCoords(b, 228, 326, 98, 24);
+          return `
+            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="92" fill="#dbeafe"/>
+              <rect y="92" width="360" height="63" fill="#bbf7d0"/>
+              <!-- bushes -->
+              <circle cx="52" cy="86" r="24" fill="#86efac"/>
+              <circle cx="84" cy="82" r="28" fill="#4ade80"/>
+              <circle cx="122" cy="86" r="22" fill="#86efac"/>
+              <circle cx="290" cy="88" r="22" fill="#86efac"/>
+              <!-- bench -->
+              <rect x="20" y="76" width="168" height="12" rx="3" fill="#b45309" stroke="#78350f" stroke-width="1.5"/>
+              <rect x="20" y="92" width="168" height="11" rx="3" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+              <rect x="30" y="103" width="7" height="22" fill="#475569"/>
+              <rect x="171" y="103" width="7" height="22" fill="#475569"/>
+              <!-- kids sitting -->
+              ${posA.map(([x, y], i) => drawSittingKid(x, y, i, scaleA)).join('')}
+              <!-- kids coming -->
+              ${posB.map(([x, y], i) => drawWalkingKid(x, y, i + a, scaleB)).join('')}
+              ${withArrow ? `
+                <path d="M236,36 Q214,24 196,36" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/>
+                <polygon points="192,38 202,30 202,42" fill="#0d9488"/>
+              ` : ''}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'ring',
+        label: 'Spielkreis-Bank',
+        story: (a, b) => a === 0
+          ? `Auf der runden Bank sitzt noch niemand (0). ${b} ${b === 1 ? 'Kind kommt' : 'Kinder kommen'} gelaufen.`
+          : `Auf der runden Bank ${a === 1 ? 'sitzt 1 Kind' : `sitzen ${a} Kinder`}. ${b} ${b === 1 ? 'Kind kommt' : 'Kinder kommen'} dazu.`,
+        render: (a, b, withArrow) => {
+          const scaleA = a > 6 ? 0.66 : 0.84;
+          const scaleB = b > 6 ? 0.66 : 0.84;
+          const posA = layoutCoords(a, 42, 166, 90, 20);
+          const posB = layoutCoords(b, 226, 326, 98, 24);
+          return `
+            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="88" fill="#e0f2fe"/>
+              <rect y="88" width="360" height="67" fill="#dcfce7"/>
+              <circle cx="110" cy="82" r="28" fill="#86efac"/>
+              <circle cx="145" cy="86" r="22" fill="#4ade80"/>
+              <!-- round playground bench -->
+              <ellipse cx="104" cy="108" rx="76" ry="18" fill="none" stroke="#b45309" stroke-width="11"/>
+              <ellipse cx="104" cy="108" rx="76" ry="18" fill="none" stroke="#f59e0b" stroke-width="6"/>
+              <line x1="42" y1="117" x2="42" y2="132" stroke="#475569" stroke-width="4"/>
+              <line x1="166" y1="117" x2="166" y2="132" stroke="#475569" stroke-width="4"/>
+              ${posA.map(([x, y], i) => drawSittingKid(x, y, i + 2, scaleA)).join('')}
+              ${posB.map(([x, y], i) => drawWalkingKid(x, y, i + a + 1, scaleB)).join('')}
+              ${withArrow ? `
+                <path d="M236,36 Q214,24 196,36" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/>
+                <polygon points="192,38 202,30 202,42" fill="#0d9488"/>
+              ` : ''}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'log',
+        label: 'Baumstamm',
+        story: (a, b) => a === 0
+          ? `Auf dem Baumstamm sitzt noch kein Kind. ${b} ${b === 1 ? 'Kind kommt' : 'Kinder kommen'} aus dem Wald.`
+          : `Auf dem Baumstamm ${a === 1 ? 'sitzt 1 Kind' : `sitzen ${a} Kinder`}. ${b} ${b === 1 ? 'Kind kommt' : 'Kinder kommen'} dazu.`,
+        render: (a, b, withArrow) => {
+          const scaleA = a > 6 ? 0.66 : 0.84;
+          const scaleB = b > 6 ? 0.66 : 0.84;
+          const posA = layoutCoords(a, 34, 174, 88, 22);
+          const posB = layoutCoords(b, 226, 326, 98, 24);
+          return `
+            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="90" fill="#e0f2fe"/>
+              <rect y="90" width="360" height="65" fill="#bef264"/>
+              <!-- trees -->
+              <rect x="42" y="52" width="10" height="42" fill="#78350f"/>
+              <circle cx="47" cy="48" r="22" fill="#22c55e"/>
+              <rect x="148" y="56" width="10" height="38" fill="#78350f"/>
+              <circle cx="153" cy="52" r="20" fill="#16a34a"/>
+              <!-- log -->
+              <rect x="18" y="96" width="174" height="22" rx="11" fill="#92400e" stroke="#451a03" stroke-width="1.6"/>
+              <ellipse cx="190" cy="107" rx="7" ry="11" fill="#fde68a" stroke="#451a03" stroke-width="1.5"/>
+              ${posA.map(([x, y], i) => drawSittingKid(x, y, i + 4, scaleA)).join('')}
+              ${posB.map(([x, y], i) => drawWalkingKid(x, y, i + a + 2, scaleB)).join('')}
+              ${withArrow ? `
+                <path d="M236,36 Q214,24 196,36" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/>
+                <polygon points="192,38 202,30 202,42" fill="#0d9488"/>
+              ` : ''}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'pond',
+        label: 'Ententeich',
+        story: (a, b) => a === 0
+          ? `Im Teich schwimmt noch keine Ente (0). ${b} ${b === 1 ? 'Ente kommt' : 'Enten kommen'} angeflogen.`
+          : `Im Teich ${a === 1 ? 'schwimmt 1 Ente' : `schwimmen ${a} Enten`}. ${b} ${b === 1 ? 'Ente kommt' : 'Enten kommen'} dazu.`,
+        render: (a, b, withArrow) => {
+          const sA = a > 6 ? 0.72 : 0.92;
+          const sB = b > 6 ? 0.72 : 0.92;
+          const posA = layoutCoords(a, 42, 166, 102, 24);
+          const posB = layoutCoords(b, 224, 326, 70, 28);
+          return `
+            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="72" fill="#e0f2fe"/>
+              <rect y="72" width="360" height="83" fill="#bbf7d0"/>
+              <!-- pond -->
+              <ellipse cx="105" cy="108" rx="88" ry="34" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+              <ellipse cx="105" cy="108" rx="74" ry="26" fill="#7dd3fc" opacity="0.5"/>
+              ${posA.map(([x, y]) => drawDuck(x, y, sA, false, false)).join('')}
+              ${posB.map(([x, y]) => drawDuck(x, y, sB, true, true)).join('')}
+              ${withArrow ? `
+                <path d="M236,30 Q212,20 194,34" fill="none" stroke="#0284c7" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/>
+                <polygon points="190,36 200,28 201,40" fill="#0284c7"/>
+              ` : ''}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'branch',
+        label: 'Vögel am Ast',
+        story: (a, b) => a === 0
+          ? `Auf dem Ast sitzt noch kein Vogel (0). ${b} ${b === 1 ? 'Vogel fliegt' : 'Vögel fliegen'} herbei.`
+          : `Auf dem Ast ${a === 1 ? 'sitzt 1 Vogel' : `sitzen ${a} Vögel`}. ${b} ${b === 1 ? 'Vogel fliegt' : 'Vögel fliegen'} dazu.`,
+        render: (a, b, withArrow) => {
+          const sA = a > 6 ? 0.72 : 0.92;
+          const sB = b > 6 ? 0.72 : 0.92;
+          const posA = layoutCoords(a, 34, 174, 82, 24);
+          const posB = layoutCoords(b, 224, 326, 66, 28);
+          return `
+            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="155" fill="#e0f2fe"/>
+              <circle cx="305" cy="28" r="16" fill="#fde047"/>
+              <!-- tree trunk & branch -->
+              <rect x="0" y="20" width="22" height="135" fill="#78350f"/>
+              <path d="M18,98 Q105,94 192,102" fill="none" stroke="#92400e" stroke-width="10" stroke-linecap="round"/>
+              <circle cx="195" cy="96" r="14" fill="#4ade80"/>
+              <circle cx="182" cy="108" r="10" fill="#22c55e"/>
+              ${posA.map(([x, y], i) => drawBird(x, y, i, sA, false)).join('')}
+              ${posB.map(([x, y], i) => drawBird(x, y, i + a + 2, sB, true)).join('')}
+              ${withArrow ? `
+                <path d="M236,30 Q212,20 194,34" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/>
+                <polygon points="190,36 200,28 201,40" fill="#0d9488"/>
+              ` : ''}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'lilies',
+        label: 'Frösche am Teich',
+        story: (a, b) => a === 0
+          ? `Auf den Seerosen sitzt noch kein Frosch (0). ${b} ${b === 1 ? 'Frosch hüpft' : 'Frösche hüpfen'} dazu.`
+          : `Auf den Seerosen ${a === 1 ? 'sitzt 1 Frosch' : `sitzen ${a} Frösche`}. ${b} ${b === 1 ? 'Frosch hüpft' : 'Frösche hüpfen'} dazu.`,
+        render: (a, b, withArrow) => {
+          const sA = a > 6 ? 0.72 : 0.9;
+          const sB = b > 6 ? 0.72 : 0.9;
+          const posA = layoutCoords(a, 40, 168, 96, 26);
+          const posB = layoutCoords(b, 228, 326, 98, 26);
+          return `
+            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="64" fill="#e0f2fe"/>
+              <rect y="64" width="360" height="91" fill="#86efac"/>
+              <ellipse cx="104" cy="102" rx="90" ry="38" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+              <!-- lily pads -->
+              <ellipse cx="64" cy="100" rx="26" ry="12" fill="#16a34a" opacity="0.75"/>
+              <ellipse cx="136" cy="106" rx="28" ry="13" fill="#16a34a" opacity="0.75"/>
+              <ellipse cx="102" cy="86" rx="22" ry="10" fill="#16a34a" opacity="0.75"/>
+              ${posA.map(([x, y]) => drawFrog(x, y, sA, false)).join('')}
+              ${posB.map(([x, y]) => drawFrog(x, y, sB, true)).join('')}
+              ${withArrow ? `
+                <path d="M236,36 Q214,24 196,36" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/>
+                <polygon points="192,38 202,30 202,42" fill="#15803d"/>
+              ` : ''}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'parking',
+        label: 'Parkplatz',
+        story: (a, b) => a === 0
+          ? `Auf dem Parkplatz steht noch kein Auto (0). ${b} ${b === 1 ? 'Auto fährt' : 'Autos fahren'} auf den Parkplatz.`
+          : `Auf dem Parkplatz ${a === 1 ? 'steht 1 Auto' : `stehen ${a} Autos`}. ${b} ${b === 1 ? 'Auto fährt' : 'Autos fahren'} dazu.`,
+        render: (a, b, withArrow) => {
+          const sA = a > 6 ? 0.62 : 0.78;
+          const sB = b > 6 ? 0.62 : 0.78;
+          const posA = layoutCoords(a, 38, 168, 96, 26);
+          const posB = layoutCoords(b, 228, 326, 98, 26);
+          return `
+            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="62" fill="#e0f2fe"/>
+              <rect y="62" width="360" height="93" fill="#cbd5e1"/>
+              <!-- parking bay area -->
+              <rect x="14" y="70" width="178" height="72" rx="8" fill="#94a3b8" stroke="#475569" stroke-width="1.6"/>
+              <!-- P sign -->
+              <rect x="24" y="34" width="22" height="22" rx="4" fill="#2563eb"/>
+              <text x="35" y="51" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="700" font-family="sans-serif">P</text>
+              <line x1="35" y1="56" x2="35" y2="70" stroke="#475569" stroke-width="3"/>
+              <!-- road dashes -->
+              <line x1="205" y1="106" x2="350" y2="106" stroke="#ffffff" stroke-width="3" stroke-dasharray="10 8"/>
+              ${posA.map(([x, y], i) => drawCar(x, y, i, sA)).join('')}
+              ${posB.map(([x, y], i) => drawCar(x, y, i + a + 2, sB)).join('')}
+              ${withArrow ? `
+                <path d="M236,36 Q214,24 196,36" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/>
+                <polygon points="192,38 202,30 202,42" fill="#2563eb"/>
+              ` : ''}
+            </svg>
+          `;
+        }
+      },
+      {
+        id: 'meadow',
+        label: 'Blumenwiese',
+        story: (a, b) => a === 0
+          ? `Auf den Blumen sitzt noch kein Schmetterling (0). ${b} ${b === 1 ? 'Schmetterling fliegt' : 'Schmetterlinge fliegen'} herbei.`
+          : `Auf den Blumen ${a === 1 ? 'sitzt 1 Schmetterling' : `sitzen ${a} Schmetterlinge`}. ${b} ${b === 1 ? 'Schmetterling fliegt' : 'Schmetterlinge fliegen'} dazu.`,
+        render: (a, b, withArrow) => {
+          const sA = a > 6 ? 0.72 : 0.92;
+          const sB = b > 6 ? 0.72 : 0.92;
+          const posA = layoutCoords(a, 36, 172, 92, 26);
+          const posB = layoutCoords(b, 226, 326, 72, 26);
+          return `
+            <svg viewBox="0 0 360 155" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="84" fill="#fef9c3"/>
+              <rect y="84" width="360" height="71" fill="#bbf7d0"/>
+              <!-- flowers on left -->
+              ${[46, 86, 126, 166].map(fx => `
+                <line x1="${fx}" y1="112" x2="${fx}" y2="142" stroke="#16a34a" stroke-width="2.5"/>
+                <circle cx="${fx}" cy="110" r="8" fill="#f472b6"/>
+                <circle cx="${fx}" cy="110" r="3.5" fill="#fde047"/>
+              `).join('')}
+              ${posA.map(([x, y], i) => drawButterfly(x, y, i, sA)).join('')}
+              ${posB.map(([x, y], i) => drawButterfly(x, y, i + a + 3, sB)).join('')}
+              ${withArrow ? `
+                <path d="M236,32 Q214,20 196,34" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 3"/>
+                <polygon points="192,36 202,28 202,40" fill="#0d9488"/>
+              ` : ''}
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    function genPair(maxN, allowZero = false) {
+      const a = allowZero && Math.random() < 0.22
+        ? 0
+        : (maxN === 10 ? randInt(1, 7) : randInt(4, 12));
+      const maxB = Math.min(maxN - a, maxN === 10 ? 7 : 10);
+      const minB = 1;
+      const b = randInt(minB, Math.max(minB, maxB));
+      return [a, b];
+    }
+
+    // ============== INTERACTIVE LOGIC ==============
+    function buildNumpad() {
+      const pad = document.getElementById('numpad');
+      let html = '';
+      for (let n = 0; n <= maxRange; n++) {
+        html += `<button class="num-btn" data-val="${n}">${n}</button>`;
+      }
+      pad.innerHTML = html;
+      pad.querySelectorAll('.num-btn').forEach(btn => {
+        btn.addEventListener('click', () => submitNumber(Number(btn.dataset.val)));
+      });
+    }
+
+    function startInteractiveTask() {
+      document.getElementById('btn-next').style.display = 'none';
+      const scene = pick(SCENES);
+      const [a, b] = genPair(maxRange, true);
+      const sum = a + b;
+
+      let mode = currentGame;
+      if (mode === 'mix') mode = Math.random() < 0.5 ? 'start' : 'full';
+
+      const slots = [];
+      if (mode === 'full') {
+        slots.push({ id: 'a', expected: a, solved: false, wrong: false });
+      }
+      slots.push({ id: 'b', expected: b, solved: false, wrong: false });
+      slots.push({ id: 'sum', expected: sum, solved: false, wrong: false });
+
+      taskState = { scene, a, b, sum, mode, slots, completed: false };
+      activeSlotId = slots[0].id;
+
+      const fb = document.getElementById('feedback-banner');
+      fb.className = 'feedback-banner info';
+      fb.textContent = mode === 'start'
+        ? 'Wie viele kommen dazu – und wie viele sind es zusammen?'
+        : 'Zähle beide Gruppen und fülle die ganze Plus-Aufgabe aus!';
+
+      renderInteractive();
+    }
+
+    function renderInteractive() {
+      const t = taskState;
+      document.getElementById('scene-wrap').innerHTML = t.scene.render(t.a, t.b, showArrow);
+
+      const bubble = document.getElementById('story-bubble');
+      bubble.classList.toggle('hidden', !showStory);
+      document.getElementById('story-text').textContent = t.scene.story(t.a, t.b);
+
+      const renderSlotOrNum = (id, val) => {
+        const slot = t.slots.find(s => s.id === id);
+        if (!slot) return `<span class="eq-static">${val}</span>`;
+        const cls = `slot-btn ${activeSlotId === id ? 'active' : ''} ${slot.solved ? 'solved' : ''} ${slot.wrong ? 'wrong' : ''}`;
+        return `<button class="${cls}" data-slot="${id}">${slot.solved ? slot.expected : '?'}</button>`;
+      };
+
+      const eqRow = document.getElementById('eq-row');
+      eqRow.innerHTML = `
+        ${renderSlotOrNum('a', t.a)}
+        <span class="eq-op">+</span>
+        ${renderSlotOrNum('b', t.b)}
+        <span class="eq-op">=</span>
+        ${renderSlotOrNum('sum', t.sum)}
+      `;
+
+      eqRow.querySelectorAll('.slot-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const s = t.slots.find(x => x.id === btn.dataset.slot);
+          if (s && !s.solved) {
+            activeSlotId = s.id;
+            renderInteractive();
+          }
+        });
+      });
+    }
+
+    function submitNumber(val) {
+      if (!taskState || taskState.completed || !activeSlotId) return;
+      const slot = taskState.slots.find(s => s.id === activeSlotId);
+      if (!slot || slot.solved) return;
+      const fb = document.getElementById('feedback-banner');
+
+      if (val === slot.expected) {
+        slot.solved = true;
+        slot.wrong = false;
+        const nextSlot = taskState.slots.find(s => !s.solved);
+        if (nextSlot) {
+          activeSlotId = nextSlot.id;
+          playTone('ok');
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `✅ Genau! ${val} stimmt – weiter zum nächsten Feld!`;
+        } else {
+          taskState.completed = true;
+          activeSlotId = null;
+          score++;
+          streak++;
+          document.getElementById('score-count').textContent = score;
+          document.getElementById('streak-count').textContent = streak;
+          playTone('win');
+          fb.className = 'feedback-banner ok';
+          fb.textContent = `🎉 Super! ${taskState.a} + ${taskState.b} = ${taskState.sum} – richtig gelöst!`;
+          document.getElementById('btn-next').style.display = 'inline-block';
+        }
+      } else {
+        slot.wrong = true;
+        streak = 0;
+        document.getElementById('streak-count').textContent = streak;
+        playTone('err');
+        fb.className = 'feedback-banner err';
+        fb.textContent = `Noch nicht ganz – zähle im Bild noch einmal genau nach!`;
+      }
+      renderInteractive();
+    }
+
+    function speakStory() {
+      if (!taskState || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(taskState.scene.story(taskState.a, taskState.b));
+        utt.lang = 'de-DE';
+        utt.rate = 0.92;
+        window.speechSynthesis.speak(utt);
+      } catch (e) {}
+    }
+
+    // ============== PRINT WORKSHEETS GENERATOR ==============
+    function makeDifferentB(a, maxN, excludeB) {
+      const cap = Math.min(maxN - a, maxN === 10 ? 7 : 10);
+      const candidates = [];
+      for (let b = 1; b <= cap; b++) {
+        if (b !== excludeB) candidates.push(b);
+      }
+      return candidates.length ? pick(candidates) : Math.max(1, Math.min(cap, excludeB));
+    }
+
+    function renderPrintSceneCard(scene, a, b, mode, isExample = false) {
+      const sum = a + b;
+      const aHtml = mode === 'full'
+        ? `<span class="p-blank">${a}</span>`
+        : `<span>${a}</span>`;
+      const bHtml = isExample
+        ? `<span class="p-blank example">${b}</span>`
+        : `<span class="p-blank">${b}</span>`;
+      const sumHtml = `<span class="p-blank">${sum}</span>`;
+      return `
+        <div class="p-scene-card">
+          <div class="p-scene-svg">${scene.render(a, b, false)}</div>
+          <div class="p-eq-line">
+            ${aHtml} <span class="op">+</span> ${bHtml} <span class="op">=</span> ${sumHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildSheetRows(containerId, configs) {
+      const colors = ['c-teal', 'c-blue', 'c-amber', 'c-green'];
+      const html = configs.map((cfg, idx) => {
+        const leftCard = renderPrintSceneCard(cfg.scene, cfg.a1, cfg.b1, cfg.mode1, cfg.example1);
+        const rightCard = renderPrintSceneCard(cfg.scene, cfg.a2, cfg.b2, cfg.mode2, false);
+        return `
+          <div class="p-row-block ${colors[idx % colors.length]}">
+            <div class="p-row-head">
+              <span class="p-num-badge">${idx + 1}</span>
+              <span>${cfg.title}</span>
+            </div>
+            <div class="p-pair-grid">
+              ${leftCard}
+              ${rightCard}
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById(containerId).innerHTML = html;
+    }
+
+    function buildPrintSheets() {
+      const maxN = maxRange;
+      document.querySelectorAll('.range-label').forEach(el => el.textContent = `(bis ${maxN})`);
+      document.querySelectorAll('.footer-range').forEach(el => el.textContent = `Zahlenraum bis ${maxN}`);
+
+      const byId = id => SCENES.find(s => s.id === id);
+
+      // Sheet 1: Analogous to the photo! Same starting count per row + 0 + b in row 4, first card has example b
+      const s1a1 = maxN === 10 ? randInt(4, 6) : randInt(8, 12);
+      const s1b1 = randInt(1, Math.min(3, maxN - s1a1));
+      const s1a2 = maxN === 10 ? randInt(2, 4) : randInt(6, 10);
+      const s1b2 = randInt(1, Math.min(3, maxN - s1a2));
+      const s1a3 = maxN === 10 ? randInt(3, 5) : randInt(7, 11);
+      const s1b3 = randInt(2, Math.min(4, maxN - s1a3));
+      const s1b4 = maxN === 10 ? randInt(2, 5) : randInt(4, 9);
+
+      buildSheetRows('sheet-1-rows', [
+        {
+          scene: byId('bench'), title: 'Auf der Parkbank – wie viele Kinder kommen dazu?',
+          a1: s1a1, b1: s1b1, mode1: 'start', example1: true,
+          a2: s1a1, b2: makeDifferentB(s1a1, maxN, s1b1), mode2: 'start'
+        },
+        {
+          scene: byId('bench'), title: 'Noch eine Parkbank-Geschichte!',
+          a1: s1a2, b1: s1b2, mode1: 'start',
+          a2: s1a2, b2: makeDifferentB(s1a2, maxN, s1b2), mode2: 'start'
+        },
+        {
+          scene: byId('log'), title: 'Am Baumstamm im Wald',
+          a1: s1a3, b1: s1b3, mode1: 'start',
+          a2: s1a3, b2: makeDifferentB(s1a3, maxN, s1b3), mode2: 'start'
+        },
+        {
+          scene: byId('ring'), title: 'Die runde Bank ist leer (0) – wie viele kommen?',
+          a1: 0, b1: s1b4, mode1: 'start',
+          a2: 0, b2: makeDifferentB(0, maxN, s1b4), mode2: 'start'
+        }
+      ]);
+
+      // Sheet 2: Animals & vehicles with Starthilfe
+      const s2Scenes = ['pond', 'branch', 'lilies', 'parking'];
+      const s2Titles = [
+        'Am Ententeich – Enten schwimmen & fliegen dazu',
+        'Vögel auf dem Ast – wer fliegt herbei?',
+        'Frösche auf den Seerosen',
+        'Auf dem Parkplatz – Autos fahren vor'
+      ];
+      buildSheetRows('sheet-2-rows', s2Scenes.map((id, i) => {
+        const [a, b1] = genPair(maxN, i === 3);
+        return {
+          scene: byId(id), title: s2Titles[i],
+          a1: a, b1, mode1: 'start',
+          a2: a, b2: makeDifferentB(a, maxN, b1), mode2: 'start'
+        };
+      }));
+
+      // Sheet 3: Full equation (? + ? = ?), like the right textbook page
+      const s3Scenes = ['log', 'meadow', 'pond', 'bench'];
+      const s3Titles = [
+        'Am Baumstamm – schreibe die ganze Aufgabe!',
+        'Schmetterlinge auf der Blumenwiese',
+        'Enten am Teich – zähle beide Gruppen!',
+        'Auf der Parkbank – ganz allein aufschreiben!'
+      ];
+      buildSheetRows('sheet-3-rows', s3Scenes.map((id, i) => {
+        const [a1, b1] = genPair(maxN, false);
+        const [a2, b2] = genPair(maxN, false);
+        return {
+          scene: byId(id), title: s3Titles[i],
+          a1, b1, mode1: 'full',
+          a2, b2, mode2: 'full'
+        };
+      }));
+
+      // Sheet 4: Profi-Mix
+      const s4Scenes = ['parking', 'branch', 'ring', 'meadow'];
+      const s4Titles = [
+        'Profi-Mix: Auf dem Parkplatz',
+        'Profi-Mix: Vögel im Baum',
+        'Profi-Mix: Auf der runden Spielbank',
+        'Profi-Mix: Schmetterlinge auf der Wiese'
+      ];
+      buildSheetRows('sheet-4-rows', s4Scenes.map((id, i) => {
+        const [a1, b1] = genPair(maxN, i === 2);
+        const [a2, b2] = genPair(maxN, false);
+        return {
+          scene: byId(id), title: s4Titles[i],
+          a1, b1, mode1: i % 2 === 0 ? 'start' : 'full',
+          a2, b2, mode2: 'full'
+        };
+      }));
+    }
+
+    // ============== EVENTS ==============
+    document.querySelectorAll('[data-set-mode]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-set-mode]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.body.dataset.mode = btn.dataset.setMode;
+      });
+    });
+
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        maxRange = Number(btn.dataset.range);
+        buildNumpad();
+        startInteractiveTask();
+        buildPrintSheets();
+      });
+    });
+
+    document.querySelectorAll('#game-tabs .mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#game-tabs .mode-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentGame = btn.dataset.game;
+        startInteractiveTask();
+      });
+    });
+
+    document.getElementById('btn-next').addEventListener('click', startInteractiveTask);
+    document.getElementById('btn-skip').addEventListener('click', startInteractiveTask);
+    document.getElementById('btn-shuffle').addEventListener('click', buildPrintSheets);
+    document.getElementById('btn-speak').addEventListener('click', speakStory);
+
+    document.getElementById('btn-story').addEventListener('click', (e) => {
+      showStory = !showStory;
+      e.currentTarget.classList.toggle('active', showStory);
+      renderInteractive();
+    });
+
+    document.getElementById('btn-arrow').addEventListener('click', (e) => {
+      showArrow = !showArrow;
+      e.currentTarget.classList.toggle('active', showArrow);
+      renderInteractive();
+    });
+
+    document.getElementById('btn-sound').addEventListener('click', (e) => {
+      soundOn = !soundOn;
+      e.currentTarget.classList.toggle('active', soundOn);
+      e.currentTarget.textContent = soundOn ? '🔊 Ton' : '🔇 Ton aus';
+    });
+
+    document.getElementById('btn-solutions').addEventListener('click', (e) => {
+      document.body.classList.toggle('show-solutions');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    document.getElementById('btn-bw').addEventListener('click', (e) => {
+      document.body.classList.toggle('bw-mode');
+      e.currentTarget.classList.toggle('active');
+    });
+
+    // Init
+    buildNumpad();
+    startInteractiveTask();
+    buildPrintSheets();
+  </script>
+</body>
+</html>
